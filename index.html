@@ -282,7 +282,7 @@ body:has(#car.servicing:not([hidden])) header{display:none}
 #mobile #keyRow{display:grid;gap:8px;padding:8px}
 #mobile #dash #motorState{margin:4px}
 }
-/* 0.6.2 — рабочая область автомобиля */
+/* 0.6.3 — рабочая область автомобиля */
 body{font-family:Arial,sans-serif;background:#080b0f}
 body:has(#car:not([hidden])) header{display:none}
 #car{max-width:none}
@@ -371,18 +371,33 @@ body:has(#rack:not([hidden])){overflow:hidden}
  #car #scene #dash{width:min(46%,210px)}
  #car #scene #meter{width:min(50%,220px)}
 }
+@media(orientation:landscape){
+ body:has(#car:not([hidden]):not(.servicing)){padding:0;overflow:hidden}
+ #car:not(.servicing) #scene{height:100dvh;width:100%;aspect-ratio:auto}
+ #car:not(.servicing) #world{inset:auto;left:50%;top:50%;width:max(100%,177.68dvh);height:auto;aspect-ratio:1672/941;transform:translate(-50%,-50%);overflow:hidden}
+ #car:not(.servicing) #scene:before{content:'';position:absolute;inset:-8%;background:url(bay.png) center/cover;filter:blur(16px) brightness(.6);pointer-events:none}
+ #car #scene #picker{left:env(safe-area-inset-left);top:env(safe-area-inset-top)}
+ #car #scene .z{right:env(safe-area-inset-right)}
+}
+#scene #minis{position:absolute;bottom:max(5px,env(safe-area-inset-bottom));right:max(5px,env(safe-area-inset-right));display:flex;gap:5px;z-index:9998}
+#scene #minis button{position:static;padding:9px;font:bold 13px Arial;color:#ffca66}
+#car.servicing #minis{display:none}
+#car #scene .device .grip .fold{position:absolute;right:32px;top:0;width:27px;height:24px;padding:0;background:#14181cdc;color:#eee;font:bold 18px Arial;border-radius:6px}
+#scene #meter .grip{position:relative}
+#car #scene .device{user-select:none;touch-action:none}
+#car #scene #meterView{width:min(80%,max(76px,calc(39dvh - 57px)))}
 </style>
-<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.6.2</small></header>
+<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.6.3</small></header>
 <div id=car>
 <div id=serviceNav><button onclick="leaveEngine()">‹ Под капот</button><b>Зажигание</b><button id=svcKey onclick="setKey(ign?0:1)"></button></div>
 <div id=scene>
 <div id=world><button id=coilZoom aria-label="Катушки зажигания" onclick="enterEngine()"></button>
 <div id=photo><img src="bay.png" alt="Моторный отсек 1.6 MPI"><div class=mask style="left:0;top:0;width:17.5%;height:8%">AutoLab</div><div class=mask style="left:95%;top:3%;width:5%;height:16%">MPI</div><div class=mask style="left:0;bottom:0;width:21.6%;height:19.5%"><b>AutoLab</b><small>1.6 MPI　 /　 12 V</small></div></div>
-</div><svg id=leads></svg>
+</div><svg id=leads></svg><div id=minis><button hidden id=minidash onclick="fold('dash')">↗ Панель</button><button hidden id=minimeter onclick="fold('meter')">↗ V ⎓</button></div>
 <button id=picker aria-expanded=false aria-controls=rack onclick="drawer(true)"><span>☰</span>Инструменты</button>
 <div id=rack hidden role=dialog aria-label="Инструменты">
 <div class=top><strong>Auto<span>Lab</span></strong><button aria-label="Закрыть меню" onclick="drawer(false)">×</button></div>
-<small>Разработано в GrebenLabs · 0.6.2</small>
+<small>Разработано в GrebenLabs · 0.6.3</small>
 <h4>Приборы</h4><div class=pairs>
 <button id=menuDash onclick="instrument('dash')">Приборная панель</button>
 <button id=menuMeter onclick="instrument('meter')">Мультиметр</button>
@@ -395,13 +410,13 @@ body:has(#rack:not([hidden])){overflow:hidden}
 </div><h4>Схемы</h4><div class=pairs>
 <button onclick="bench()">Диагностика насоса</button>
 <button onclick="page('work');tab(true)">Конструктор схем</button>
-</div><p id=desc>Коснись катушек или блока реле на автомобиле. Для перемещения прибора потяни за корпус.</p>
+</div><p id=desc>Коснись катушек или блока реле на автомобиле. Размер прибора меняется двумя пальцами. Двойное касание корпуса возвращает исходный размер.</p>
 </div>
 <button class=z style="top:0" onclick="zoom(.5)">＋</button>
 <button class=z style="top:max(10%,30px)" onclick="zoom(-.5)">−</button>
 <button class=z style="top:max(20%,60px)" onclick="scale=1;view()">1×</button>
 <div id=dash class=device>
-<div class=grip>⠿　Зажигание <button aria-label="Скрыть панель" onclick="instrument('dash')">×</button></div>
+<div class=grip>⠿　Зажигание <button class=fold aria-label="Свернуть панель" onclick="fold('dash')">−</button><button aria-label="Скрыть панель" onclick="instrument('dash')">×</button></div>
 <div id=cluster>
 <svg viewBox="0 0 537 391"><path d="M66 189L161 172L165 185L66 194Z" style="fill:#1e1e20;stroke:#1e1e20"/><path id=needle stroke="#ff3926" d="M174 180V61" style="stroke-width:9"/><circle cx="174" cy="180" r="20" fill="#242427" stroke="#151516" stroke-width="2"/><text x="174" y="252" id=rpm style="font: bold 27px monospace"></text></svg>
 <div id=lampShade></div><button id=turnKey aria-label="Повернуть ключ" onclick="setKey(!ign?1:engine?0:2)"></button>
@@ -409,7 +424,7 @@ body:has(#rack:not([hidden])){overflow:hidden}
 </div>
 <div id=keyRow><button id=offKey onclick="setKey(0)">0</button><button id=key onclick="setKey(1)">I</button><button id=crank onclick="setKey(2)">Пуск</button></div><div id=motorState></div></div>
 <div id=meter class=device hidden>
-<div class=grip>⠿　V ⎓　 <button aria-label="Скрыть мультиметр" onclick="instrument('meter')">×</button></div>
+<div class=grip>⠿　V ⎓　 <button class=fold aria-label="Свернуть мультиметр" onclick="fold('meter')">−</button><button aria-label="Скрыть мультиметр" onclick="instrument('meter')">×</button></div>
 <div id=meterView><div id=lcd></div></div>
 <label><button id=vlead class=lead onclick="probe=0;jumper()">V</button><select id=hot aria-label="Красный щуп" onchange="pinSelect(0,this.selectedIndex)"></select></label>
 <label><button id=clead class=lead onclick="probe=1;jumper()">COM</button><select id=cold aria-label="Чёрный щуп" onchange="pinSelect(1,this.selectedIndex)"></select></label>
@@ -1055,7 +1070,7 @@ function page(id){
  for(const el of ['car','work']){
   $(el).hidden=el!==id;$(el+'Btn').classList.toggle('on',el===id)
  }
- layoutDevices();window.scrollTo(0,0)
+ if(id==='car'&&!servicing())view();window.scrollTo(0,0)
 }
 function tab(build){
  $('diagnosis').hidden=build;$('build').hidden=!build
@@ -1063,7 +1078,9 @@ function tab(build){
 }
 function bench(){page('work');tab(false)}
 function view(){
- tx=Math.min(0,Math.max(1-scale,tx));ty=Math.min(0,Math.max(1-scale,ty))
+ const world=$('world'),scene=$('scene')
+ const bx=Math.max(0,(1-scene.clientWidth/world.clientWidth)/2),by=Math.max(0,(1-scene.clientHeight/world.clientHeight)/2)
+ tx=Math.min(bx,Math.max(1-scale-bx,tx));ty=Math.min(by,Math.max(1-scale-by,ty))
  Object.assign($('coilZoom').style,{left:100*(tx+.34*scale)+'%',top:100*(ty+.33*scale)+'%',width:22*scale+'%',height:13*scale+'%'})
  $('photo').style.transform='translate('+100*tx+'%,'+100*ty+'%) scale('+scale+')'
  units.forEach(([x,y,w,h],i)=>{
@@ -1105,7 +1122,7 @@ function camera(scene){
  function reset(){fingers.clear();base=null;skip=false}
  scene.addEventListener('pointerdown',e=>{
   if(!fingers.size)skip=false
-  if(servicing()||$('scene').querySelector('.carrying')||!$('rack').hidden||e.button!==0||e.target.closest('.device,#picker,.z,#rack')||fingers.size>=2)return
+  if(servicing()||$('scene').querySelector('.carrying')||!$('rack').hidden||e.button!==0||e.target.closest('.device,#picker,.z,#rack,#minis')||fingers.size>=2)return
   fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
   if(fingers.size===2)skip=true
   anchor()
@@ -1129,7 +1146,7 @@ function camera(scene){
  }
  for(const event of ['pointerup','pointercancel','lostpointercapture'])scene.addEventListener(event,end)
  scene.addEventListener('click',e=>{
-  if(skip&&e.detail&&!e.target.closest('.device,#picker,.z')){e.preventDefault();e.stopPropagation()}
+  if(skip&&e.detail&&!e.target.closest('.device,#picker,.z,#minis')){e.preventDefault();e.stopPropagation()}
  },true)
  window.addEventListener('blur',reset)
  window.addEventListener('resize',reset)
@@ -1247,7 +1264,7 @@ function dashboard(I){
  layoutDevices()
 }
 function instrument(id){
- let el=$(id);el.hidden=!el.hidden
+ let el=$(id);$('mini'+id).hidden=true;el.hidden=!el.hidden
  $('rack').hidden=true
  el.style.zIndex=++frontZ
  layoutDevices()
@@ -1265,7 +1282,7 @@ function jumper(){
  const nodes=[$('pos').selectedIndex,$('neg').selectedIndex]
  contacts.forEach((v,i)=>{
   if(!v)return
-  const world=$('world'),el=$('pt'+i),x=world.offsetLeft+(tx+v[0]*scale)*world.clientWidth,y=world.offsetTop+(ty+v[1]*scale)*world.clientHeight
+  const world=$('world'),el=$('pt'+i),x=world.getBoundingClientRect().left-scene.getBoundingClientRect().left+(tx+v[0]*scale)*world.clientWidth,y=world.getBoundingClientRect().top-scene.getBoundingClientRect().top+(ty+v[1]*scale)*world.clientHeight
   el.hidden=meter.hidden||i!==0&&i!==5&&scale<2.5
   if(el.hidden)return
   const dx=el.offsetWidth/2+1,dy=el.offsetHeight/2+1
@@ -1292,8 +1309,11 @@ function panelRoom(el){
 }
 function locate(el,x,y){
  const [w,h]=panelRoom(el)
- el.style.left=bound(x)*w+'px'
- el.style.top=bound(y)*h+'px'
+ const safeLeft=$('picker').offsetLeft,safeRight=parseFloat(getComputedStyle($('scene').querySelector('.z')).right)||0
+ el.style.left=Math.min(w,Math.max(safeLeft,Math.min(w-safeRight,bound(x)*w)))+'px'
+ const button=$('picker')
+ const minY=bound(x)*w<button.offsetLeft+button.offsetWidth?button.offsetTop+button.offsetHeight+2:0
+ el.style.top=Math.min(h,Math.max(minY,bound(y)*h))+'px'
  el.style.bottom='auto'
 }
 function layoutDevices(){
@@ -1301,8 +1321,8 @@ function layoutDevices(){
  const s=$('scene')
  for(const el of [$('meter'),$('dash')]){
   if(el.hidden)continue
-  const margin=el.id==='meter'?$('picker').offsetHeight+5:0
-  const factor=Math.min(1,(s.clientHeight-8-margin)/el.offsetHeight,(s.clientWidth-8)/el.offsetWidth)
+  const margin=$('picker').offsetTop+$('picker').offsetHeight+4
+  const factor=Math.min(sizes.get(el)||1,(s.clientHeight-8-margin)/el.offsetHeight,(s.clientWidth-8)/el.offsetWidth)
   el.style.transform='scale('+factor+')'
   const portrait=s.clientHeight>s.clientWidth
   const left=!portrait&&!$('meter').hidden?($('meter').getBoundingClientRect().width+14)/Math.max(1,panelRoom(el)[0]):.01
@@ -1311,25 +1331,68 @@ function layoutDevices(){
  }
  jumper()
 }
+const sizes=new Map()
+function savePanel(el){
+ try{localStorage.setItem('autolab.v1.'+el.id,JSON.stringify([sizes.get(el)||1,positions.get(el)]))}catch{}
+}
+function fold(id){
+ const el=$(id)
+ el.hidden=!el.hidden
+ $('mini'+id).hidden=!el.hidden
+ if(!el.hidden)el.style.zIndex=++frontZ
+ layoutDevices()
+}
 function dragPanel(el){
- let drag=null
+ const pts=new Map()
+ let anchor,lastTap=null,multi=false
+ try{
+  const [size,pos]=JSON.parse(localStorage.getItem('autolab.v1.'+el.id))
+  if(Number.isFinite(size))sizes.set(el,Math.max(.8,Math.min(1.7,size)))
+  if(Array.isArray(pos)&&pos.length===2&&pos.every(Number.isFinite))positions.set(el,pos.map(bound))
+ }catch{}
+ function sample(){
+  const [a,b=a]=pts.values()
+  return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}
+ }
+ function begin(){
+  const p=sample(),r=el.getBoundingClientRect()
+  anchor={...p,rx:(p.x-r.left)/r.width,ry:(p.y-r.top)/r.height,size:sizes.get(el)||1,time:performance.now(),moved:false}
+ }
  el.addEventListener('pointerdown',e=>{
-  if(e.button!==0||!e.isPrimary)return
+  if(e.button!==0||pts.size>=2)return
   el.style.zIndex=++frontZ
   if(e.target.closest('button,input,select,label,option'))return
-  const r=el.getBoundingClientRect()
-  drag={id:e.pointerId,x:e.clientX-r.left,y:e.clientY-r.top}
-  el.setPointerCapture(e.pointerId)
-  el.classList.add('carrying')
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY})
+  if(pts.size===2){multi=true;lastTap=null}
+  begin();el.setPointerCapture(e.pointerId);el.classList.add('carrying')
  })
  el.addEventListener('pointermove',e=>{
-  if(drag?.id!==e.pointerId)return
-  const r=$('scene').getBoundingClientRect(),[w,h]=panelRoom(el)
-  const pos=[bound((e.clientX-r.left-drag.x)/(w||1)),bound((e.clientY-r.top-drag.y)/(h||1))]
+  if(!pts.has(e.pointerId))return
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY})
+  const p=sample()
+  if(!anchor.moved&&pts.size===1&&Math.hypot(p.x-anchor.x,p.y-anchor.y)<4)return
+  anchor.moved=true
+  if(pts.size===2&&anchor.d){
+   sizes.set(el,Math.min(1.7,Math.max(.8,anchor.size*p.d/anchor.d)))
+   layoutDevices()
+  }
+  const r=$('scene').getBoundingClientRect(),box=el.getBoundingClientRect(),[w,h]=panelRoom(el)
+  const pos=[bound((p.x-r.left-anchor.rx*box.width)/(w||1)),bound((p.y-r.top-anchor.ry*box.height)/(h||1))]
   positions.set(el,pos);locate(el,...pos);jumper()
  })
- function stop(){drag=null;el.classList.remove('carrying')}
- for(const event of ['lostpointercapture','pointerup','pointercancel'])el.addEventListener(event,e=>{if(e.pointerId===drag?.id)stop()})
+ function stop(){pts.clear();multi=false;el.classList.remove('carrying')}
+ function end(e){
+  if(!pts.delete(e.pointerId))return
+  if(pts.size){begin();return}
+  const now=performance.now()
+  if(!multi&&!anchor.moved&&e.type==='pointerup'&&now-anchor.time<300){
+   if(lastTap&&now-lastTap.time<380&&Math.hypot(anchor.x-lastTap.x,anchor.y-lastTap.y)<30){
+    sizes.delete(el);layoutDevices();lastTap=null
+   }else lastTap={...anchor,time:now}
+  }else lastTap=null
+  stop();savePanel(el)
+ }
+ for(const event of ['lostpointercapture','pointerup','pointercancel'])el.addEventListener(event,end)
  for(const event of ['resize','blur','pagehide'])window.addEventListener(event,stop)
 }
 function setupCabin(){
@@ -1345,8 +1408,9 @@ function setupCabin(){
   dragPanel($(id))
  }
  ready=true;layoutDevices();draw()
- addEventListener('resize',layoutDevices)
- if(window.ResizeObserver)new ResizeObserver(layoutDevices).observe($('scene'))
+ const refresh=()=>{if(!$('car').hidden&&!servicing())view()}
+ addEventListener('resize',refresh)
+ if(window.ResizeObserver)new ResizeObserver(refresh).observe($('scene'))
 }
 
 start()
