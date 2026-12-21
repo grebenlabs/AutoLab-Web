@@ -117,8 +117,9 @@ header button{padding:5px 8px}
 #scene #dash button{width:auto}
 #scene #cluster{align-items:center}
 @media(max-width:670px){#scene .point{font-size:11px;padding:0 2px}}
+#car,#scene{overflow:clip;overflow-anchor:none}
 </style>
-<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.3.1</small></header>
+<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.3.2</small></header>
 <div id=car>
 <div id=scene>
 <div id=photo><img src="bay.png" alt="Моторный отсек 1.6 MPI"><div class=mask style="left:0;top:0;width:17.5%;height:8%">AutoLab</div><div class=mask style="left:95%;top:3%;width:5%;height:16%">MPI</div><div class=mask style="left:0;bottom:0;width:21.6%;height:19.5%">1.6 MPI　 /　 12 V</div></div>
@@ -280,6 +281,7 @@ function zoom(step){
 }
 function mount(){
  const scene=$('scene')
+ scene.addEventListener('scroll',()=>{scene.scrollTop=0;scene.scrollLeft=0})
  units.forEach((unit,i)=>{
  let el=document.createElement('button');el.className='spot';el.id='spot'+i
  el.innerHTML='<span>'+unit[4]+'</span>';el.onclick=()=>focusPart(i);scene.append(el)
@@ -442,7 +444,7 @@ function moveBox(el,x,y){
  for(const b of scene.querySelectorAll('#picker,.z,.point,.device')){
   if(b===el||b.hidden)continue
   const box=b.getBoundingClientRect()
-  blocks.push({x:Math.floor(box.left-r.left),y:Math.floor(box.top-r.top),w:Math.ceil(box.width)+1,h:Math.ceil(box.height)+1})
+  blocks.push({x:Math.floor(box.left-r.left+scene.scrollLeft),y:Math.floor(box.top-r.top+scene.scrollTop),w:Math.ceil(box.width)+1,h:Math.ceil(box.height)+1})
  }
  const pos=place(Math.floor(r.width),Math.floor(r.height),Math.ceil(el.getBoundingClientRect().width),Math.ceil(el.getBoundingClientRect().height),x,y,blocks)
  if(!pos)return false
@@ -452,6 +454,7 @@ function moveBox(el,x,y){
 function layoutDevices(){
  if(!ready||$('car').hidden)return
  const scene=$('scene'),dock=$('mobile')
+ if(scene.scrollTop||scene.scrollLeft){scene.scrollTop=0;scene.scrollLeft=0}
  const compact=scene.clientWidth<480||scene.clientHeight<245||matchMedia('(max-width:670px) and (orientation:portrait)').matches
  const panels=[$('dash'),$('meter')]
  for(const el of panels){
