@@ -118,8 +118,47 @@ header button{padding:5px 8px}
 #scene #cluster{align-items:center}
 @media(max-width:670px){#scene .point{font-size:11px;padding:0 2px}}
 #car,#scene{overflow:clip;overflow-anchor:none}
+#box{max-width:1180px;margin:auto;padding:0 12px 20px}
+#box nav{margin:10px 0}
+#boxMode{margin-left:auto}
+.baygrid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px}
+.casebox{background:linear-gradient(125deg,#2c3034,#08090b 40%,#25272a);padding:3%;border:5px ridge #51545a;border-radius:20px;box-shadow:inset 0 0 0 6px #080a0c;display:grid;grid-template-columns:1.3fr 1fr;gap:4%;min-height:385px}
+#fuselane,#relaylane{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-content:stretch;min-width:0}
+#fuselane{grid-auto-flow:column;grid-template-rows:repeat(9,1fr)}
+.casebox button{padding:3px;box-shadow:0 3px 4px #000b;border-radius:5px;min-width:0}
+#fuselane button{display:flex;align-items:center;font:bold 14px monospace;gap:5px;background:#171b20;border-color:#393c3e}
+#fuselane i{width:3ch;color:#fff;font-style:normal}
+.blade{flex:1;display:flex;align-items:center;justify-content:space-between;font:bold 17px monospace;text-shadow:1px 1px 2px black;border-radius:4px;padding:2px 6%;background:linear-gradient(#fff4,#0002 30%,#0004 80%,#fff2),var(--c);box-shadow:inset 0 0 0 2px #ffffff38,0 0 0 2px #000}
+.blade:before,.blade:after{content:'';height:11px;width:7px;background:linear-gradient(135deg,#888,#f9f9ee,#999);box-shadow:0 1px 2px #000}
+#relaylane{grid-template-rows:repeat(3,1fr);padding:4px;gap:10px}
+#relaylane button{font:bold clamp(18px,3vw,34px) system-ui;background:linear-gradient(145deg,#505359,#1d2024);border:3px outset #565958;box-shadow:0 0 0 4px #080808,inset 0 2px 2px #fff3,0 6px 6px black}
+.casebox button.picked{outline:3px solid #ffba42;outline-offset:1px}
+.casebox .related{outline:2px solid #58e1be}
+.casebox .empty,.empty .blade{background:#08090b!important;color:#aaa;border:1px dashed #838890!important}
+.empty .blade:before,.empty .blade:after{background:#b9904d}
+#inspect{background:#171f28;padding:14px}
+#purpose{min-height:44px;padding:7px 0}
+#sockets{display:flex;align-items:center;justify-content:center;gap:10px;background:#0b0f13;padding:10px;border-radius:10px;margin-bottom:12px;min-height:140px}
+#sockets.socket{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:2px}
+.socket :first-child{grid-area:1/2}.socket :nth-child(2){grid-area:2/1}.socket :nth-child(3){grid-area:2/3}.socket :nth-child(4){grid-area:3/2}
+#sockets button{background:#22262a;border:2px ridge #51575b;font-weight:bold;min-width:68px;padding:8px}
+#sockets button:before{content:'';display:inline-block;background:linear-gradient(#ab7933,#ffe499 35%,#251506 45%,#553310 65%,#ffce73);height:9px;width:22px;border:2px solid black;margin-right:6px}
+#sockets .positive{outline:2px solid #ff5846}
+#sockets .negative{box-shadow:0 0 0 2px #90b4ee}
+#boxMeter{background:#212326;border:4px solid #e39b2d;padding:8px;border-radius:12px;margin:10px 0}
+#boxLCD{font:bold 26px monospace;background:#cad9b7;color:#131d13;padding:4px 12px;border-radius:5px}
+#boxMeter button{padding:7px;margin-top:6px}
+#probeV{background:#a22d2b}#probeC{background:#0b0e11}
+#boxMeter .chosen{outline:2px solid #ffca64}
+#notice,#tray{color:#ffd485;margin:9px 0;font-size:14px}
+#lid{columns:3;background:#dadbd3;color:#151c23;padding:14px;border:6px ridge #525862;border-radius:10px;margin-bottom:12px;font-size:14px}
+#lid div{break-inside:avoid;padding:5px;border-bottom:1px solid #0002}
+#lid b{color:#102f47}
+#scene #spot0{cursor:pointer}
+@media(max-width:940px){.baygrid{grid-template-columns:1.2fr 1fr;gap:8px}#inspect{padding:9px}#box{padding:0 6px}#box nav{gap:5px}#fuselane,#relaylane{gap:5px}#fuselane button{font-size:12px;gap:2px}.blade{font-size:14px;padding:3px}#lid{columns:2}.casebox{min-height:340px}}
+@media(max-width:710px){.baygrid{display:block}.casebox{min-height:280px}#boxMode{margin:0}#sockets{min-height:74px}#lid{font-size:12px;padding:6px}#fuselane{gap:4px}.blade:before,.blade:after{width:4px}#boxMeter .row{gap:5px}#purpose{min-height:0}#box nav button{padding:7px}#box nav{margin:6px 0}}
 </style>
-<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.3.2</small></header>
+<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.4.0</small></header>
 <div id=car>
 <div id=scene>
 <div id=photo><img src="bay.png" alt="Моторный отсек 1.6 MPI"><div class=mask style="left:0;top:0;width:17.5%;height:8%">AutoLab</div><div class=mask style="left:95%;top:3%;width:5%;height:16%">MPI</div><div class=mask style="left:0;bottom:0;width:21.6%;height:19.5%">1.6 MPI　 /　 12 V</div></div>
@@ -145,8 +184,30 @@ header button{padding:5px 8px}
 </div>
 </div><div id=mobile></div>
 <div id=launch role=status></div><div id=readouts><b id=carState></b><span id=carRelay></span><span id=bar></span><span id=carRpm></span></div>
-<div id=strip class=row><button onclick="instrument('meter')">Мультиметр</button><button onclick="instrument('dash')">Панель</button><button onclick="focusPart(0)">Блок F5 / K2</button><button onclick="focusPart(1)">АКБ</button><button onclick="focusPart(2)">ЭБУ</button><button class=right onclick="bench()">К цепи насоса →</button></div>
-<div style="padding:12px"><small id=desc>0 — выключить, I — зажигание, «Пуск» — стартер. Перемещай приборы за заголовок в горизонтальном режиме. Для запуска нужно не менее 5 А в цепи насоса.</small></div>
+<div id=strip class=row><button onclick="instrument('meter')">Мультиметр</button><button onclick="instrument('dash')">Панель</button><button onclick="focusPart(0)">Блок реле и предохранителей</button><button onclick="focusPart(1)">АКБ</button><button onclick="focusPart(2)">ЭБУ</button><button class=right onclick="bench()">К цепи насоса →</button></div>
+<div style="padding:12px"><small id=desc>0 — выключить, I — зажигание, «Пуск» — стартер. Перемещай приборы за заголовок в горизонтальном режиме. Блок реле открывается кнопкой под фото.</small></div>
+</div>
+<div id=box hidden>
+<nav><button onclick="closeBox()">← Под капот</button><button onclick="lidOpen=!lidOpen;renderBox()">Крышка · обозначения</button><button id=boxIgn onclick="setKey(ign?0:1)">Зажигание</button><select id=boxMode aria-label="Режим блока" onchange="$('mode').selectedIndex=this.selectedIndex;start()"></select></nav>
+<div id=lid hidden></div>
+<div class=baygrid>
+<div>
+<div class=casebox><div id=fuselane></div><div id=relaylane></div></div>
+<div id=tray></div>
+</div>
+<section id=inspect>
+<div class=row><strong id=labelPart></strong><button class=right id=askHelp onclick="asked=true;renderBox()">Назначение</button></div>
+<div id=purpose></div>
+<button id=aux onclick="switchAux()"></button><div id=sockets></div>
+<div class=row><button id=take onclick="swapPart(false)"></button><button onclick="swapPart(true)">Заменить</button><button onclick="bench()">Схема насоса</button></div>
+<div id=notice role=status></div>
+<div id=boxMeter>
+<div class=row><span>V ⎓</span><div id=boxLCD class=right></div></div>
+<div class=row><button id=probeV onclick="probe=0;renderBox()">V</button><button id=probeC onclick="probe=1;renderBox()">COM</button><button onclick="testPin(5)">Масса</button><button onclick="testPin(0)">АКБ +</button></div>
+</div>
+<small id=boxState></small>
+</section>
+</div>
 </div>
 <main id=work hidden><nav><button id=bBtn onclick="tab(false)">Диагностика</button><button id=cBtn onclick="tab(true)">Конструктор</button></nav>
 <div id=build hidden>
@@ -162,15 +223,15 @@ header button{padding:5px 8px}
 <label>Предохранитель<select id=linkF onchange="renderKit()"><option>Исправен</option><option>Перегорел</option></select></label>
 <small>Учебная модель постоянного тока. Нагрузки заменены сопротивлениями. Для анализа сними провод повторным выбором той же пары точек. Сборка не меняет задание автомобиля.</small></section></div></div>
 <div id=diagnosis>
-<div class=row><h3>Цепь бензонасоса</h3><select class=right id=mode onchange="start()"><option>Песочница</option><option>Практика · одна неисправность</option><option>Практика · две неисправности</option><option>Задание · низкое давление</option></select><button onclick="start()">↻ Заново</button></div>
-<nav><button id=power onclick="ign=!ign;$('msg').textContent='';draw()">Зажигание</button><button id=run onclick="test=!test;$('msg').textContent='';draw()">Команда ЭБУ</button><button id=live class=right onclick="lit=!lit;draw()">Подсветка</button></nav>
+<div class=row><h3>Цепь бензонасоса</h3><select class=right id=mode onchange="start()"><option>Песочница</option><option>Практика · одна неисправность</option><option>Практика · две неисправности</option><option>Задание · низкое давление</option><option>Обучение</option><option>Профессионал</option><option>Экзамен</option></select><button onclick="start()">↻ Заново</button></div>
+<nav><button onclick="openBox()">Блок реле</button><button id=power onclick="ign=!ign;$('msg').textContent='';draw()">Зажигание</button><button id=run onclick="test=!test;$('msg').textContent='';draw()">Команда ЭБУ</button><button id=live class=right onclick="lit=!lit;draw()">Подсветка</button></nav>
 <article><section><div class=row><b id=status></b><span id=relay></span><span id=pressure class=right></span></div><svg id=board viewBox="0 0 780 328"></svg><small id=legend></small></section>
 <aside><b>V ⎓</b>　Мультиметр<output id=display></output><button id=red onclick="probe=0;draw()">🔴 V</button> <button id=black onclick="probe=1;draw()">⚫ COM</button><p><small>Выбери щуп и нажми на точку схемы или выбери её в списке.</small></p><select id=pos onchange="draw()"></select><select id=neg onchange="draw()"></select></aside></article>
 <section id=tools><h3 id=head></h3><div id=faults></div><footer><select id=part></select><button onclick="fix()">Выполнить</button><button id=check class=on onclick="verify()">Проверить ремонт</button></footer><div id=msg role=status></div></section>
-<details><summary style="padding:16px;cursor:pointer">Как проверить цепь</summary><p>Подсветку можно переключать и в практике. Реле может замкнуться даже при перегоревшем F5. Включи зажигание и команду ЭБУ. Это непрерывный тест насоса. Проверь напряжение между X1/1 и X1/2, затем каждый контакт относительно минуса АКБ. Для проверки реле сравни 86 и 85, затем 30 и 87. Для ремонта выключи зажигание. При КЗ сначала восстанови провод, затем замени F5. В практике найди причину отсутствия или снижения давления.</p><small>Условная учебная схема. АКБ 12,6 В, мотор 2 Ом, плохой контакт 2 Ом. Упрощённое давление без остатка. Прочерк означает изолированную точку. Схема не предназначена для ремонта реального авто.</small></details></div></main>
+<details><summary style="padding:16px;cursor:pointer">Как проверить цепь</summary><p>В практике подсветка переключается. В профессиональном режиме и на экзамене доступна только документация. Реле может замкнуться даже при перегоревшем F5. Включи зажигание и команду ЭБУ. Это непрерывный тест насоса. Проверь напряжение между X1/1 и X1/2, затем каждый контакт относительно минуса АКБ. Сними K2 при выключенном зажигании. Для проверки колодки сравни 86 и 85, затем 30 и 87. Для ремонта выключи зажигание. При КЗ сначала восстанови провод, затем замени F5. В практике найди причину отсутствия или снижения давления.</p><small>Условная учебная схема. АКБ 12,6 В, мотор 2 Ом, плохой контакт 2 Ом. Упрощённое давление без остатка. Прочерк означает изолированную точку. Схема не предназначена для ремонта реального авто.</small></details></div></main>
 <script>
 const $=id=>document.getElementById(id)
-const names=['АКБ + / F5 вход','F5 выход / K2 30','K2 87','X1/1 плюс насоса','X1/2 масса насоса','АКБ − / G1','K2 86','K2 85','F5 вход','F5 выход']
+const names=['АКБ +','K2 30','K2 87','X1/1 плюс насоса','X1/2 масса насоса','АКБ − / G1','K2 86','K2 85','F5 вход','F5 выход']
 const points=[[60,107],[233,107],[367,107],[496,107],[658,107],[727,210],[233,245],[367,245]]
 const faults=['F5 перегорел','Обрыв обмотки K2','Подгорели контакты K2','Обрыв плюса X1','Обрыв массы G1','КЗ X1/1 на массу','Обрыв мотора','Обрыв управления K2/85']
 // A short to ground also trips F5. Count both repairs.
@@ -181,16 +242,167 @@ for(const i of singles)for(const j of singles)
  if(i<j && !repairs.some(group=>group.includes(i)&&group.includes(j)))pairs.push([i,j])
 const sample=items=>items[Math.floor(Math.random()*items.length)]
 let f,ign,test,lit,probe
-for(let el of [$('pos'),$('neg')])names.forEach(n=>el.add(new Option(n)))
-$('pos').selectedIndex=3;$('neg').selectedIndex=5
 ;['Заменить F5','Заменить K2','Восстановить провод X1/1','Восстановить массу G1','Заменить насос','Восстановить провод K2/85'].forEach(n=>$('part').add(new Option(n)))
+const parts={}
+const assignments=[
+ ['Питание ЭБУ',10,'30'],['Зажигание ЭБУ',5,'15'],['Форсунки',15,'K1'],['Катушки зажигания',20,'K1'],
+ ['Бензонасос',15,'K2'],['Нагрев лямбда-зонда 1',10,'K1'],['Нагрев лямбда-зонда 2',10,'K1'],
+ ['Вентилятор',30,'K3'],['Разъём OBD',10,'30'],['Приборная панель',10,'15'],
+ ['Цепь стартера',20,'K4'],['Клапан адсорбера',5,'K1'],['Звуковой сигнал',15,'K5'],
+ ['Обогрев стекла',30,'K6'],['Розетка',15,'30'],['Стеклоочиститель',20,'15'],['Ближний свет слева',10,'15'],['Ближний свет справа',10,'15']
+]
+assignments.forEach(([title,amp,via],i)=>parts['F'+(i+1)]={title,amp,via})
+;['Главное реле ЭБУ','Бензонасос','Вентилятор','Стартер','Звуковой сигнал','Обогрев стекла'].forEach((title,i)=>parts['K'+(i+1)]={title})
+const ids=Object.keys(parts),removed=new Set(),ink={5:'#ae6a38',10:'#c7252a',15:'#1165ca',20:'#db9a03',30:'#178657'}
+let sel='K2',asked=false,lidOpen=false
+const installed=id=>!removed.has(id)
+const kind=()=> $('mode').selectedIndex
+const strict=()=>kind()>=5
+const hintVisible=()=>[0,4].includes(kind())||(!strict()&&asked)
+const keyFeed=()=>ign&&installed('F2')
+const ecuOn=()=>keyFeed()&&installed('F1')&&installed('K1')
+const canCrank=()=>installed('F11')&&installed('K4')
+const canRun=I=>I>=5&&installed('F3')&&installed('F4')&&ecuOn()
+const pumps=['F5','K2']
+function related(id){
+ const p=parts[id]
+ if(p.amp)return p.via
+ return ids.filter(n=>parts[n].via===id).join(', ')
+}
+function partLabel(id){
+ const p=parts[id]
+ return id+(p.amp?' · '+p.amp+' А':'')
+}
+const commands=new Set()
+const relayPins={},fusePins={},pinOwner={}
+for(const id of ids){
+ const relay=id.startsWith('K')
+ const labels=relay?['30','85','86','87']:['вход','выход']
+ const pins=id==='K2'?[1,7,6,2]:id==='F5'?[8,9]:labels.map(label=>names.push(id+' '+label)-1)
+ pins.forEach(i=>pinOwner[i]=id)
+ ;(relay?relayPins:fusePins)[id]=pins
+}
+for(const el of [$('pos'),$('neg')])names.forEach(n=>el.add(new Option(n)))
+$('pos').selectedIndex=3;$('neg').selectedIndex=5
+function extraRails(V){
+ // Auxiliary loads use ideal switches and a return to ground.
+ const power=12.6
+ const request=id=>id==='K1'?ign&&installed('F1'):id==='K4'?engine===1||commands.has(id):commands.has(id)
+ const hot=id=>installed(id)&&keyFeed()&&request(id)
+ for(const [id,pins] of Object.entries(fusePins)){
+  if(id==='F5')continue
+  const via=parts[id].via
+  const input=(via==='30'||via==='15'&&ign||via==='K1'&&hot('K1')||via.startsWith('K')&&via!=='K1')?power:0
+  V[pins[0]]=input
+  V[pins[1]]=installed(id)?input:via.startsWith('K')&&via!=='K1'&&!hot(via)?null:0
+ }
+ for(const [id,pins] of Object.entries(relayPins)){
+  if(id==='K2')continue
+  const source=id==='K1'?power:V[fusePins[related(id)][1]]
+  const drive=keyFeed()&&request(id)
+  V[pins[0]]=source
+  V[pins[1]]=drive?0:installed(id)&&keyFeed()?power:null
+  V[pins[2]]=keyFeed()?power:null
+  V[pins[3]]=hot(id)?source??0:0
+ }
+ return V
+}
+function switchAux(){
+ const id=parts[sel].amp?parts[sel].via:sel
+ if(commands.has(id))commands.delete(id);else commands.add(id)
+ draw()
+}
+function openBox(){
+ $('rack').hidden=true
+ $('car').hidden=$('work').hidden=true;$('box').hidden=false
+ asked=false;lidOpen=false;$('notice').textContent=''
+ renderBox();window.scrollTo(0,0)
+}
+function closeBox(){page('car')}
+function selectPart(id){
+ probe=0
+ sel=id;asked=false;lidOpen=false;$('notice').textContent='';renderBox()
+}
+function swapPart(fresh){
+ if(ign){$('notice').textContent='Сначала выключи зажигание.';return}
+ const out=removed.has(sel)
+ if(!fresh&&!out)removed.add(sel)
+ else removed.delete(sel)
+ if(fresh){
+  if(sel==='F5')f.delete(0)
+  if(sel==='K2'){f.delete(1);f.delete(2)}
+ }
+ {
+  for(const [which,idx] of [['pos',3],['neg',5]]){
+   const el=$(which)
+   if(pinOwner[el.selectedIndex]===sel)el.selectedIndex=idx
+  }
+  probe=0
+ }
+ $('msg').textContent=''
+ $('notice').textContent=sel+' · '+(fresh?'установлена новая деталь':out?'деталь установлена':'деталь в лотке')
+ draw()
+}
+function testPin(n){pick(n)}
+function renderBox(){
+ if(!ready||$('box').hidden)return
+ const p=parts[sel],out=removed.has(sel),show=hintVisible()
+ $('boxMode').selectedIndex=kind()
+ $('boxIgn').classList.toggle('on',ign);$('boxIgn').textContent=ign?'Зажигание · I':'Зажигание · 0'
+ $('lid').hidden=!lidOpen
+ $('labelPart').textContent=partLabel(sel)
+ $('askHelp').hidden=show||strict()
+ $('purpose').textContent=show?p.title+' · '+related(sel):'Назначение указано на крышке блока.'
+ $('take').textContent=out?'Установить':p.amp?'Снять предохранитель':'Снять реле'
+ $('tray').textContent='Лоток · '+([...removed].join('  ·  ')||'пусто')
+ for(const id of ids){
+  const el=$('cell'+id)
+  el.className=[sel===id?'picked':'',removed.has(id)?'empty':'',show&&related(sel).split(', ').includes(id)?'related':''].join(' ')
+  el.setAttribute('aria-pressed',String(sel===id))
+  el.title=partLabel(id)+(removed.has(id)?' · снято':'')
+ }
+ const a=$('pos').selectedIndex,b=$('neg').selectedIndex
+ const pin=(n,text)=>'<button class="'+(a===n?'positive ':'')+(b===n?'negative':'')+'" onclick="testPin('+n+')">'+text+'</button>'
+ const via=p.amp?p.via:sel
+ $('aux').hidden=!['K3','K4','K5','K6'].includes(via)||strict()
+ $('aux').textContent='Команда '+via+' · '+(commands.has(via)?'вкл':'выкл')
+ $('aux').classList.toggle('on',commands.has(via))
+ $('sockets').classList.toggle('socket',!p.amp&&out)
+ let socket=''
+ if(p.amp)socket=pin(fusePins[sel][0],'Вход')+pin(fusePins[sel][1],'Выход')
+ else if(out)socket=relayPins[sel].map((n,i)=>pin(n,['30','85','86','87'][i])).join('')
+ else socket='Сними '+sel+' для доступа к колодке'
+ $('sockets').innerHTML=socket
+ $('boxLCD').textContent=$('display').textContent
+ $('probeV').textContent='V · '+names[a];$('probeC').textContent='COM · '+names[b]
+ $('probeV').classList.toggle('chosen',probe===0);$('probeC').classList.toggle('chosen',probe===1)
+ $('boxState').textContent=$('status').textContent+' · '+$('pressure').textContent
+}
+function initBox(){
+ $('boxMode').innerHTML=$('mode').innerHTML
+ for(const id of ids){
+  const p=parts[id],el=document.createElement('button')
+  el.id='cell'+id;el.setAttribute('aria-label',partLabel(id))
+  el.innerHTML=p.amp?'<i>'+id+'</i><span class="blade" style="--c:'+ink[p.amp]+'">'+p.amp+'</span>':id
+  el.onclick=()=>selectPart(id)
+  $(p.amp?'fuselane':'relaylane').append(el)
+  const row=document.createElement('div')
+  row.innerHTML='<b>'+partLabel(id)+'</b> '+p.title+' · '+related(id)
+  $('lid').append(row)
+ }
+}
+
 function start(){
+ removed.clear();commands.clear();asked=lidOpen=false
+ $('notice').textContent=''
+ $('pos').selectedIndex=3;$('neg').selectedIndex=5
+
  stopMotor()
  let m=$('mode').selectedIndex
- f=new Set();ign=test=true;lit=true;probe=0
+ f=new Set();ign=test=true;lit=!strict();probe=0
  if(m===3)f.add(2)
- else if(m===1)f.add(sample(singles))
- else if(m===2)f=new Set(sample(pairs))
+ else if(m===1||m===4||m===5)f.add(sample(singles))
+ else if(m===2||m===6)f=new Set(sample(pairs))
  $('head').textContent=m?'Заказ-наряд · нарушение подачи топлива':'Песочница · выбери неисправности'
  $('faults').innerHTML=m?'':faults.map((n,i)=>'<label><input type=checkbox onchange="toggle('+i+')">'+n+'</label>').join('')
  $('msg').textContent='';draw()
@@ -199,27 +411,34 @@ function toggle(i){f.has(i)?f.delete(i):f.add(i);$('msg').textContent='';draw()}
 function fix(){
  if(ign)return $('msg').textContent='Сначала выключи зажигание.'
  let i=$('part').selectedIndex
+ if(i<2&&removed.has(pumps[i])){sel=pumps[i];swapPart(true);return}
  for(let k of repairs[i])f.delete(k)
  $('msg').textContent='Готово. Включи зажигание и проверь результат.';draw()
 }
 function verify(){
- $('msg').textContent=!ign||!test?'Включи зажигание и команду ЭБУ.':f.size?'Цепь неисправна. Продолжи диагностику.':'Проверка пройдена. Подача топлива восстановлена.'
+ if(kind()===6){$('msg').textContent=ign&&test&&!removed.size&&!f.size?'Сдал':'Не сдал';return}
+ $('msg').textContent=!ign||!test?'Включи зажигание и команду ЭБУ.':removed.size?'Верни снятые детали в блок.':f.size?'Цепь неисправна. Продолжи диагностику.':'Проверка пройдена. Подача топлива восстановлена.'
 }
 function model(){
- const bad=i=>f.has(i),cmd=ign&&test&&!bad(7),closed=cmd&&!bad(1)
+ const bad=i=>f.has(i)||i===0&&removed.has('F5')||i===1&&removed.has('K2')
+ const cmd=ecuOn()&&test&&!bad(7),closed=cmd&&!bad(1)
  if(closed&&!bad(3)&&bad(5)&&!bad(0)){f.add(0);$('msg').textContent='Сработала защита F5. Проверь цепь перед заменой.'}
  const supply=!bad(0)&&closed&&!bad(3),ground=!bad(4),motor=!bad(6)
  const I=supply&&ground&&motor?12.6/(bad(2)?4:2):0
  const plus=bad(5)?0:supply?12.6-I*(bad(2)?2:0):ground&&motor?0:null
  const out=closed&&!bad(0)?12.6-I*(bad(2)?2:0):bad(3)?null:plus
- return {closed,I,V:[12.6,bad(0)?closed?out:null:12.6,out,plus,ground?0:motor?plus:null,0,ign?12.6:null,cmd?0:ign&&!bad(1)?12.6:null,12.6,bad(0)?closed?out:null:12.6]}
+ return {closed,I,V:extraRails([12.6,bad(0)?closed?out:null:12.6,out,plus,ground?0:motor?plus:null,0,keyFeed()?12.6:null,cmd?0:keyFeed()&&!bad(1)?12.6:null,12.6,bad(0)?closed?out:null:12.6])}
 }
-function pick(i){$(probe?'neg':'pos').selectedIndex=i;probe=1-probe;draw()}
+const blockedPin=i=>pinOwner[i]?.startsWith('K')&&installed(pinOwner[i])
+function pick(i){if(blockedPin(i)){ $('msg').textContent='Сначала сними реле K2 в блоке.';return }
+$(probe?'neg':'pos').selectedIndex=i;probe=1-probe;draw()}
 function draw(){
  const {closed,I,V}=model(),a=$('pos').selectedIndex,b=$('neg').selectedIndex
  for(let [id,on] of Object.entries({power:ign,run:test,live:lit,red:!probe,black:probe}))$(id).classList.toggle('on',on)
+ $('live').disabled=strict()
+ if(ready)for(const id of ['hot','cold','pos','neg'])for(let i=0;i<names.length;i++)$(id).options[i].disabled=blockedPin(i)
  $('live').textContent=lit?'Подсветка включена':'Подсветка выключена'
- $('relay').textContent=closed?'K2 · замкнуто':'K2 · разомкнуто'
+ $('relay').textContent=removed.has('K2')?'K2 · снято':closed?'K2 · замкнуто':'K2 · разомкнуто'
  $('faults').querySelectorAll('input').forEach((el,i)=>el.checked=f.has(i))
  $('display').textContent=(a===b?'0.00':V[a]==null||V[b]==null?'—':(V[a]-V[b]).toFixed(2))+' V'
  $('status').textContent=I===3.15?'◐ Насос работает с потерями':I?'● Насос работает':'○ Насос остановлен'
@@ -232,24 +451,25 @@ function draw(){
  s+=line(0,'M60 107H119v-12h56v24h-56v-12')+line(1,'M175 107H233')+line(1,closed?'M233 107H367':'M233 107L351 72')+line(2,'M367 107H427')+line(3,'M427 107H543')+line(4,'M611 107H727V161')+line(5,'M727 161V230m-18 0h36m-29 7h22m-15 7h8')+line(6,'M122 245H257v-18h86v36h-86v-18')+line(7,'M343 245H480')
  s+='<circle cx="577" cy="107" r="34" fill="#192d3d" stroke="#adbfcc" stroke-width="3"/><path stroke="#7891a5" stroke-dasharray="6 6" d="M300 110V225"/>'+txt(577,113,'М')
  if(lit&&I)s+='<circle cx="577" cy="107" r="34" fill="none" stroke="#54e4bf" stroke-width="4"/>'
- if(lit&&f.has(1))s+='<path stroke="#111c28" d="M288 227H312M288 263H312" style="stroke-width:6"/>'
+ if(removed.has('K2')||lit&&f.has(1))s+='<path stroke="#111c28" d="M288 227H312M288 263H312" style="stroke-width:6"/>'
  if(lit&&f.has(7))s+='<path stroke="#111c28" d="M410 245H432" style="stroke-width:6"/>'
- if(lit&&f.has(3))s+='<path stroke="#111c28" d="M415 107H439" style="stroke-width:6"/>';if(lit&&f.has(4))s+='<path stroke="#111c28" d="M727 150V172" style="stroke-width:6"/>';if(lit&&!f.has(0))s+=line(0,'M119 107H175')
- if(!lit)s+=line(0,'M119 107H175')
+ if(lit&&f.has(3))s+='<path stroke="#111c28" d="M415 107H439" style="stroke-width:6"/>';if(lit&&f.has(4))s+='<path stroke="#111c28" d="M727 150V172" style="stroke-width:6"/>';if(lit&&!f.has(0)&&installed('F5'))s+=line(0,'M119 107H175')
+ if(!lit&&installed('F5'))s+=line(0,'M119 107H175')
  points.forEach(([x,y],i)=>{s+='<g onclick="pick('+i+')"><circle cx="'+x+'" cy="'+y+'" r="23" fill="transparent"/><circle cx="'+x+'" cy="'+y+'" r="10" stroke="'+color(i)+'" stroke-width="3" fill="'+(i===a?'#ff5252':i===b?'#000':'#182434')+'"/>'+txt(x,y+(i===5?-23:36),['+','30','87','X1/1','X1/2','−','86','85'][i])+'</g>'})
  $('board').innerHTML=s
  $('carState').textContent=$('status').textContent
  $('carRelay').textContent=$('relay').textContent
  $('bar').textContent=$('pressure').textContent.replace('Давление','').trim()
- dashboard(I)
+ dashboard(I);renderBox()
 }
 let scale=1,tx=0,ty=0,drag=null,spots=false
 const units=[
- [.81,.30,.15,.20,'F5 / K2','F5 защищает силовую цепь. K2 соединяет 30 и 87 по команде ЭБУ. Измерения доступны на вкладке «Схемы».'],
+ [.81,.30,.15,.20,'Блок','F5 защищает силовую цепь. K2 соединяет 30 и 87 по команде ЭБУ. Измерения доступны на вкладке «Схемы».'],
  [.82,.49,.16,.18,'АКБ','Источник 12,6 В. Для проверки напряжения относительно кузова выбери COM → АКБ − / G1.'],
  [.166,.5,.13,.19,'ЭБУ','ЭБУ замыкает цепь обмотки K2 на массу через вывод 85. Команду можно переключать на стенде.']
 ]
 function page(id){
+ $('box').hidden=true
  $('rack').hidden=true
  for(const el of ['car','work']){
   $(el).hidden=el!==id;$(el+'Btn').classList.toggle('on',el===id)
@@ -271,6 +491,7 @@ function view(){
  if(drag)jumper();else layoutDevices()
 }
 function focusPart(i){
+ if(i===0)return openBox()
  let [x,y,,,label,info]=units[i]
  scale=3;tx=.5-x*scale;ty=.5-y*scale;spots=$('meter').hidden;view()
  $('desc').textContent=label+' · '+info
@@ -280,6 +501,7 @@ function zoom(step){
  tx=.5-(.5-tx)*next/scale;ty=.5-(.5-ty)*next/scale;scale=next;view()
 }
 function mount(){
+ initBox()
  const scene=$('scene')
  scene.addEventListener('scroll',()=>{scene.scrollTop=0;scene.scrollLeft=0})
  units.forEach((unit,i)=>{
@@ -347,22 +569,25 @@ function renderKit(note){
 
 let engine=0,starterTimer=0,ready=false,frontZ=8
 const contacts=[
- [.888,.427,'+'],[.814,.228,'30'],[.877,.228,'87'],null,null,[.766,.435,'−'],[.814,.34,'86'],[.877,.34,'85'],[.75,.26,'F5 вх'],[.75,.327,'F5 вых']
+ [.888,.427,'+'],null,null,null,null,[.766,.435,'−'],null,null,null,null
 ]
 function stopMotor(){
  clearTimeout(starterTimer);engine=0;$('launch').textContent=''
  if(ready)$('gas').value=0
 }
 function setKey(n){
+ if(n===0)commands.clear()
  if(n===2&&engine||n===1&&engine===2)return
  stopMotor();ign=n!==0
  $('msg').textContent=''
+ $('notice').textContent=''
+ if(n===2&&!canCrank()){draw();$('launch').textContent='Стартер не вращается. Проверь цепь запуска.';return}
  if(n===2){
   engine=1
   starterTimer=setTimeout(()=>{
-   engine=ign&&model().I>=5?2:0
+   engine=ign&&canRun(model().I)?2:0
    draw()
-   if(!engine)$('launch').textContent='Запуск не удался. Проверь давление, питание насоса и команду ЭБУ во вкладке «Схемы».'
+   if(!engine)$('launch').textContent='Запуск не удался. Проверь подачу топлива и зажигание.'
   },1100)
  }
  draw()
@@ -370,8 +595,8 @@ function setKey(n){
 function speed(stage,gas){return stage===1?240:stage===2?820+Math.round(gas*51.8):0}
 function dashboard(I){
  if(!ready)return
- if(!ign||engine===2&&I<5)stopMotor()
- if(I>=5)$('launch').textContent=''
+ if(!ign||engine===2&&!canRun(I))stopMotor()
+ if(canRun(I)&&canCrank())$('launch').textContent=''
  const r=speed(engine,+$('gas').value)
  $('needle').style.transform='rotate('+(-130+r/7000*260)+'deg)'
  $('rpm').textContent=r;$('carRpm').textContent=r+' об/мин'
@@ -389,7 +614,7 @@ function instrument(id){
  layoutDevices()
  if(id==='meter'&&!el.hidden){
   spots=false;view()
-  $('desc').textContent='На АКБ доступны + и −. Приблизь блок F5 / K2 для доступа к контрольным точкам. Контакты насоса X1 доступны в списке щупов.'
+  $('desc').textContent='На АКБ доступны + и −. Открой блок реле для доступа к контрольным точкам. Контакты насоса X1 доступны в списке щупов.'
  }
 }
 function pinSelect(which,k){probe=which;pick(k)}
