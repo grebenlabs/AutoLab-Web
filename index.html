@@ -118,69 +118,177 @@ header button{padding:5px 8px}
 #scene #cluster{align-items:center}
 @media(max-width:670px){#scene .point{font-size:11px;padding:0 2px}}
 #car,#scene{overflow:clip;overflow-anchor:none}
-#box{max-width:1180px;margin:auto;padding:0 12px 20px}
-#box nav{margin:10px 0}
-#boxMode{margin-left:auto}
-.baygrid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px}
-.casebox{background:linear-gradient(125deg,#2c3034,#08090b 40%,#25272a);padding:3%;border:5px ridge #51545a;border-radius:20px;box-shadow:inset 0 0 0 6px #080a0c;display:grid;grid-template-columns:1.3fr 1fr;gap:4%;min-height:385px}
-#fuselane,#relaylane{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-content:stretch;min-width:0}
-#fuselane{grid-auto-flow:column;grid-template-rows:repeat(9,1fr)}
-.casebox button{padding:3px;box-shadow:0 3px 4px #000b;border-radius:5px;min-width:0}
-#fuselane button{display:flex;align-items:center;font:bold 14px monospace;gap:5px;background:#171b20;border-color:#393c3e}
-#fuselane i{width:3ch;color:#fff;font-style:normal}
-.blade{flex:1;display:flex;align-items:center;justify-content:space-between;font:bold 17px monospace;text-shadow:1px 1px 2px black;border-radius:4px;padding:2px 6%;background:linear-gradient(#fff4,#0002 30%,#0004 80%,#fff2),var(--c);box-shadow:inset 0 0 0 2px #ffffff38,0 0 0 2px #000}
-.blade:before,.blade:after{content:'';height:11px;width:7px;background:linear-gradient(135deg,#888,#f9f9ee,#999);box-shadow:0 1px 2px #000}
-#relaylane{grid-template-rows:repeat(3,1fr);padding:4px;gap:10px}
-#relaylane button{font:bold clamp(18px,3vw,34px) system-ui;background:linear-gradient(145deg,#505359,#1d2024);border:3px outset #565958;box-shadow:0 0 0 4px #080808,inset 0 2px 2px #fff3,0 6px 6px black}
-.casebox button.picked{outline:3px solid #ffba42;outline-offset:1px}
-.casebox .related{outline:2px solid #58e1be}
-.casebox .empty,.empty .blade{background:#08090b!important;color:#aaa;border:1px dashed #838890!important}
-.empty .blade:before,.empty .blade:after{background:#b9904d}
-#inspect{background:#171f28;padding:14px}
-#purpose{min-height:44px;padding:7px 0}
-#sockets{display:flex;align-items:center;justify-content:center;gap:10px;background:#0b0f13;padding:10px;border-radius:10px;margin-bottom:12px;min-height:140px}
-#sockets.socket{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:2px}
-.socket :first-child{grid-area:1/2}.socket :nth-child(2){grid-area:2/1}.socket :nth-child(3){grid-area:2/3}.socket :nth-child(4){grid-area:3/2}
-#sockets button{background:#22262a;border:2px ridge #51575b;font-weight:bold;min-width:68px;padding:8px}
-#sockets button:before{content:'';display:inline-block;background:linear-gradient(#ab7933,#ffe499 35%,#251506 45%,#553310 65%,#ffce73);height:9px;width:22px;border:2px solid black;margin-right:6px}
-#sockets .positive{outline:2px solid #ff5846}
-#sockets .negative{box-shadow:0 0 0 2px #90b4ee}
-#boxMeter{background:#212326;border:4px solid #e39b2d;padding:8px;border-radius:12px;margin:10px 0}
-#boxLCD{font:bold 26px monospace;background:#cad9b7;color:#131d13;padding:4px 12px;border-radius:5px}
-#boxMeter button{padding:7px;margin-top:6px}
-#probeV{background:#a22d2b}#probeC{background:#0b0e11}
-#boxMeter .chosen{outline:2px solid #ffca64}
-#notice,#tray{color:#ffd485;margin:9px 0;font-size:14px}
-#lid{columns:3;background:#dadbd3;color:#151c23;padding:14px;border:6px ridge #525862;border-radius:10px;margin-bottom:12px;font-size:14px}
+#scene #spot0.plain,#scene #coilZoom{background:none;border:none;box-shadow:none}
+#scene .plain span{display:none}
+#scene #coilZoom{left:34%;top:33%;width:22%;height:13%;z-index:1}
+#box{max-width:1210px;margin:auto;padding:0 6px 12px}
+#box nav{margin:6px 0;gap:5px;flex-wrap:nowrap}
+#box nav select{min-width:0;flex:1;max-width:270px;margin-left:auto}
+#box button,#box select{padding:9px;font-size:clamp(12px,1.25vw,16px);white-space:nowrap;background:linear-gradient(#343b41,#13171c);border:1px solid #59616b;box-shadow:0 2px 6px #0007}
+#box .on,#box #take,#box button.chosen{background:linear-gradient(#7fffd7,#25cd98);color:#071e17;font-weight:bold}
+#lid{columns:3;background:#dadbd3;color:#151c23;padding:10px;border:5px ridge #525862;border-radius:10px;font-size:13px}
 #lid div{break-inside:avoid;padding:5px;border-bottom:1px solid #0002}
 #lid b{color:#102f47}
-#scene #spot0{cursor:pointer}
-@media(max-width:940px){.baygrid{grid-template-columns:1.2fr 1fr;gap:8px}#inspect{padding:9px}#box{padding:0 6px}#box nav{gap:5px}#fuselane,#relaylane{gap:5px}#fuselane button{font-size:12px;gap:2px}.blade{font-size:14px;padding:3px}#lid{columns:2}.casebox{min-height:340px}}
-@media(max-width:710px){.baygrid{display:block}.casebox{min-height:280px}#boxMode{margin:0}#sockets{min-height:74px}#lid{font-size:12px;padding:6px}#fuselane{gap:4px}.blade:before,.blade:after{width:4px}#boxMeter .row{gap:5px}#purpose{min-height:0}#box nav button{padding:7px}#box nav{margin:6px 0}}
-.baygrid>div{min-width:0}
-#tray,#landing{border:2px dashed #536475;border-radius:13px;background:linear-gradient(#253340,#101820);display:flex;align-items:center;padding:7px 10px;gap:12px;min-height:65px;color:#b9ccdb}
+.baygrid{display:grid;grid-template-columns:55% 45%;position:relative;background:#0b0d0f;isolation:isolate;border-radius:15px;overflow:hidden}
+.casebox{position:relative;background:url(bench.webp) 0 49%/203% auto;aspect-ratio:946/856;container-type:inline-size}
+#banks,#notice{position:absolute;display:flex;justify-content:center;gap:5px;left:2%;right:2%;top:2%}
+#banks button{padding:7px 2%;font-weight:600}
+#notice{top:auto;bottom:2%;margin:auto;width:fit-content;padding:6px 10px;color:#ffdd97;background:#080e15ed;border-radius:7px;text-align:center;font-size:clamp(11px,2.7cqw,16px)}
+#notice:empty{display:none}
+#fuselane,#relaylane{display:grid;position:absolute}
+#fuselane{inset:25.5% 56% 21.3% 13.4%;grid-template-rows:repeat(6,1fr);background:#08090a;gap:1%}
+#relaylane{inset:24% 8.3% 20% 46%;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6% 4%;background:#090a0d}
+#box [data-seat],#box [data-loose],#box #ghost{position:relative;display:flex;align-items:center;border:0;padding:0;background:#07080a;box-shadow:none;min-width:0;min-height:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;border-radius:5px}
+#box [data-seat] i{background:linear-gradient(110deg,#ccc,#fff,#bbb);color:#111;width:28%;height:98%;font:bold 3.25cqw Arial;display:grid;place-items:center}
+.blade{position:relative;width:71%;height:93%;margin-left:auto}
+.art{position:absolute;inset:0;width:100%;height:100%;min-width:0;pointer-events:none}
+.blade em,#relaylane em,#items em,#ghost em{position:absolute;left:30%;top:15%;width:41%;height:70%;display:grid;place-items:center;font:bold 3.8cqw Arial;background:var(--c);box-shadow:0 0 5px var(--c);border-radius:4px}
+#relaylane em{inset:26% 14%;width:auto;height:auto;font-size:7cqw;background:linear-gradient(140deg,#44454b,#2a2a31);box-shadow:0 0 6px #303136}
+#box .casebox .picked,#box .chosenItem{outline:2px solid #ffbc45;outline-offset:-2px;z-index:1}
+#box .casebox .related,#box .casebox .empty.picked{outline:2px solid var(--mint);outline-offset:-2px}
+#box .casebox .empty .blade{background:linear-gradient(90deg,#121212 12%,#e0ad46 13% 17%,#121212 18% 82%,#e0ad46 83% 87%,#121212 88%)}
+#inspect{display:grid;grid-template-columns:56% 44%;padding:4%;gap:2%;background:linear-gradient(120deg,#1d2024,#08090b);border:3px ridge #565960;border-radius:14px;align-items:center}
+#info,#boxMeter{display:grid;gap:9px;min-width:0}
+#labelPart{font-size:clamp(16px,2vw,26px)}
+#purpose{font-weight:600;font-size:clamp(13px,1.6vw,22px)}
+#actions,#boxMeter .row{display:flex;gap:5px;flex-wrap:wrap}
+#actions button,#boxMeter .row button{flex:1}
+#sockets{position:relative;color:#b9c9d6;display:flex;gap:4px;align-items:center;justify-content:center;text-align:center;font-size:13px}
+#sockets.socket{aspect-ratio:1;width:85%;max-width:220px;margin:auto;background:url(bench.webp) 61.45% 0/513.37% auto}
+#box #sockets.socket button{position:absolute;width:32%;height:32%;background:transparent;box-shadow:none;border:0;color:transparent}
+.socket button:first-child{top:6%;left:34%}.socket button:nth-child(2){left:5%;top:34%}.socket button:nth-child(3){right:5%;top:34%}.socket button:last-child{bottom:6%;left:34%}
+#sockets .positive{outline:2px solid #f24739}#sockets .negative{box-shadow:inset 0 0 0 3px #8abcff!important}
+#dmm{position:relative;width:92%;margin:auto;aspect-ratio:432/850;background:url(bench.webp) 89.38% 0/444.444% auto;container-type:inline-size;border-radius:18%/10%}
+#boxLCD{position:absolute;inset:12.5% 14% 73% 16%;background:linear-gradient(#899775,#bccda0);color:#0e170e;font:bold 14.3cqw monospace;letter-spacing:-.08em;display:grid;place-items:center}
+#boxMeter>button{overflow:hidden;text-overflow:ellipsis;touch-action:none}
+#box #probeV{border-color:#e55042}
+#cords{position:absolute;inset:0;height:100%;min-width:0;pointer-events:none;z-index:4}
+#tray,#landing{border:3px ridge #505965;border-radius:13px;background:linear-gradient(#252b33,#101418);display:flex;align-items:center;padding:5px 10px;gap:12px;min-height:70px;color:#b9ccdb;margin:5px 0}
 #items{position:relative;display:flex;gap:9px;overflow-x:auto;min-width:0;padding:4px;align-items:center}
-#count,#items button{white-space:nowrap}
-#items button,#ghost{background:linear-gradient(140deg,#4c525c,#181d23);box-shadow:0 3px 4px #000b;font-weight:bold;color:white}
-#items .chosenItem{outline:2px solid #ffc155}
-[data-seat],[data-loose]{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
-#ghost,#landing{position:fixed;z-index:101;pointer-events:none;border-radius:10px;padding:13px 18px;box-shadow:0 8px 18px #000b;border:2px solid var(--mint)}
+#count{white-space:nowrap}
+#box #items button,#box #ghost{width:72px;height:52px;flex:none;color:white}
+#box #items em,#box #ghost em{left:10%;width:54%;height:56%;top:22%;background:#30333c;font-size:17px}
+#box #ghost,#landing{position:fixed;z-index:101;pointer-events:none;border-radius:9px;box-shadow:0 8px 18px #000b;border:2px solid var(--mint)}
 #landing{bottom:4px;left:8%;width:84%;justify-content:center;pointer-events:auto;z-index:100}
-#landing[hidden]{display:none}
 .lift{opacity:.32}
 .casebox .dropOK{outline:2px dashed var(--mint)!important}
-.dropOver,#tray.dropOver,#relaylane .dropOver,#fuselane .dropOver{outline:3px solid var(--mint)!important;background:#115348!important}
-#relaylane .empty{color:#bac6d0;font-size:16px;background:linear-gradient(#ffc75b,#895521) center 12%/22% 6%,linear-gradient(#ffc75b,#895521) center 88%/22% 6%,linear-gradient(#ffc75b,#895521) 12% center/6% 25%,linear-gradient(#ffc75b,#895521) 88% center/6% 25%,#08090b!important;background-repeat:no-repeat!important}
-#actions{gap:6px;margin-bottom:8px}
-#take{background:var(--mint);color:#082923;font-weight:bold}
-#notice{margin:4px 0}
-#boxMode{max-width:100%}
-@media(max-width:710px){#fuselane button{min-height:34px}#inspect{padding:9px}#sockets button{min-width:0;padding:9px 3px}#actions button{padding:8px 6px}#tray{margin:7px 0}.casebox{gap:3%;grid-template-columns:1.55fr 1fr}#relaylane button{font-size:16px}}
-@media(max-width:380px){#fuselane button{padding:1px;font-size:11px}.blade{font-size:12px;padding:2px}#fuselane i{width:auto}#relaylane .empty{font-size:12px}}
+.dropOver,#tray.dropOver{outline:3px solid var(--mint)!important}
+@media(max-width:740px) and (orientation:portrait){
+.baygrid{display:flex;flex-direction:column}
+#inspect{order:2;padding:9px;grid-template-columns:47% 51%}
+#boxMeter{grid-template-columns:46% 52%;gap:4px;align-items:center}
+#dmm{grid-row:1/4;width:100%}
+#boxMeter .row{gap:2px}
+#box button,#box select{padding:7px 4px;font-size:12px}
+#info{gap:5px}#sockets.socket{width:65%;max-width:116px}
+#lid{columns:2;font-size:11px}
+#tray{min-height:58px}
+}
+@media(orientation:landscape) and (max-height:600px){
+body:has(#box:not([hidden])) header{display:none}
+#box{max-width:min(100%,224dvh)}
+.baygrid{grid-template-columns:48% 52%}
+#inspect{padding:6px;grid-template-columns:42% 56%}
+#box button,#box select{padding:5px;font-size:12px}
+#boxMeter{grid-template-columns:50% 48%;gap:4px}
+#dmm{grid-row:1/4}
+#sockets.socket{max-width:120px}
+#info{gap:5px}
+}
+#box nav select{height:34px;padding:0 6px;appearance:auto;line-height:normal}
+#box #sockets.socket button{width:29%;height:29%}
+.socket button:first-child,.socket button:last-child{left:35.5%}
+.socket button:nth-child(2),.socket button:nth-child(3){top:35.5%}
+#box .casebox{align-self:center;width:100%}
+#box #items .blade em,#box #ghost .blade em{inset:10% 27%;width:auto;height:auto;font-size:14px;background:var(--c)}
+#box .empty.picked{box-shadow:inset 0 0 12px #00ffd5}
+#box .picked{outline-offset:0}
+#box .casebox #relaylane em{background:linear-gradient(130deg,#414247,#303138);box-shadow:0 0 8px 5px #36373c}
+#car.servicing :is(#coilZoom,.device,#picker,.z,.point,.spot,#leads,#mobile,#strip,#readouts,#launch,#desc){display:none!important}
+#service,#serviceNav{display:none}
+#car.servicing :is(#service,#serviceNav){display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px auto;padding:0 8px;max-width:980px}
+#car.servicing #scene{margin:auto;width:min(100%,980px,133dvh);max-height:none;aspect-ratio:590/400}
+#car.servicing #photo{width:283.39%;height:235.25%;left:-74.576%;top:-50%;transform:none!important}
+#car.servicing #photo .mask{display:none}
+#scene #photo .piece{position:absolute;background:transparent;border:0;border-radius:12%;pointer-events:none;touch-action:none;box-shadow:none;padding:0;user-select:none;-webkit-touch-callout:none}
+#car.servicing #photo .piece{pointer-events:auto}
+#car.servicing #photo .piece.focused{outline:2px solid #ffc756}
+#car.servicing #photo .piece:hover,#car.servicing #photo .piece.dest{outline:2px solid #52f7d0}
+#scene #photo .piece.well{background:radial-gradient(circle,#08090b 0 41%,#3a3b40 45%,#101214 52%,#939298 55%,#c2bfc0 62%,#8d8885 73%);box-shadow:inset 1px 2px 6px #0007}
+.piece.well.filled:before{content:'';position:absolute;inset:25%;border-radius:50%;background:radial-gradient(#cbcbd0 10%,#343436 14%,#faf8eb 20% 39%,#86868e 44%,#19191e 55%,#b5b4b1 61%,#757372 68%)}
+#scene #photo .piece.detached{background:linear-gradient(#19191c 0 33%,#aaa8a8 36%,#bdb9b7 58%,#999 58%,#d1cecd);border-radius:2px}
+#scene #photo .piece.detached:after{content:'';position:absolute;top:56%;left:0;width:100%;height:100%;background:url(bay.png) var(--x) 43.1%/4180% 2352%;border-radius:12%;box-shadow:1px 3px 4px #0009}
+#scene #photo .piece.detached:before{content:'';position:absolute;top:6%;left:12%;width:76%;height:21%;background:repeating-linear-gradient(90deg,#09090a 0 16%,#c5a263 17% 23%)}
+#pocket{display:flex;align-items:center;gap:9px;overflow:auto;min-height:74px;width:100%;background:linear-gradient(#232a31,#101318);border:3px ridge #555e68;border-radius:13px;padding:5px 10px;color:#b1bfcb}
+#pocket button,#engineGhost{flex:none;padding:4px 9px;display:grid;place-items:center;gap:2px;font-size:12px;touch-action:none;user-select:none;-webkit-touch-callout:none}
+#engineGhost{position:fixed;pointer-events:none;z-index:20000;background:#111b;border-radius:8px}
+.coilIcon{width:42px;height:40px;background:url(bay.png) 36% 37.2%/2200% auto;clip-path:polygon(9% 22%,30% 20%,37% 3%,90% 3%,99% 26%,98% 90%,30% 90%,25% 79%,4% 72%)}
+.plugIcon{height:40px;width:15px;clip-path:polygon(35% 0,65% 0,65% 10%,82% 10%,82% 50%,100% 50%,100% 64%,84% 64%,84% 96%,63% 100%,21% 96%,21% 64%,0 64%,0 50%,20% 50%,20% 10%,35% 10%);background:linear-gradient(90deg,#4446,transparent,#0007),linear-gradient(#888 10%,ivory 10% 50%,#888 50%,#fff 60%,transparent 65%),repeating-linear-gradient(#bebebe 0 2px,#666 2px 4px)}
+#svcNote{flex:1;min-width:125px;font-size:14px}
+#svcAction{background:var(--mint);color:#091a17;font-weight:bold}
+#svcNote small{margin-top:3px}
+#serviceNav b{margin:auto}
+@media(max-height:500px) and (orientation:landscape){
+body:has(#car.servicing:not([hidden])) header{display:none}
+#car.servicing #scene{width: min(100%,83dvh)}
+#car.servicing #service{flex-wrap:nowrap}
+#pocket{width:36%}
+}
+#modeWrap{position:relative;min-width:0;margin-left:auto;max-width:175px;flex:1;background:#202733;border:1px solid #495564;border-radius:8px;padding:8px 4px;font-size:12px;white-space:nowrap;overflow:hidden;text-align:center}
+#box #boxMode{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+#modeWrap:focus-within{outline:2px solid var(--mint)}
+#modeText:after{content:' ▾'}
+@media(max-width:370px){#box nav{gap:3px}#box nav button,#modeWrap{font-size:11px}}
+#boxMeter #probeC,#boxMeter #probeV{font-size:clamp(10px,1vw,15px)}
+#box #relaylane .empty.picked{outline:3px solid #54f5d6;outline-offset:-2px}
+#pocket button{touch-action:pan-x}
+#box #items button .art{pointer-events:none}
+#box #items button>*{pointer-events:none}
+#box #ghost{transform:rotate(9deg)}
+#car #dash,#car #meter{background:linear-gradient(130deg,#25272b,#0d0e10);border:1px solid #494b50;padding:4px 7px;box-shadow:0 6px 12px #0009;border-radius:12px}
+#car #dash{max-width:385px}
+#car #cluster{position:relative;display:block;aspect-ratio:537/391;background:url(key.webp) center/100% 100%;border-radius:8%;overflow:hidden;width:100%;container-type:inline-size}
+#car #cluster svg{position:absolute;inset:0;width:100%;max-width:none;height:100%;min-width:0;pointer-events:none}
+#cluster #needle{transform-origin:174px 180px}
+#car #cluster #turnKey{position:absolute;left:63%;top:36%;width:25%;height:46%;background:url(key.webp) 84% 66.667%/400% 217.39%;border-radius:45%;box-shadow:none;border:0;transform-origin:50% 32%;transition:transform .18s;clip-path:polygon(0 0,100% 0,100% 100%,38% 100%,38% 64%,0 64%)}
+#car #cluster #turnKey.off{transform:rotate(32deg)}
+#car #cluster #turnKey.starting{transform:rotate(-32deg)}
+#lampShade{position:absolute;left:54%;top:8%;width:38%;height:13%;border-radius:9px;background:#161617e6;pointer-events:none}
+#cluster #gas{position:absolute;bottom:11%;left:23%;width:48%;margin:0;height:9%;appearance:none;background:#0a0a0b;border-radius:9px;border:1px solid #444}
+#gas::-webkit-slider-thumb{appearance:none;background:linear-gradient(#ffdc61,#f49700);width:11cqw;height:6cqw;border-radius:4px;box-shadow:0 2px 6px #0009}
+#pedal{position:absolute;bottom:6%;right:5%;font:bold 4cqw Arial}
+#motorState{min-height:0;font-size:12px;color:#c1cbd2}
+#keyRow{display:flex;align-items:center;gap:4px;margin:4px 0}
+#car #keyRow button{flex:1;padding:5px}
+#car #meterView{position:relative;aspect-ratio:432/850;background:url(bench.webp) 89.38% 0/444.444% auto;border-radius:18%/10%;width:74%;margin:auto;container-type:inline-size}
+#car #lcd{position:absolute;inset:12.5% 14% 73% 16%;margin:0;padding:0;background:linear-gradient(#899775,#bccda0);color:#0e170e;font:bold 14.3cqw monospace;letter-spacing:-.08em;display:grid;place-items:center}
+#car #meter small{display:none}
+#car #meter label{font-size:12px}
+#car #meter select{padding:4px}
+#car .grip{padding:2px 4px;font-size:13px}
+#car .grip button{padding:1px 5px}
+#car #scene #dash{width:clamp(210px,23%,308px)}
+#car #scene #meter{width:clamp(165px,17%,255px);top:9%}
+#mobile{justify-items:center}
+#mobile #meter{max-width:330px}
+#mobile #meterView{width:50%}
+@media(max-height:500px) and (orientation:landscape){
+#car #scene #meterView{width:54%}
+#car #scene #dash{width:190px}
+#car #scene #meter{width:156px}
+#car #scene #motorState{font-size:11px}
+}
+@media(max-width:670px) and (orientation:portrait){
+#mobile #cluster{width:68%;float:left}
+#mobile #keyRow{display:grid;gap:8px;padding:8px}
+#mobile #dash #motorState{margin:4px}
+}
 </style>
-<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.5.0</small></header>
+<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.6.0</small></header>
 <div id=car>
+<div id=serviceNav><button onclick="leaveEngine()">‹ Под капот</button><b>Зажигание</b><button id=svcKey onclick="setKey(ign?0:1)"></button></div>
 <div id=scene>
+<button id=coilZoom aria-label="Катушки зажигания" onclick="enterEngine()"></button>
 <div id=photo><img src="bay.png" alt="Моторный отсек 1.6 MPI"><div class=mask style="left:0;top:0;width:17.5%;height:8%">AutoLab</div><div class=mask style="left:95%;top:3%;width:5%;height:16%">MPI</div><div class=mask style="left:0;bottom:0;width:21.6%;height:19.5%">1.6 MPI　 /　 12 V</div></div>
 <svg id=leads></svg>
 <button id=picker onclick="$('rack').hidden=!$('rack').hidden">☰ Инструменты</button>
@@ -190,46 +298,52 @@ header button{padding:5px 8px}
 <button class=z style="top:max(20%,60px)" onclick="scale=1;view()">1×</button>
 <div id=dash class=device>
 <div class=grip>⠿　Зажигание <button aria-label="Скрыть панель" onclick="instrument('dash')">×</button></div>
-<div id=cluster><svg viewBox="0 0 120 118"><circle cx="60" cy="60" r="56" fill="#0b1014" stroke="#828990" stroke-width="3"/><g id=ticks></g><path id=needle stroke="#ff583c" d="M60 66V21"/><circle cx="60" cy="60" r="6" fill="#626972"/><text x="60" y="84" id=rpm></text><text x="60" y="98">об/мин</text></svg>
-<div><div id=motorState></div>
-<button id=offKey onclick="setKey(0)">0</button> <button id=key onclick="setKey(1)">I</button> <button id=crank onclick="setKey(2)">Пуск</button>
-<label style="display:block;margin:4px 0 0">Газ <span id=pedal></span><input aria-label="Газ" id=gas type=range min=0 max=100 value=0 oninput="dashboard(model().I)"></label>
-</div></div></div>
+<div id=cluster>
+<svg viewBox="0 0 537 391"><path d="M66 189L161 172L165 185L66 194Z" style="fill:#1e1e20;stroke:#1e1e20"/><path id=needle stroke="#ff3926" d="M174 180V61" style="stroke-width:9"/><circle cx="174" cy="180" r="20" fill="#242427" stroke="#151516" stroke-width="2"/><text x="174" y="252" id=rpm style="font: bold 27px monospace"></text></svg>
+<div id=lampShade></div><button id=turnKey aria-label="Повернуть ключ" onclick="setKey(!ign?1:engine?0:2)"></button>
+<input aria-label="Газ" id=gas type=range min=0 max=100 value=0 oninput="dashboard(model().I)"><span id=pedal></span>
+</div>
+<div id=keyRow><button id=offKey onclick="setKey(0)">0</button><button id=key onclick="setKey(1)">I</button><button id=crank onclick="setKey(2)">Пуск</button></div><div id=motorState></div></div>
 <div id=meter class=device hidden>
 <div class=grip>⠿　V ⎓　 <button aria-label="Скрыть мультиметр" onclick="instrument('meter')">×</button></div>
-<div id=lcd></div>
+<div id=meterView><div id=lcd></div></div>
 <label><button id=vlead class=lead onclick="probe=0;jumper()">V</button><select id=hot aria-label="Красный щуп" onchange="pinSelect(0,this.selectedIndex)"></select></label>
 <label><button id=clead class=lead onclick="probe=1;jumper()">COM</button><select id=cold aria-label="Чёрный щуп" onchange="pinSelect(1,this.selectedIndex)"></select></label>
 <small>Выбери щуп и коснись точки</small>
 </div>
 </div><div id=mobile></div>
+<div id=service><div id=svcNote role=status></div><button id=svcAction onclick="actEngine(cyl,task,cylinders[cyl][task]?'remove':'return')"></button><button id=svcNew onclick="actEngine(cyl,task,'new')">Заменить</button><div id=pocket></div></div><div id=engineGhost hidden></div>
 <div id=launch role=status></div><div id=readouts><b id=carState></b><span id=carRelay></span><span id=bar></span><span id=carRpm></span></div>
-<div id=strip class=row><button onclick="instrument('meter')">Мультиметр</button><button onclick="instrument('dash')">Панель</button><button onclick="focusPart(0)">Блок реле и предохранителей</button><button onclick="focusPart(1)">АКБ</button><button onclick="focusPart(2)">ЭБУ</button><button class=right onclick="bench()">К цепи насоса →</button></div>
-<div style="padding:12px"><small id=desc>0 — выключить, I — зажигание, «Пуск» — стартер. Перемещай приборы за заголовок в горизонтальном режиме. Блок реле открывается кнопкой под фото.</small></div>
+<div id=strip class=row><button onclick="enterEngine()">Катушки и свечи</button><button onclick="instrument('meter')">Мультиметр</button><button onclick="instrument('dash')">Панель</button><button onclick="focusPart(0)">Блок реле и предохранителей</button><button onclick="focusPart(1)">АКБ</button><button onclick="focusPart(2)">ЭБУ</button><button class=right onclick="bench()">К цепи насоса →</button></div>
+<div style="padding:12px"><small id=desc>0 — выключить, I — зажигание, «Пуск» — стартер. Перемещай приборы за заголовок в горизонтальном режиме. Нажми на блок под капотом или на катушки зажигания.</small></div>
 </div>
 <div id=box hidden>
-<nav><button onclick="closeBox()">← Под капот</button><button onclick="lidOpen=!lidOpen;renderBox()">Крышка · обозначения</button><button id=boxIgn onclick="setKey(ign?0:1)">Зажигание</button><select id=boxMode aria-label="Режим блока" onchange="$('mode').selectedIndex=this.selectedIndex;start()"></select></nav>
+<nav><button onclick="closeBox()">‹ Под капот</button><button onclick="lidOpen=!lidOpen;renderBox()">Крышка</button><button id=boxIgn onclick="setKey(ign?0:1)"></button><div id=modeWrap><span id=modeText></span><select id=boxMode aria-label="Режим блока" onchange="$('mode').selectedIndex=this.selectedIndex;start()"></select></div></nav>
 <div id=lid hidden></div>
 <div class=baygrid>
-<div>
-<div class=casebox><div id=fuselane></div><div id=relaylane></div></div>
+<div class=casebox>
+<div id=banks><button onclick="bank(0)">F1–6</button><button onclick="bank(1)">F7–12</button><button onclick="bank(2)">F13–18</button><button onclick="bank(3)" id=moreK></button></div>
+<div id=fuselane></div><div id=relaylane></div>
+<div id=notice role=status></div>
+</div>
+<div id=inspect>
+<div id=info>
+<div class=row><b id=labelPart></b><button id=askHelp onclick="asked=true;renderBox()">Назначение</button></div>
+<div id=purpose></div>
+<div id=sockets></div>
+<div id=actions><button id=take onclick="swapPart(false)"></button><button id=newPart onclick="swapPart(true)">Заменить</button><button onclick="bench()">Схема насоса</button><button id=aux onclick="switchAux()"></button></div>
+</div>
+<div id=boxMeter>
+<div id=dmm><div id=boxLCD></div></div>
+<button id=probeV onclick="probe=0;renderBox()"></button><button id=probeC onclick="probe=1;renderBox()"></button>
+<div class=row><button onclick="testPin(5)">Масса</button><button onclick="testPin(0)">АКБ +</button></div>
+</div>
+</div>
+<svg id=cords></svg>
+</div>
 <div id=tray><b id=count></b><div id=items></div></div>
 <div id=ghost hidden></div><div id=landing hidden>Отпусти в лоток</div>
-<small>Нажми для выбора или удерживай и перетащи. Сначала выключи зажигание. Для перестановки освободи оба гнезда. Перенеси деталь из лотка в подсвеченное гнездо.</small>
-</div>
-<section id=inspect>
-<div class=row><strong id=labelPart></strong><button class=right id=askHelp onclick="asked=true;renderBox()">Назначение</button></div>
-<div id=purpose></div>
-<div class=row id=actions><button id=take onclick="swapPart(false)"></button><button onclick="swapPart(true)">Заменить</button><button onclick="bench()">Схема насоса</button></div>
-<div id=notice role=status></div>
-<button id=aux onclick="switchAux()"></button><div id=sockets></div>
-<div id=boxMeter>
-<div class=row><span>V ⎓</span><div id=boxLCD class=right></div></div>
-<div class=row><button id=probeV onclick="probe=0;renderBox()">V</button><button id=probeC onclick="probe=1;renderBox()">COM</button><button onclick="testPin(5)">Масса</button><button onclick="testPin(0)">АКБ +</button></div>
-</div>
 <small id=boxState></small>
-</section>
-</div>
 </div>
 <main id=work hidden><nav><button id=bBtn onclick="tab(false)">Диагностика</button><button id=cBtn onclick="tab(true)">Конструктор</button></nav>
 <div id=build hidden>
@@ -286,7 +400,129 @@ const sound=id=>installed(id)&&!otherFaults.has(id)
 const keyFeed=()=>ign&&sound('F2')
 const ecuOn=()=>keyFeed()&&sound('F1')&&sound('K1')
 const canCrank=()=>sound('F11')&&sound('K4')
-const canRun=I=>I>=5&&sound('F3')&&sound('F4')&&ecuOn()
+const cylinders=Array.from({length:4},()=>({connected:true,coil:true,plug:true}))
+let cyl=0,task='connector',lifted=null
+const servicing=()=>$('car').classList.contains('servicing')
+const firing=()=>cylinders.filter(c=>c.connected&&c.coil&&c.plug).length
+function enterEngine(){
+ $('rack').hidden=true
+ $('car').classList.add('servicing')
+ renderEngine();window.scrollTo(0,0)
+}
+function leaveEngine(){
+ cancelLift();$('car').classList.remove('servicing');view()
+}
+function actEngine(i,type,action){
+ const c=cylinders[i]
+ cyl=i;task=type
+ const fail=msg=>{$('svcNote').textContent=msg}
+ if(ign)return fail('Сначала выключи зажигание.')
+ if(type==='connector'){
+  if(!c.coil)return fail('Сначала установи катушку.')
+  c.connected=!c.connected;task=c.connected?'connector':'coil'
+ }else{
+  if(action==='remove'&&!c[type]||action!=='remove'&&c[type])return
+  if(type==='coil'&&c.connected)return fail('Отсоедини разъём катушки.')
+  if(type==='plug'&&c.coil)return fail('Сначала сними катушку.')
+  if(type==='coil'&&!c.plug)return fail('Сначала установи свечу.')
+  c[type]=action!=='remove'
+  task=c.coil?'connector':c.plug?'coil':'plug'
+ }
+ draw()
+ if(action==='new')$('svcNote').textContent='Цилиндр '+(i+1)+' · '+(type==='coil'?'Установлена новая катушка':'Установлена новая свеча')
+}
+function renderEngine(){
+ const c=cylinders[cyl]
+ $('svcKey').textContent=ign?'Зажигание · I':'Зажигание · 0'
+ $('svcKey').classList.toggle('on',ign)
+ $('pocket').innerHTML=''
+ cylinders.forEach((v,i)=>{
+  const top=$('top'+i),conn=$('conn'+i)
+  top.dataset.type=v.coil?'coil':'plug'
+  top.className='piece'+(v.coil?'':' well'+(v.plug?' filled':''))+(i===cyl&&task!=='connector'?' focused':'')
+  conn.className='piece'+(v.connected?'':' detached')+(i===cyl&&task==='connector'?' focused':'')
+  top.setAttribute('aria-label',(v.coil?'Катушка ':v.plug?'Свеча ':'Колодец ')+(i+1))
+  for(const type of ['plug','coil'])if(!v[type]){
+   const btn=document.createElement('button')
+   btn.dataset.type=type;btn.dataset.cyl=i;btn.dataset.return='yes'
+   btn.innerHTML=engineIcon(type,i)
+   btn.onclick=()=>{task=type;cyl=i;renderEngine()}
+   $('pocket').append(btn)
+  }
+ })
+ if(!$('pocket').children.length)$('pocket').textContent='Перетащи снятые детали сюда'
+ const name=task==='connector'?'Разъём':task==='coil'?'Катушка':'Свеча'
+ $('svcNote').innerHTML='Цилиндр '+(cyl+1)+' · '+name+'<small>'+(c.connected?'Разъём подключён':!c.coil?c.plug?'Катушка снята':'Колодец пуст':'Разъём отключён')+'</small>'
+ $('svcNew').hidden=task==='connector'||c[task]
+ $('svcAction').textContent=task==='connector'?c.connected?'Отсоединить':'Подключить':c[task]?'Снять':'Вернуть'
+}
+function engineIcon(type,i){return '<span class="'+type+'Icon"></span>'+(type==='coil'?'Катушка ':'Свеча ')+(i+1)}
+function cancelLift(){
+ if(!lifted)return
+ clearTimeout(lifted.timer);lifted=null
+ $('engineGhost').hidden=true
+ document.querySelectorAll('.dest,#pocket.dropOver').forEach(el=>el.classList.remove('dest','dropOver'))
+}
+function initEngine(){
+ for(const [i,x] of [612,704,797,890].entries()){
+  for(const conn of [false,true]){
+   const el=document.createElement('button')
+   el.id=(conn?'conn':'top')+i
+   el.dataset.cyl=i;el.dataset.type=conn?'connector':'coil'
+   el.setAttribute('aria-label','Разъём '+(i+1))
+   el.style.cssText='left:'+100*(x-(conn?20:47))/1672+'%;top:'+(conn?41.12:35.55)+'%;width:'+(conn?2.40:4.84)+'%;height:'+(conn?4.25:5.54)+'%;--x:'+100*(x-20)/1632+'%'
+   el.onclick=()=>{cyl=i;task=el.dataset.type;if(conn)actEngine(i,task);else renderEngine()}
+   $('photo').append(el)
+  }
+ }
+ let suppress=false
+ const wrap=$('car')
+ wrap.addEventListener('click',e=>{if(suppress&&e.detail){e.stopPropagation();suppress=false}},true)
+ wrap.addEventListener('pointerdown',e=>{
+  suppress=false
+  if(lifted){cancelLift();return}
+  const el=e.target.closest('[data-cyl]')
+  if(!el||!e.isPrimary||e.button!==0||el.dataset.type==='connector')return
+  const i=+el.dataset.cyl,type=el.dataset.type,back=!!el.dataset.return
+  if(!back&&!cylinders[i][type])return
+  el.setPointerCapture(e.pointerId)
+  const h=lifted={el,i,type,back,pid:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY}
+  h.begin=()=>{
+   if(lifted!==h)return
+   suppress=true
+   if(ign||!back&&cylinders[i].connected){
+    $('svcNote').textContent=ign?'Сначала выключи зажигание.':'Отсоедини разъём катушки.'
+    cancelLift();return
+   }
+   h.active=true
+   const g=$('engineGhost')
+   g.hidden=false;g.innerHTML=engineIcon(type,i);g.style.left=h.x-28+'px';g.style.top=h.y-60+'px'
+   if(back)$('top'+i).classList.add('dest')
+   else $('pocket').classList.add('dropOver')
+  };h.timer=setTimeout(h.begin,260)
+ })
+ wrap.addEventListener('pointermove',e=>{
+  const h=lifted
+  if(!h||h.pid!==e.pointerId)return
+  h.x=e.clientX;h.y=e.clientY
+  if(!h.active&&Math.hypot(h.x-h.sx,h.y-h.sy)>12){clearTimeout(h.timer);h.begin()}
+  $('engineGhost').style.left=h.x-28+'px';$('engineGhost').style.top=h.y-60+'px'
+ })
+ wrap.addEventListener('pointerup',e=>{
+  const h=lifted
+  if(!h||h.pid!==e.pointerId)return
+  cancelLift()
+  if(!h.active)return
+  const t=document.elementFromPoint(e.clientX,e.clientY)
+  if(h.back?t===$('top'+h.i):t?.closest('#pocket'))actEngine(h.i,h.type,h.back?'return':'remove')
+  else $('svcNote').textContent='Перемещение отменено.'
+ })
+ for(const name of ['pointercancel','lostpointercapture'])wrap.addEventListener(name,e=>{if(e.pointerId===lifted?.pid)cancelLift()})
+ for(const name of ['blur','resize','pagehide'])window.addEventListener(name,cancelLift)
+ document.addEventListener('visibilitychange',cancelLift)
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')cancelLift()})
+}
+const canRun=I=>firing()>=3&&I>=5&&sound('F3')&&sound('F4')&&ecuOn()
 const pumps=['F5','K2']
 function related(id){
  const p=parts[id]
@@ -402,7 +638,7 @@ function beginMove(h){
  }
  h.el.classList.add('lift')
  if(h.loose)for(const id of removed)if(fits(h.id,id))$('cell'+id).classList.add('dropOK')
- $('ghost').textContent=partLabel(origin[h.id])
+ $('ghost').innerHTML=loose(origin[h.id])
  $('ghost').style.background=ink[parts[h.id].amp]||'#39424c'
  $('ghost').hidden=false
  moveFrame()
@@ -428,7 +664,7 @@ function setupHandling(){
   if(h.moving)return
   const dx=h.x-h.sx,dy=h.y-h.sy
   if(!h.pan&&Math.hypot(dx,dy)>9){
-   if(e.pointerType==='mouse'&&h.timer)return beginMove(h)
+   if(h.timer&&(e.pointerType==='mouse'||(!h.loose&&dy>0)||h.loose&&dy<0&&Math.abs(dy)>Math.abs(dx)))return beginMove(h)
    clearTimeout(h.timer);h.pan=h.loose&&Math.abs(dx)>Math.abs(dy)?'x':'y'
   }
   if(h.pan==='y')window.scrollTo(0,h.top-dy)
@@ -455,6 +691,62 @@ function setupHandling(){
  document.addEventListener('visibilitychange',endMove)
  document.addEventListener('keydown',e=>{if(e.key==='Escape')endMove()})
 }
+let fuseBank=0,more=false
+function bank(n){
+ if(n===3)more=!more
+ else fuseBank=n
+ renderBox()
+}
+function art(x,y,w,h,style=''){
+ return '<svg class="art" style="'+style+'" viewBox="'+[x,y,w,h].join(' ')+'" preserveAspectRatio="none"><image href="bench.webp" width="1920" height="1024"/></svg>'
+}
+function blade(a){
+ const alt=a===5||a===30
+ return art(950,a===15?650:a===20?580:510,186,60,alt?'filter:hue-rotate('+(a===5?30:140)+'deg)':'')+(alt?'<em style="--c:'+ink[a]+'">'+a+'</em>':'')
+}
+function loose(id){
+ return parts[id].amp?'<span class="blade" style="width:100%;height:50%;font-size:15px">'+blade(parts[id].amp)+'</span>':art(950,390,154,112)+'<em>'+id+'</em>'
+}
+function wireBox(cursor){
+ const root=$('cords'),r=root.getBoundingClientRect()
+ const point=(el,u,v)=>{let b=el.getBoundingClientRect();return [b.left-r.left+b.width*u,b.top-r.top+b.height*v]}
+ root.innerHTML=['pos','neg'].map((key,j)=>{
+  let n=$(key).selectedIndex,id=pinOwner[n],cell=$('cell'+id)
+  const moving=cursor&&cursor.j===j
+  if(!moving&&(!cell||!cell.offsetWidth||blockedPin(n)))return ''
+  const [x,y]=moving?[cursor.x-r.left,cursor.y-r.top]:point(cell,...(parts[id].amp?[[.4,.5],[.9,.5]][fusePins[id].indexOf(n)]:[[.5,.27],[.30,.5],[.70,.5],[.5,.74]][relayPins[id].indexOf(n)]))
+  const [a,b]=point($('dmm'),j?.62:.80,.88),color=j?'#191c22':'#d92820',dx=j?-11:14
+  const flat=innerWidth>740||innerWidth>innerHeight
+  const d='M'+a+' '+b+' C '+a+' '+(b+46)+' '+(flat?x+45:a-87)+' '+(flat?r.height+38:b+60)+' '+(flat?x+dx*3:a-75)+' '+(flat?y+76:b)+(flat?'':' Q '+(a-90)+' '+(y+80)+' '+(x+dx*3)+' '+(y+76))
+  return '<path d="'+d+'" stroke="#888" style="stroke-width:6"/><path d="'+d+'" stroke="'+color+'" style="stroke-width:4"/><g transform="translate('+x+' '+y+') rotate('+(j?23:-29)+')"><path d="M0 0V25" stroke="#dedede"/><rect x="-5" y="21" width="10" height="70" rx="4" fill="'+color+'"/><rect x="-10" y="32" width="20" height="4" rx="2" fill="'+color+'"/></g>'
+ }).join('')
+}
+function socketAt(id,x,y){
+ const b=$('cell'+id).getBoundingClientRect(),u=x-b.left,v=y-b.top
+ if(parts[id].amp)return fusePins[id][+(u>b.width*.65)]
+ if(installed(id))return
+ const dx=u/b.width-.5,dy=v/b.height-.5
+ if(Math.hypot(dx,dy)<.10)return
+ return relayPins[id][Math.abs(dx)>Math.abs(dy)?(dx<0?1:2):(dy<0?0:3)]
+}
+function probes(){
+ for(const [j,key] of ['probeV','probeC'].entries()){
+  const el=$(key)
+  el.onpointerdown=e=>{if(e.isPrimary)el.setPointerCapture(e.pointerId)}
+  el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))wireBox({j,x:e.clientX,y:e.clientY})}
+  el.onpointerup=e=>{
+   if(!el.hasPointerCapture(e.pointerId))return
+   const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-seat],[data-pin]')
+   if(t){
+    const n=t.dataset.pin?+t.dataset.pin:socketAt(t.dataset.seat,e.clientX,e.clientY)
+    if(n!=null){if(t.dataset.seat)selectPart(t.dataset.seat);probe=j;pick(n)}
+   }
+   wireBox()
+  }
+  el.onpointercancel=()=>wireBox()
+ }
+ new ResizeObserver(()=>{if(!$('box').hidden)wireBox()}).observe($('inspect'))
+}
 function showTray(){
  const items=$('items')
  $('count').textContent='Лоток · '+removed.size
@@ -465,7 +757,7 @@ function showTray(){
   for(const id of removed){
    const el=document.createElement('button')
    el.dataset.loose=id
-   el.textContent=partLabel(origin[id])
+   el.innerHTML=loose(origin[id]);el.title=partLabel(origin[id]);el.setAttribute('aria-label',el.title)
    el.style.borderBottom='4px solid '+(ink[parts[id].amp]||'#929fae')
    el.onclick=()=>selectPart(id)
    items.append(el)
@@ -485,8 +777,8 @@ function openBox(){
 }
 function closeBox(){page('car')}
 function selectPart(id){
- sel=id;asked=false;lidOpen=false;$('notice').textContent='';renderBox()
- if(document.createElement&&innerHeight>=490)$('actions').scrollIntoView({block:'nearest'})
+ sel=id;asked=false;lidOpen=false;if(parts[id].amp)fuseBank=Math.floor((+id.slice(1)-1)/6);else if(+id.slice(1)>4)more=true;else if(+id.slice(1)<3)more=false;$('notice').textContent='';renderBox()
+
 }
 function swapPart(fresh){
  endMove()
@@ -514,6 +806,10 @@ function renderBox(){
  if(!ready||$('box').hidden)return
  const p=parts[sel],out=removed.has(sel),show=hintVisible()
  $('boxMode').selectedIndex=kind()
+ $('modeText').textContent=['Песочница','Практика 1','Практика 2','Давление','Обучение','Профи','Экзамен'][kind()]
+ $('newPart').hidden=!out
+ $('moreK').textContent=more?'К K1–4':'К K3–6'
+ Array.from($('banks').children).forEach((el,i)=>el.classList.toggle('on',i===fuseBank))
  $('boxIgn').classList.toggle('on',ign);$('boxIgn').textContent=ign?'Зажигание · I':'Зажигание · 0'
  $('lid').hidden=!lidOpen
  $('labelPart').textContent=partLabel(sel)+(sel!==origin[sel]?' ← '+origin[sel]:'')
@@ -525,11 +821,17 @@ function renderBox(){
   const el=$('cell'+id)
   el.className=[sel===id?'picked':'',removed.has(id)?'empty':'',show&&related(sel).split(', ').includes(id)?'related':''].join(' ')
   el.setAttribute('aria-pressed',String(sel===id))
-  if(parts[id].amp)el.querySelector('.blade').textContent=removed.has(id)?'·':parts[id].amp
+  const amp=parts[id].amp,k=+id.slice(1)
+  el.hidden=amp?Math.floor((k-1)/6)!==fuseBank:more?k<3:k>4
+  const empty=removed.has(id)
+  if(el.dataset.state!==String(empty)){
+   el.dataset.state=String(empty)
+   el.innerHTML=amp?'<i>'+id+'</i><span class="blade">'+(empty?'':blade(amp))+'</span>':empty?art(950,0,374,374):art(950,720,204,218)+'<em>'+id+'</em>'
+  }
   el.title=partLabel(id)+(removed.has(id)?' · снято':'')
  }
  const a=$('pos').selectedIndex,b=$('neg').selectedIndex
- const pin=(n,text)=>'<button class="'+(a===n?'positive ':'')+(b===n?'negative':'')+'" onclick="testPin('+n+')">'+text+'</button>'
+ const pin=(n,text)=>'<button data-pin="'+n+'" class="'+(a===n?'positive ':'')+(b===n?'negative':'')+'" onclick="testPin('+n+')">'+text+'</button>'
  const via=p.amp?p.via:sel
  $('aux').hidden=!['K3','K4','K5','K6'].includes(via)||strict()
  $('aux').textContent='Команда '+via+' · '+(commands.has(via)?'вкл':'выкл')
@@ -543,16 +845,20 @@ function renderBox(){
  $('boxLCD').textContent=$('display').textContent
  $('probeV').textContent='V · '+names[a];$('probeC').textContent='COM · '+names[b]
  $('probeV').classList.toggle('chosen',probe===0);$('probeC').classList.toggle('chosen',probe===1)
- $('boxState').textContent=$('status').textContent+' · '+$('pressure').textContent
+ wireBox();$('boxState').textContent=$('status').textContent+' · '+$('pressure').textContent
 }
 function initBox(){
- setupHandling()
+ probes();setupHandling()
  $('boxMode').innerHTML=$('mode').innerHTML
  for(const id of ids){
   const p=parts[id],el=document.createElement('button')
   el.id='cell'+id;el.setAttribute('aria-label',partLabel(id))
   el.innerHTML=p.amp?'<i>'+id+'</i><span class="blade" style="--c:'+ink[p.amp]+'">'+p.amp+'</span>':id
-  el.dataset.seat=id;el.onclick=()=>selectPart(id)
+  el.dataset.seat=id;el.onclick=e=>{
+   const n=e.detail&&sel===id?socketAt(id,e.clientX,e.clientY):null
+   selectPart(id)
+   if(n!=null)pick(n)
+  }
   $(p.amp?'fuselane':'relaylane').append(el)
   const row=document.createElement('div')
   row.innerHTML='<b>'+partLabel(id)+'</b> '+p.title+' · '+related(id)
@@ -561,8 +867,9 @@ function initBox(){
 }
 
 function start(){
+ cancelLift();for(const c of cylinders)c.connected=c.coil=c.plug=true;cyl=0;task='connector'
  endMove();otherFaults.clear();sel="K2";for(const id of ids)origin[id]=id
- removed.clear();commands.clear();asked=lidOpen=false
+ fuseBank=0;more=false;removed.clear();commands.clear();asked=lidOpen=false
  $('notice').textContent=''
  $('pos').selectedIndex=3;$('neg').selectedIndex=5
 
@@ -585,6 +892,7 @@ function fix(){
  $('msg').textContent='Готово. Включи зажигание и проверь результат.';draw()
 }
 function verify(){
+ if(firing()<4){$('msg').textContent=kind()===6?'Не сдал':'Установи свечи, катушки и разъёмы.';return}
  if(kind()===6){$('msg').textContent=ign&&test&&!removed.size&&!otherFaults.size&&!f.size?'Сдал':'Не сдал';return}
  $('msg').textContent=!ign||!test?'Включи зажигание и команду ЭБУ.':removed.size?'Верни снятые детали в блок.':otherFaults.size?'Проверь переставленные детали.':f.size?'Цепь неисправна. Продолжи диагностику.':'Проверка пройдена. Подача топлива восстановлена.'
 }
@@ -638,6 +946,7 @@ const units=[
  [.166,.5,.13,.19,'ЭБУ','ЭБУ замыкает цепь обмотки K2 на массу через вывод 85. Команду можно переключать на стенде.']
 ]
 function page(id){
+ cancelLift()
  endMove()
  $('box').hidden=true
  $('rack').hidden=true
@@ -653,9 +962,10 @@ function tab(build){
 function bench(){page('work');tab(false)}
 function view(){
  tx=Math.min(0,Math.max(1-scale,tx));ty=Math.min(0,Math.max(1-scale,ty))
+ Object.assign($('coilZoom').style,{left:100*(tx+.34*scale)+'%',top:100*(ty+.33*scale)+'%',width:22*scale+'%',height:13*scale+'%'})
  $('photo').style.transform='translate('+100*tx+'%,'+100*ty+'%) scale('+scale+')'
  units.forEach(([x,y,w,h],i)=>{
-  let el=$('spot'+i);el.hidden=!spots
+  let el=$('spot'+i);el.hidden=i!==0&&!spots;el.classList.toggle('plain',!spots)
   Object.assign(el.style,{left:100*(tx+(x-w/2)*scale)+'%',top:100*(ty+(y-h/2)*scale)+'%',width:100*w*scale+'%',height:100*h*scale+'%'})
  })
  if(drag)jumper();else layoutDevices()
@@ -671,6 +981,7 @@ function zoom(step){
  tx=.5-(.5-tx)*next/scale;ty=.5-(.5-ty)*next/scale;scale=next;view()
 }
 function mount(){
+ initEngine()
  initBox()
  const scene=$('scene')
  scene.addEventListener('scroll',()=>{scene.scrollTop=0;scene.scrollLeft=0})
@@ -746,6 +1057,7 @@ function stopMotor(){
  if(ready)$('gas').value=0
 }
 function setKey(n){
+ cancelLift()
  endMove()
  if(n===0)commands.clear()
  if(n===2&&engine||n===1&&engine===2)return
@@ -766,12 +1078,15 @@ function setKey(n){
 function speed(stage,gas){return stage===1?240:stage===2?820+Math.round(gas*51.8):0}
 function dashboard(I){
  if(!ready)return
+ renderEngine()
  if(!ign||engine===2&&!canRun(I))stopMotor()
  if(canRun(I)&&canCrank())$('launch').textContent=''
  const r=speed(engine,+$('gas').value)
- $('needle').style.transform='rotate('+(-130+r/7000*260)+'deg)'
+ $('turnKey').className=!ign?'off':engine===1?'starting':''
+ $('lampShade').hidden=ign&&engine!==2
+ $('needle').style.transform='rotate('+(-110+r/8000*220)+'deg)'
  $('rpm').textContent=r;$('carRpm').textContent=r+' об/мин'
- $('motorState').textContent=['Двигатель заглушён','Стартер…','Двигатель запущен'][engine]
+ $('motorState').textContent=['Двигатель заглушён','Стартер…',firing()<4?'Пропуски зажигания':'Двигатель запущен'][engine]
  $('pedal').textContent=$('gas').value+' %';$('gas').disabled=engine!==2
  ;['offKey','key','crank'].forEach((el,i)=>$(el).classList.toggle('active',i===(engine===1?2:+ign)))
  $('hot').selectedIndex=$('pos').selectedIndex;$('cold').selectedIndex=$('neg').selectedIndex
@@ -870,14 +1185,6 @@ function setupCabin(){
  for(let [which,id] of ['hot','cold'].entries()){
   names.forEach(n=>$(id).add(new Option(n)))
  }
- let s=''
- for(let i=0;i<=35;i++){
-  const a=(-130+i*260/35)*Math.PI/180
-  const x=r=>60+Math.sin(a)*r,y=r=>60-Math.cos(a)*r
-  s+='<line x1="'+x(51)+'" y1="'+y(51)+'" x2="'+x(i%5?48:44)+'" y2="'+y(i%5?48:44)+'" stroke="'+(i>=30?'#ff5332':'#eee')+'" stroke-width="2"/>'
-  if(!(i%5))s+='<text x="'+x(36)+'" y="'+(y(36)+4)+'">'+i/5+'</text>'
- }
- $('ticks').innerHTML=s
  contacts.forEach((v,i)=>{
   if(!v)return
   let el=document.createElement('button');el.className='point';el.id='pt'+i;el.textContent=v[2];el.title=names[i]
