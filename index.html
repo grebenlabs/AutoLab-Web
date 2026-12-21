@@ -41,8 +41,8 @@ header{padding:9px 3%;gap:8px}header strong{font-size:23px}
 #scene #photo .mask{position:absolute;background:linear-gradient(140deg,#1d2730,#080c12);color:#92a4b8;display:grid;place-items:center;font-size:1.55cqw;border:1px solid #49515b;border-radius:1cqw}
 #scene .z{z-index:5;right:0;width:max(6%,32px);height:max(10%,30px)}
 #scene #picker{left:0;top:0;width:max(18%,100px);height:max(10%,32px);z-index:6}
-#scene #rack{position:absolute;top:max(10%,32px);left:0;display:grid;gap:4px;padding:6px;background:#111a23;border-radius:8px;z-index:12}
-#scene #rack button,#scene .device button{position:static;font:inherit;padding:6px 9px;width:auto;box-shadow:none}
+#car #rack{position:absolute;top:max(10%,32px);left:0;display:grid;gap:4px;padding:6px;background:#111a23;border-radius:8px;z-index:12}
+#car #rack button,#scene .device button{position:static;font:inherit;padding:6px 9px;width:auto;box-shadow:none}
 #scene .device{position:absolute;touch-action:none;z-index:7;border:2px solid #565d62;background:linear-gradient(135deg,#31373c,#111419 65%);border-radius:14px;box-shadow:0 6px 18px #000b,inset 0 0 2px #fff7;font-size:clamp(12px,1.2cqw,17px);padding:6px;color:white}
 .grip{cursor:grab;display:flex;align-items:center;justify-content:space-between;font-weight:600;letter-spacing:.03em;color:#d4dde2;min-height:26px}
 #scene .device .grip button{border:0;background:none;color:white;padding:2px 6px;font-size:18px}
@@ -86,7 +86,7 @@ header{padding:9px 3%;gap:8px}header strong{font-size:23px}
  #scene .point{min-width:26px;height:26px}
 }
 
-#scene #rack{z-index:10000}
+#car #rack{z-index:10000}
 #scene #picker{z-index:9999}
 #scene .z{z-index:9998}
 #scene #meter{top:max(11%,34px)}
@@ -109,7 +109,7 @@ header button{padding:5px 8px}
 #mobile .chosen{outline:2px solid #ffcd55}
 #mobile #cluster svg{width:32%;min-width:0;max-width:130px}
 #scene #dash{max-height:none}
-#scene #rack{max-height:calc(100% - max(10%,32px));overflow:auto;touch-action:pan-y}
+#car #rack{max-height:calc(100% - max(10%,32px));overflow:auto;touch-action:pan-y}
 #scene #cluster>div{min-width:0}
 #scene .point{white-space:nowrap}
 #motorState{min-height:2.6em}
@@ -283,16 +283,99 @@ body:has(#car.servicing:not([hidden])) header{display:none}
 #mobile #keyRow{display:grid;gap:8px;padding:8px}
 #mobile #dash #motorState{margin:4px}
 }
+/* 0.6.1 — рабочая область автомобиля */
+body{font-family:Arial,sans-serif;background:#080b0f}
+body:has(#car:not([hidden])) header{display:none}
+#car{max-width:none}
+#car:not(.servicing) #scene{width:100%;max-height:none;aspect-ratio:1672/941;margin:auto;container-type:inline-size}
+#car:not(.servicing) #scene #picker{width:max(18%,124px);height:max(8.7%,37px);border:1px solid #525358;border-radius:0 0 12px 0;background:linear-gradient(#303136,#131416);color:white;font:bold clamp(13px,1.45cqw,22px) Arial}
+#picker span{color:#ffb831;margin-right:8px;font-size:1.2em}
+#scene .z{width:max(5.5%,34px);height:max(9.4%,34px);border:1px solid #67686c;color:#ffbe43;font:bold clamp(15px,2cqw,29px) Arial}
+#scene .z:nth-of-type(4){top:max(9.6%,35px)!important}
+#scene .z:nth-of-type(5){top:max(19.2%,70px)!important}
+#car #rack{position:absolute;inset:0 auto 0 0;width:min(315px,88%);max-height:none;z-index:20000;padding:12px;display:block;background:#101419f7;border-right:1px solid #545b60;box-shadow:0 0 0 200vw #0005;touch-action:pan-y;overflow:auto;overscroll-behavior:contain}
+#rack .top{display:flex;align-items:center;justify-content:space-between}
+#rack small{margin:2px 0 12px}
+#car #rack button{background:#24292f;border-color:#404850;width:100%;text-align:left;color:#f5f6f7;padding:11px 12px;margin:2px 0;font:15px Arial}
+#car #rack .top button{width:auto;padding:6px 12px;font-size:20px}
+#car #rack button:hover,#car #rack button[aria-pressed=true]{color:#ffbf4a;background:#36312a;border-color:#977440}
+#rack h4{margin:12px 0 4px;color:#a6b1bd;font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+#rack p{margin:12px 0;color:#b1bfcc;font-size:13px}
+#scene #photo .mask{background:#121518;color:white;font:600 1.65cqw Arial}
+#scene #photo .mask:last-of-type{background:linear-gradient(130deg,#23282f,#101216);border:2px ridge #51545a;border-radius:0 12px 0 0}
+#scene #photo .mask b{font:bold italic 2.8cqw Arial}
+#scene #photo .mask small{font-size:1.2cqw}
+#car #scene #dash{width:clamp(182px,22%,330px);border:2px ridge #575959;background:#141516;padding:3px;bottom:0}
+#scene #dash .grip{position:absolute;inset:0 0 auto;height:25px;z-index:2;min-height:0;color:transparent;background:none}
+#scene #dash .grip button{margin-left:auto;background:#111b;color:white;border-radius:50%;font-size:16px}
+#scene #dash #motorState{display:none}
+#scene #dash #keyRow{margin:1px 0}
+#scene #dash #keyRow button{font:600 12px Arial;padding:5px;border-color:#494a4d}
+#scene #dash #keyRow button.active{background:#ffb536;color:#111}
+#car #scene #meter{background:#141519;border-color:#62656a;top:10%;left:1%}
+#car #scene #meterView{width:85%}
+#car #rack[hidden],#mobile:empty,#car.servicing #car #rack{display:none}
+#car #readouts{font-size:13px;justify-content:center;gap:12px;background:#11151a;color:#ccd5de}
+#car #launch:not(:empty){position:absolute;z-index:80;bottom:5%;left:26%;max-width:60%;border-radius:8px}
+#car.servicing #launch{display:none}
+#car{position:relative}
+#car #serviceNav{padding-top:6px}
+@media(orientation:landscape){
+ #car:not(.servicing) #scene{width:min(100%,177.68dvh)}
+ #car:not(.servicing) #readouts{display:none}
+ #car:not(.servicing){min-height:100dvh;display:grid;align-content:center}
+ #car[hidden]{display:none!important}
+ #car #scene #meterView{width:min(84%,calc(50dvh - 57px))}
+}
+@media(orientation:portrait){
+ #car:not(.servicing) #scene{margin-top:0}
+ #car #mobile{padding:10px 6px}
+ #car #mobile #dash{max-width:480px}
+ #car #readouts{font-size:12px}
+ #car #rack{position:fixed;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);left:0;max-height:100dvh}
+}
+@media(prefers-reduced-motion:no-preference){#rack:not([hidden]){animation:slideRack .18s ease-out}@keyframes slideRack{from{transform:translateX(-100%)}to{transform:none}}}
+#car #rack{position:fixed;inset:env(safe-area-inset-top) auto env(safe-area-inset-bottom) env(safe-area-inset-left);max-height:100dvh;z-index:50000}
+#car #rack .top button{width:auto}
+#car #rack button{display:block}
+#car #rack button:focus-visible{outline:2px solid #ffc250}
+body:has(#rack:not([hidden])){overflow:hidden}
+@media(orientation:landscape) and (max-height:540px){
+ #car #rack{width:min(365px,75vw);padding:8px 12px}
+ #car #rack h4{margin:8px 0 3px}
+ #car #rack button{padding:9px 5px;font-size:13px}
+ #car #rack small{margin:0 0 6px}
+ #car #rack .pairs{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px}
+ #car #rack .pairs button{text-align:center;line-height:16px}
+ #car #rack .pairs button:last-child:nth-child(odd){grid-column:span 2}
+ #car #rack p{margin:6px 0;font-size:12px}
+}
 </style>
-<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.6.0</small></header>
+<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.6.1</small></header>
 <div id=car>
 <div id=serviceNav><button onclick="leaveEngine()">‹ Под капот</button><b>Зажигание</b><button id=svcKey onclick="setKey(ign?0:1)"></button></div>
 <div id=scene>
 <button id=coilZoom aria-label="Катушки зажигания" onclick="enterEngine()"></button>
-<div id=photo><img src="bay.png" alt="Моторный отсек 1.6 MPI"><div class=mask style="left:0;top:0;width:17.5%;height:8%">AutoLab</div><div class=mask style="left:95%;top:3%;width:5%;height:16%">MPI</div><div class=mask style="left:0;bottom:0;width:21.6%;height:19.5%">1.6 MPI　 /　 12 V</div></div>
+<div id=photo><img src="bay.png" alt="Моторный отсек 1.6 MPI"><div class=mask style="left:0;top:0;width:17.5%;height:8%">AutoLab</div><div class=mask style="left:95%;top:3%;width:5%;height:16%">MPI</div><div class=mask style="left:0;bottom:0;width:21.6%;height:19.5%"><b>AutoLab</b><small>1.6 MPI　 /　 12 V</small></div></div>
 <svg id=leads></svg>
-<button id=picker onclick="$('rack').hidden=!$('rack').hidden">☰ Инструменты</button>
-<div id=rack hidden><button onclick="instrument('meter')">Мультиметр</button><button onclick="instrument('dash')">Приборная панель</button><button onclick="spots=!spots;view();$('rack').hidden=true">Показать / скрыть узлы</button><button onclick="bench();$('rack').hidden=true">Схема насоса</button></div>
+<button id=picker aria-expanded=false aria-controls=rack onclick="drawer(true)"><span>☰</span>Инструменты</button>
+<div id=rack hidden role=dialog aria-label="Инструменты">
+<div class=top><strong>Auto<span>Lab</span></strong><button aria-label="Закрыть меню" onclick="drawer(false)">×</button></div>
+<small>Разработано в GrebenLabs · 0.6.1</small>
+<h4>Приборы</h4><div class=pairs>
+<button id=menuDash onclick="instrument('dash')">Приборная панель</button>
+<button id=menuMeter onclick="instrument('meter')">Мультиметр</button>
+</div><h4>Автомобиль</h4><div class=pairs>
+<button onclick="enterEngine()">Катушки и свечи</button>
+<button onclick="openBox()">Блок реле и предохранителей</button>
+<button onclick="focusPart(1)">Аккумулятор</button>
+<button onclick="focusPart(2)">ЭБУ</button>
+<button id=menuSpots onclick="spots=!spots;view()">Показать узлы</button>
+</div><h4>Схемы</h4><div class=pairs>
+<button onclick="bench()">Диагностика насоса</button>
+<button onclick="page('work');tab(true)">Конструктор схем</button>
+</div><p id=desc>Коснись катушек или блока реле на автомобиле. Для перемещения прибора потяни за верхний край.</p>
+</div>
 <button class=z style="top:0" onclick="zoom(.5)">＋</button>
 <button class=z style="top:max(10%,30px)" onclick="zoom(-.5)">−</button>
 <button class=z style="top:max(20%,60px)" onclick="scale=1;view()">1×</button>
@@ -314,8 +397,6 @@ body:has(#car.servicing:not([hidden])) header{display:none}
 </div><div id=mobile></div>
 <div id=service><div id=svcNote role=status></div><button id=svcAction onclick="actEngine(cyl,task,cylinders[cyl][task]?'remove':'return')"></button><button id=svcNew onclick="actEngine(cyl,task,'new')">Заменить</button><div id=pocket></div></div><div id=engineGhost hidden></div>
 <div id=launch role=status></div><div id=readouts><b id=carState></b><span id=carRelay></span><span id=bar></span><span id=carRpm></span></div>
-<div id=strip class=row><button onclick="enterEngine()">Катушки и свечи</button><button onclick="instrument('meter')">Мультиметр</button><button onclick="instrument('dash')">Панель</button><button onclick="focusPart(0)">Блок реле и предохранителей</button><button onclick="focusPart(1)">АКБ</button><button onclick="focusPart(2)">ЭБУ</button><button class=right onclick="bench()">К цепи насоса →</button></div>
-<div style="padding:12px"><small id=desc>0 — выключить, I — зажигание, «Пуск» — стартер. Перемещай приборы за заголовок в горизонтальном режиме. Нажми на блок под капотом или на катушки зажигания.</small></div>
 </div>
 <div id=box hidden>
 <nav><button onclick="closeBox()">‹ Под капот</button><button onclick="lidOpen=!lidOpen;renderBox()">Крышка</button><button id=boxIgn onclick="setKey(ign?0:1)"></button><div id=modeWrap><span id=modeText></span><select id=boxMode aria-label="Режим блока" onchange="$('mode').selectedIndex=this.selectedIndex;start()"></select></div></nav>
@@ -980,7 +1061,26 @@ function zoom(step){
  let next=Math.min(5,Math.max(1,scale+step))
  tx=.5-(.5-tx)*next/scale;ty=.5-(.5-ty)*next/scale;scale=next;view()
 }
+function drawer(open){
+ $('rack').hidden=!open
+ $('picker').setAttribute('aria-expanded',String(open))
+ if(open){
+  $('car').append($('rack'))
+  $('menuDash').setAttribute('aria-pressed',String(!$('dash').hidden))
+  $('menuMeter').setAttribute('aria-pressed',String(!$('meter').hidden))
+  $('menuSpots').textContent=spots?'Скрыть узлы':'Показать узлы'
+  $('rack').scrollTop=0
+  $('rack').querySelector('button').focus({preventScroll:true})
+ }else $('picker').focus({preventScroll:true})
+}
 function mount(){
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rack').hidden)drawer(false)})
+ document.addEventListener('click',e=>{
+  if($('rack').hidden||e.target.closest('#picker'))return
+  if(!e.target.closest('#rack')){e.stopPropagation();e.preventDefault();drawer(false)}
+  else if(e.target.closest('button'))drawer(false)
+ },true)
+
  initEngine()
  initBox()
  const scene=$('scene')
@@ -990,7 +1090,7 @@ function mount(){
  el.innerHTML='<span>'+unit[4]+'</span>';el.onclick=()=>focusPart(i);scene.append(el)
  })
  scene.onpointerdown=e=>{
- if(e.target!==scene||!e.isPrimary)return
+ if(e.target!==scene||!e.isPrimary||!$('rack').hidden||servicing())return
  scene.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,tx,ty]
  }
  scene.onpointermove=e=>{
@@ -1152,8 +1252,8 @@ function place(W,H,w,h,x,y,blocks){
 function moveBox(el,x,y){
  const scene=$('scene'),r=scene.getBoundingClientRect()
  const blocks=[]
- for(const b of scene.querySelectorAll('#picker,.z,.point,.device')){
-  if(b===el||b.hidden)continue
+ for(const b of scene.querySelectorAll('#picker,.z,.point,.device,#spot0,#coilZoom')){
+  if(b===el||b.hidden||scale!==1&&(b.id==='spot0'||b.id==='coilZoom'))continue
   const box=b.getBoundingClientRect()
   blocks.push({x:Math.floor(box.left-r.left+scene.scrollLeft),y:Math.floor(box.top-r.top+scene.scrollTop),w:Math.ceil(box.width)+1,h:Math.ceil(box.height)+1})
  }
@@ -1163,7 +1263,7 @@ function moveBox(el,x,y){
  return true
 }
 function layoutDevices(){
- if(!ready||$('car').hidden)return
+ if(!ready||$('car').hidden||servicing())return
  const scene=$('scene'),dock=$('mobile')
  if(scene.scrollTop||scene.scrollLeft){scene.scrollTop=0;scene.scrollLeft=0}
  const compact=scene.clientWidth<480||scene.clientHeight<245||matchMedia('(max-width:670px) and (orientation:portrait)').matches
@@ -1176,7 +1276,7 @@ function layoutDevices(){
  if(!compact){
   for(const el of panels){
    if(el.hidden)continue
-   if(!moveBox(el,el.offsetLeft,el.offsetTop))dock.append(el)
+   if(!moveBox(el,el.offsetLeft,el.dataset.moved?el.offsetTop:el.id==='dash'?scene.clientHeight-el.offsetHeight-5:el.offsetTop))dock.append(el)
   }
   jumper()
  }
@@ -1199,7 +1299,7 @@ function setupCabin(){
    grip.setPointerCapture(e.pointerId)
    origin=[e.clientX-el.offsetLeft,e.clientY-el.offsetTop]
   }
-  grip.onpointermove=e=>{if(origin&&e.isPrimary){moveBox(el,e.clientX-origin[0],e.clientY-origin[1]);jumper()}}
+  grip.onpointermove=e=>{if(origin&&e.isPrimary){el.dataset.moved='1';moveBox(el,e.clientX-origin[0],e.clientY-origin[1]);jumper()}}
   grip.onlostpointercapture=grip.onpointercancel=grip.onpointerup=()=>origin=null
  }
  ready=true;layoutDevices();draw()
