@@ -157,8 +157,28 @@ header button{padding:5px 8px}
 #scene #spot0{cursor:pointer}
 @media(max-width:940px){.baygrid{grid-template-columns:1.2fr 1fr;gap:8px}#inspect{padding:9px}#box{padding:0 6px}#box nav{gap:5px}#fuselane,#relaylane{gap:5px}#fuselane button{font-size:12px;gap:2px}.blade{font-size:14px;padding:3px}#lid{columns:2}.casebox{min-height:340px}}
 @media(max-width:710px){.baygrid{display:block}.casebox{min-height:280px}#boxMode{margin:0}#sockets{min-height:74px}#lid{font-size:12px;padding:6px}#fuselane{gap:4px}.blade:before,.blade:after{width:4px}#boxMeter .row{gap:5px}#purpose{min-height:0}#box nav button{padding:7px}#box nav{margin:6px 0}}
+.baygrid>div{min-width:0}
+#tray,#landing{border:2px dashed #536475;border-radius:13px;background:linear-gradient(#253340,#101820);display:flex;align-items:center;padding:7px 10px;gap:12px;min-height:65px;color:#b9ccdb}
+#items{position:relative;display:flex;gap:9px;overflow-x:auto;min-width:0;padding:4px;align-items:center}
+#count,#items button{white-space:nowrap}
+#items button,#ghost{background:linear-gradient(140deg,#4c525c,#181d23);box-shadow:0 3px 4px #000b;font-weight:bold;color:white}
+#items .chosenItem{outline:2px solid #ffc155}
+[data-seat],[data-loose]{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+#ghost,#landing{position:fixed;z-index:101;pointer-events:none;border-radius:10px;padding:13px 18px;box-shadow:0 8px 18px #000b;border:2px solid var(--mint)}
+#landing{bottom:4px;left:8%;width:84%;justify-content:center;pointer-events:auto;z-index:100}
+#landing[hidden]{display:none}
+.lift{opacity:.32}
+.casebox .dropOK{outline:2px dashed var(--mint)!important}
+.dropOver,#tray.dropOver,#relaylane .dropOver,#fuselane .dropOver{outline:3px solid var(--mint)!important;background:#115348!important}
+#relaylane .empty{color:#bac6d0;font-size:16px;background:linear-gradient(#ffc75b,#895521) center 12%/22% 6%,linear-gradient(#ffc75b,#895521) center 88%/22% 6%,linear-gradient(#ffc75b,#895521) 12% center/6% 25%,linear-gradient(#ffc75b,#895521) 88% center/6% 25%,#08090b!important;background-repeat:no-repeat!important}
+#actions{gap:6px;margin-bottom:8px}
+#take{background:var(--mint);color:#082923;font-weight:bold}
+#notice{margin:4px 0}
+#boxMode{max-width:100%}
+@media(max-width:710px){#fuselane button{min-height:34px}#inspect{padding:9px}#sockets button{min-width:0;padding:9px 3px}#actions button{padding:8px 6px}#tray{margin:7px 0}.casebox{gap:3%;grid-template-columns:1.55fr 1fr}#relaylane button{font-size:16px}}
+@media(max-width:380px){#fuselane button{padding:1px;font-size:11px}.blade{font-size:12px;padding:2px}#fuselane i{width:auto}#relaylane .empty{font-size:12px}}
 </style>
-<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.4.0</small></header>
+<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.5.0</small></header>
 <div id=car>
 <div id=scene>
 <div id=photo><img src="bay.png" alt="Моторный отсек 1.6 MPI"><div class=mask style="left:0;top:0;width:17.5%;height:8%">AutoLab</div><div class=mask style="left:95%;top:3%;width:5%;height:16%">MPI</div><div class=mask style="left:0;bottom:0;width:21.6%;height:19.5%">1.6 MPI　 /　 12 V</div></div>
@@ -193,14 +213,16 @@ header button{padding:5px 8px}
 <div class=baygrid>
 <div>
 <div class=casebox><div id=fuselane></div><div id=relaylane></div></div>
-<div id=tray></div>
+<div id=tray><b id=count></b><div id=items></div></div>
+<div id=ghost hidden></div><div id=landing hidden>Отпусти в лоток</div>
+<small>Нажми для выбора или удерживай и перетащи. Сначала выключи зажигание. Для перестановки освободи оба гнезда. Перенеси деталь из лотка в подсвеченное гнездо.</small>
 </div>
 <section id=inspect>
 <div class=row><strong id=labelPart></strong><button class=right id=askHelp onclick="asked=true;renderBox()">Назначение</button></div>
 <div id=purpose></div>
-<button id=aux onclick="switchAux()"></button><div id=sockets></div>
-<div class=row><button id=take onclick="swapPart(false)"></button><button onclick="swapPart(true)">Заменить</button><button onclick="bench()">Схема насоса</button></div>
+<div class=row id=actions><button id=take onclick="swapPart(false)"></button><button onclick="swapPart(true)">Заменить</button><button onclick="bench()">Схема насоса</button></div>
 <div id=notice role=status></div>
+<button id=aux onclick="switchAux()"></button><div id=sockets></div>
 <div id=boxMeter>
 <div class=row><span>V ⎓</span><div id=boxLCD class=right></div></div>
 <div class=row><button id=probeV onclick="probe=0;renderBox()">V</button><button id=probeC onclick="probe=1;renderBox()">COM</button><button onclick="testPin(5)">Масса</button><button onclick="testPin(0)">АКБ +</button></div>
@@ -224,7 +246,7 @@ header button{padding:5px 8px}
 <small>Учебная модель постоянного тока. Нагрузки заменены сопротивлениями. Для анализа сними провод повторным выбором той же пары точек. Сборка не меняет задание автомобиля.</small></section></div></div>
 <div id=diagnosis>
 <div class=row><h3>Цепь бензонасоса</h3><select class=right id=mode onchange="start()"><option>Песочница</option><option>Практика · одна неисправность</option><option>Практика · две неисправности</option><option>Задание · низкое давление</option><option>Обучение</option><option>Профессионал</option><option>Экзамен</option></select><button onclick="start()">↻ Заново</button></div>
-<nav><button onclick="openBox()">Блок реле</button><button id=power onclick="ign=!ign;$('msg').textContent='';draw()">Зажигание</button><button id=run onclick="test=!test;$('msg').textContent='';draw()">Команда ЭБУ</button><button id=live class=right onclick="lit=!lit;draw()">Подсветка</button></nav>
+<nav><button onclick="openBox()">Блок реле</button><button id=power onclick="setKey(ign?0:1)">Зажигание</button><button id=run onclick="test=!test;$('msg').textContent='';draw()">Команда ЭБУ</button><button id=live class=right onclick="lit=!lit;draw()">Подсветка</button></nav>
 <article><section><div class=row><b id=status></b><span id=relay></span><span id=pressure class=right></span></div><svg id=board viewBox="0 0 780 328"></svg><small id=legend></small></section>
 <aside><b>V ⎓</b>　Мультиметр<output id=display></output><button id=red onclick="probe=0;draw()">🔴 V</button> <button id=black onclick="probe=1;draw()">⚫ COM</button><p><small>Выбери щуп и нажми на точку схемы или выбери её в списке.</small></p><select id=pos onchange="draw()"></select><select id=neg onchange="draw()"></select></aside></article>
 <section id=tools><h3 id=head></h3><div id=faults></div><footer><select id=part></select><button onclick="fix()">Выполнить</button><button id=check class=on onclick="verify()">Проверить ремонт</button></footer><div id=msg role=status></div></section>
@@ -259,10 +281,12 @@ const installed=id=>!removed.has(id)
 const kind=()=> $('mode').selectedIndex
 const strict=()=>kind()>=5
 const hintVisible=()=>[0,4].includes(kind())||(!strict()&&asked)
-const keyFeed=()=>ign&&installed('F2')
-const ecuOn=()=>keyFeed()&&installed('F1')&&installed('K1')
-const canCrank=()=>installed('F11')&&installed('K4')
-const canRun=I=>I>=5&&installed('F3')&&installed('F4')&&ecuOn()
+// All six training relays share the same four-pin type.
+const sound=id=>installed(id)&&!otherFaults.has(id)
+const keyFeed=()=>ign&&sound('F2')
+const ecuOn=()=>keyFeed()&&sound('F1')&&sound('K1')
+const canCrank=()=>sound('F11')&&sound('K4')
+const canRun=I=>I>=5&&sound('F3')&&sound('F4')&&ecuOn()
 const pumps=['F5','K2']
 function related(id){
  const p=parts[id]
@@ -287,21 +311,21 @@ $('pos').selectedIndex=3;$('neg').selectedIndex=5
 function extraRails(V){
  // Auxiliary loads use ideal switches and a return to ground.
  const power=12.6
- const request=id=>id==='K1'?ign&&installed('F1'):id==='K4'?engine===1||commands.has(id):commands.has(id)
- const hot=id=>installed(id)&&keyFeed()&&request(id)
+ const request=id=>id==='K1'?ign&&sound('F1'):id==='K4'?engine===1||commands.has(id):commands.has(id)
+ const hot=id=>sound(id)&&keyFeed()&&request(id)
  for(const [id,pins] of Object.entries(fusePins)){
   if(id==='F5')continue
   const via=parts[id].via
   const input=(via==='30'||via==='15'&&ign||via==='K1'&&hot('K1')||via.startsWith('K')&&via!=='K1')?power:0
   V[pins[0]]=input
-  V[pins[1]]=installed(id)?input:via.startsWith('K')&&via!=='K1'&&!hot(via)?null:0
+  V[pins[1]]=sound(id)?input:via.startsWith('K')&&via!=='K1'&&!hot(via)?null:0
  }
  for(const [id,pins] of Object.entries(relayPins)){
   if(id==='K2')continue
   const source=id==='K1'?power:V[fusePins[related(id)][1]]
   const drive=keyFeed()&&request(id)
   V[pins[0]]=source
-  V[pins[1]]=drive?0:installed(id)&&keyFeed()?power:null
+  V[pins[1]]=drive?0:installed(id)&&!defects(id).includes(1)&&keyFeed()?power:null
   V[pins[2]]=keyFeed()?power:null
   V[pins[3]]=hot(id)?source??0:0
  }
@@ -312,6 +336,147 @@ function switchAux(){
  if(commands.has(id))commands.delete(id);else commands.add(id)
  draw()
 }
+// A loose item stays paired with a vacant seat until the next installation.
+// Exchanging the pairs keeps the inventory bijective, even after several swaps.
+const origin={},otherFaults=new Map()
+const internal=id=>id==='F5'?[0]:id==='K2'?[1,2]:[]
+function defects(id){
+ return pumps.includes(id)?internal(id).filter(k=>f.has(k)):otherFaults.get(id)||[]
+}
+function assignFaults(id,values){
+ if(!pumps.includes(id)){
+  if(values.length)otherFaults.set(id,values)
+  else otherFaults.delete(id)
+ }else for(const k of internal(id))values.includes(k)?f.add(k):f.delete(k)
+}
+function fits(from,to){
+ return removed.has(from)&&removed.has(to)&&parts[from].amp===parts[to].amp
+}
+function installFrom(from,to){
+ if(ign||!fits(from,to))return false
+ const a=defects(from),b=defects(to)
+ assignFaults(from,b);assignFaults(to,a)
+ ;[origin[from],origin[to]]=[origin[to],origin[from]]
+ sel=to;asked=false;swapPart(false)
+ return true
+}
+let hold=null,frame=0,muted=null
+function endMove(){
+ if(!hold)return
+ clearTimeout(hold.timer)
+ cancelAnimationFrame(frame)
+ const h=hold;hold=null
+ if(h.moving||h.pan)muted=h.el
+ h.el.classList.remove('lift')
+ $('ghost').hidden=$('landing').hidden=true
+ document.querySelectorAll('.dropOK,.dropOver').forEach(el=>el.classList.remove('dropOK','dropOver'))
+ if(h.el.hasPointerCapture(h.pid))h.el.releasePointerCapture(h.pid)
+}
+function targetAt(h){
+ const el=document.elementFromPoint(h.x,h.y)
+ return h.loose?el?.closest('[data-seat]'):el?.closest('#tray,#landing')
+}
+function moveFrame(){
+ const h=hold
+ if(!h?.moving)return
+ const g=$('ghost')
+ g.style.left=Math.max(0,Math.min(innerWidth-g.offsetWidth,h.x-g.offsetWidth/2))+'px'
+ g.style.top=Math.max(0,h.y-70)+'px'
+ if(h.loose&&(h.y<32||h.y>innerHeight-32))window.scrollBy(0,h.y<32?-7:7)
+ const r=$('tray').getBoundingClientRect()
+ $('landing').hidden=h.loose||r.top<innerHeight-45&&r.bottom>45
+ const t=targetAt(h)
+ if(t!==h.over){
+  h.over?.classList.remove('dropOver')
+  if(t&&(!h.loose||fits(h.id,t.dataset.seat)))t.classList.add('dropOver')
+  h.over=t
+ }
+ frame=requestAnimationFrame(moveFrame)
+}
+function beginMove(h){
+ if(hold!==h||h.pan)return
+ h.moving=true
+ if(ign){
+  $('notice').textContent='Сначала выключи зажигание.'
+  endMove();$('boxIgn').scrollIntoView({block:'nearest'});$('boxIgn').focus({preventScroll:true});return
+ }
+ h.el.classList.add('lift')
+ if(h.loose)for(const id of removed)if(fits(h.id,id))$('cell'+id).classList.add('dropOK')
+ $('ghost').textContent=partLabel(origin[h.id])
+ $('ghost').style.background=ink[parts[h.id].amp]||'#39424c'
+ $('ghost').hidden=false
+ moveFrame()
+}
+function setupHandling(){
+ const box=$('box')
+ const part=e=>e.target.closest('[data-seat],[data-loose]')
+ box.addEventListener('contextmenu',e=>{if(part(e))e.preventDefault()})
+ document.addEventListener('pointerdown',e=>{
+  muted=null
+  if(hold){endMove();return}
+  const el=part(e)
+  if(!el||!e.isPrimary||e.button!==0)return
+  const loose=!!el.dataset.loose,id=el.dataset.loose||el.dataset.seat
+  const h=hold={el,id,loose,pid:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,top:scrollY,left:$('items').scrollLeft}
+  el.setPointerCapture(e.pointerId)
+  if(loose||installed(id))h.timer=setTimeout(()=>beginMove(h),330)
+ },true)
+ box.addEventListener('pointermove',e=>{
+  const h=hold
+  if(!h||h.pid!==e.pointerId)return
+  h.x=e.clientX;h.y=e.clientY
+  if(h.moving)return
+  const dx=h.x-h.sx,dy=h.y-h.sy
+  if(!h.pan&&Math.hypot(dx,dy)>9){
+   if(e.pointerType==='mouse'&&h.timer)return beginMove(h)
+   clearTimeout(h.timer);h.pan=h.loose&&Math.abs(dx)>Math.abs(dy)?'x':'y'
+  }
+  if(h.pan==='y')window.scrollTo(0,h.top-dy)
+  if(h.pan==='x')$('items').scrollLeft=h.left-dx
+ })
+ box.addEventListener('pointerup',e=>{
+  const h=hold
+  if(!h||h.pid!==e.pointerId)return
+  h.x=e.clientX;h.y=e.clientY
+  const target=targetAt(h)
+  endMove()
+  if(!h.moving)return
+  if(h.loose&&target){
+   if(!installFrom(h.id,target.dataset.seat))$('notice').textContent='Нужно свободное гнездо того же типа и номинала.'
+  }else if(target&&!ign&&installed(h.id)){
+   sel=h.id;asked=false;swapPart(false)
+  }else $('notice').textContent='Перемещение отменено.'
+ })
+ box.addEventListener('click',e=>{
+  if(muted&&part(e)===muted&&e.detail){e.stopPropagation();e.preventDefault();muted=null}
+ },true)
+ for(const name of ['pointercancel','lostpointercapture'])box.addEventListener(name,e=>{if(e.pointerId===hold?.pid)endMove()})
+ for(const name of ['blur','resize','pagehide'])window.addEventListener(name,endMove)
+ document.addEventListener('visibilitychange',endMove)
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')endMove()})
+}
+function showTray(){
+ const items=$('items')
+ $('count').textContent='Лоток · '+removed.size
+ const key=[...removed].map(id=>id+origin[id]).join(',')
+ if(items.dataset.key!==key){
+  items.dataset.key=key
+  items.innerHTML=''
+  for(const id of removed){
+   const el=document.createElement('button')
+   el.dataset.loose=id
+   el.textContent=partLabel(origin[id])
+   el.style.borderBottom='4px solid '+(ink[parts[id].amp]||'#929fae')
+   el.onclick=()=>selectPart(id)
+   items.append(el)
+  }
+  if(!removed.size)items.textContent='Перетащи деталь сюда'
+ }
+ for(const el of items.children){
+  el.classList.toggle('chosenItem',el.dataset.loose===sel)
+  if(el.dataset.loose===sel)items.scrollLeft=el.offsetLeft
+ }
+}
 function openBox(){
  $('rack').hidden=true
  $('car').hidden=$('work').hidden=true;$('box').hidden=false
@@ -320,17 +485,18 @@ function openBox(){
 }
 function closeBox(){page('car')}
 function selectPart(id){
- probe=0
  sel=id;asked=false;lidOpen=false;$('notice').textContent='';renderBox()
+ if(document.createElement&&innerHeight>=490)$('actions').scrollIntoView({block:'nearest'})
 }
 function swapPart(fresh){
- if(ign){$('notice').textContent='Сначала выключи зажигание.';return}
+ endMove()
+ if(ign){$('notice').textContent='Сначала выключи зажигание.';if(document.createElement)$('notice').scrollIntoView({block:'nearest'});return}
  const out=removed.has(sel)
  if(!fresh&&!out)removed.add(sel)
  else removed.delete(sel)
  if(fresh){
-  if(sel==='F5')f.delete(0)
-  if(sel==='K2'){f.delete(1);f.delete(2)}
+  // Replacement inherits the inventory tag, never another part’s tag.
+  assignFaults(sel,[])
  }
  {
   for(const [which,idx] of [['pos',3],['neg',5]]){
@@ -350,15 +516,16 @@ function renderBox(){
  $('boxMode').selectedIndex=kind()
  $('boxIgn').classList.toggle('on',ign);$('boxIgn').textContent=ign?'Зажигание · I':'Зажигание · 0'
  $('lid').hidden=!lidOpen
- $('labelPart').textContent=partLabel(sel)
+ $('labelPart').textContent=partLabel(sel)+(sel!==origin[sel]?' ← '+origin[sel]:'')
  $('askHelp').hidden=show||strict()
  $('purpose').textContent=show?p.title+' · '+related(sel):'Назначение указано на крышке блока.'
- $('take').textContent=out?'Установить':p.amp?'Снять предохранитель':'Снять реле'
- $('tray').textContent='Лоток · '+([...removed].join('  ·  ')||'пусто')
+ $('take').textContent=out?(sel===origin[sel]?'Вернуть '+sel:'Установить '+origin[sel]+' → '+sel):'Снять '+sel
+ showTray()
  for(const id of ids){
   const el=$('cell'+id)
   el.className=[sel===id?'picked':'',removed.has(id)?'empty':'',show&&related(sel).split(', ').includes(id)?'related':''].join(' ')
   el.setAttribute('aria-pressed',String(sel===id))
+  if(parts[id].amp)el.querySelector('.blade').textContent=removed.has(id)?'·':parts[id].amp
   el.title=partLabel(id)+(removed.has(id)?' · снято':'')
  }
  const a=$('pos').selectedIndex,b=$('neg').selectedIndex
@@ -379,12 +546,13 @@ function renderBox(){
  $('boxState').textContent=$('status').textContent+' · '+$('pressure').textContent
 }
 function initBox(){
+ setupHandling()
  $('boxMode').innerHTML=$('mode').innerHTML
  for(const id of ids){
   const p=parts[id],el=document.createElement('button')
   el.id='cell'+id;el.setAttribute('aria-label',partLabel(id))
   el.innerHTML=p.amp?'<i>'+id+'</i><span class="blade" style="--c:'+ink[p.amp]+'">'+p.amp+'</span>':id
-  el.onclick=()=>selectPart(id)
+  el.dataset.seat=id;el.onclick=()=>selectPart(id)
   $(p.amp?'fuselane':'relaylane').append(el)
   const row=document.createElement('div')
   row.innerHTML='<b>'+partLabel(id)+'</b> '+p.title+' · '+related(id)
@@ -393,6 +561,7 @@ function initBox(){
 }
 
 function start(){
+ endMove();otherFaults.clear();sel="K2";for(const id of ids)origin[id]=id
  removed.clear();commands.clear();asked=lidOpen=false
  $('notice').textContent=''
  $('pos').selectedIndex=3;$('neg').selectedIndex=5
@@ -411,13 +580,13 @@ function toggle(i){f.has(i)?f.delete(i):f.add(i);$('msg').textContent='';draw()}
 function fix(){
  if(ign)return $('msg').textContent='Сначала выключи зажигание.'
  let i=$('part').selectedIndex
- if(i<2&&removed.has(pumps[i])){sel=pumps[i];swapPart(true);return}
+ if(i<2){sel=pumps[i];swapPart(true);return}
  for(let k of repairs[i])f.delete(k)
  $('msg').textContent='Готово. Включи зажигание и проверь результат.';draw()
 }
 function verify(){
- if(kind()===6){$('msg').textContent=ign&&test&&!removed.size&&!f.size?'Сдал':'Не сдал';return}
- $('msg').textContent=!ign||!test?'Включи зажигание и команду ЭБУ.':removed.size?'Верни снятые детали в блок.':f.size?'Цепь неисправна. Продолжи диагностику.':'Проверка пройдена. Подача топлива восстановлена.'
+ if(kind()===6){$('msg').textContent=ign&&test&&!removed.size&&!otherFaults.size&&!f.size?'Сдал':'Не сдал';return}
+ $('msg').textContent=!ign||!test?'Включи зажигание и команду ЭБУ.':removed.size?'Верни снятые детали в блок.':otherFaults.size?'Проверь переставленные детали.':f.size?'Цепь неисправна. Продолжи диагностику.':'Проверка пройдена. Подача топлива восстановлена.'
 }
 function model(){
  const bad=i=>f.has(i)||i===0&&removed.has('F5')||i===1&&removed.has('K2')
@@ -469,6 +638,7 @@ const units=[
  [.166,.5,.13,.19,'ЭБУ','ЭБУ замыкает цепь обмотки K2 на массу через вывод 85. Команду можно переключать на стенде.']
 ]
 function page(id){
+ endMove()
  $('box').hidden=true
  $('rack').hidden=true
  for(const el of ['car','work']){
@@ -576,6 +746,7 @@ function stopMotor(){
  if(ready)$('gas').value=0
 }
 function setKey(n){
+ endMove()
  if(n===0)commands.clear()
  if(n===2&&engine||n===1&&engine===2)return
  stopMotor();ign=n!==0
