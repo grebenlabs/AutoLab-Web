@@ -98,8 +98,27 @@ header{padding:3px 8px}header strong{font-size:16px}header small{font-size:10px}
 header button{padding:5px 8px}
 #scene{max-height:calc(100dvh - 45px);width:min(100%,calc((100dvh - 45px)*1.777));margin:auto}
 }
+#launch:not(:empty){padding:10px;color:#ffca66;background:#30261e}
+#mobile{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:6px}
+#mobile .device{position:static;display:block;width:100%;height:auto;padding:8px;background:#1a2934;border-radius:12px;min-width:0}
+#mobile .grip{cursor:default}
+#mobile #dash button{width:auto;padding:6px 9px}
+#mobile #dash .active{color:#12191f;background:#ffbf4a}
+#mobile #meter{border:3px solid #ea951e}
+#mobile #vlead{background:#bf2825}
+#mobile .chosen{outline:2px solid #ffcd55}
+#mobile #cluster svg{width:32%;min-width:0;max-width:130px}
+#scene #dash{max-height:none}
+#scene #rack{max-height:calc(100% - max(10%,32px));overflow:auto;touch-action:pan-y}
+#scene #cluster>div{min-width:0}
+#scene .point{white-space:nowrap}
+#motorState{min-height:2.6em}
+#scene #meter select{width:0}
+#scene #dash button{width:auto}
+#scene #cluster{align-items:center}
+@media(max-width:670px){#scene .point{font-size:11px;padding:0 2px}}
 </style>
-<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.3.0</small></header>
+<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.3.1</small></header>
 <div id=car>
 <div id=scene>
 <div id=photo><img src="bay.png" alt="Моторный отсек 1.6 MPI"><div class=mask style="left:0;top:0;width:17.5%;height:8%">AutoLab</div><div class=mask style="left:95%;top:3%;width:5%;height:16%">MPI</div><div class=mask style="left:0;bottom:0;width:21.6%;height:19.5%">1.6 MPI　 /　 12 V</div></div>
@@ -124,7 +143,7 @@ header button{padding:5px 8px}
 <small>Выбери щуп и коснись точки</small>
 </div>
 </div><div id=mobile></div>
-<div id=readouts><b id=carState></b><span id=carRelay></span><span id=bar></span><span id=carRpm></span></div>
+<div id=launch role=status></div><div id=readouts><b id=carState></b><span id=carRelay></span><span id=bar></span><span id=carRpm></span></div>
 <div id=strip class=row><button onclick="instrument('meter')">Мультиметр</button><button onclick="instrument('dash')">Панель</button><button onclick="focusPart(0)">Блок F5 / K2</button><button onclick="focusPart(1)">АКБ</button><button onclick="focusPart(2)">ЭБУ</button><button class=right onclick="bench()">К цепи насоса →</button></div>
 <div style="padding:12px"><small id=desc>0 — выключить, I — зажигание, «Пуск» — стартер. Перемещай приборы за заголовок в горизонтальном режиме. Для запуска нужно не менее 5 А в цепи насоса.</small></div>
 </div>
@@ -230,6 +249,7 @@ const units=[
  [.166,.5,.13,.19,'ЭБУ','ЭБУ замыкает цепь обмотки K2 на массу через вывод 85. Команду можно переключать на стенде.']
 ]
 function page(id){
+ $('rack').hidden=true
  for(const el of ['car','work']){
   $(el).hidden=el!==id;$(el+'Btn').classList.toggle('on',el===id)
  }
@@ -247,7 +267,7 @@ function view(){
   let el=$('spot'+i);el.hidden=!spots
   Object.assign(el.style,{left:100*(tx+(x-w/2)*scale)+'%',top:100*(ty+(y-h/2)*scale)+'%',width:100*w*scale+'%',height:100*h*scale+'%'})
  })
- jumper()
+ if(drag)jumper();else layoutDevices()
 }
 function focusPart(i){
  let [x,y,,,label,info]=units[i]
@@ -265,15 +285,15 @@ function mount(){
  el.innerHTML='<span>'+unit[4]+'</span>';el.onclick=()=>focusPart(i);scene.append(el)
  })
  scene.onpointerdown=e=>{
- if(e.target!==scene)return
+ if(e.target!==scene||!e.isPrimary)return
  scene.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,tx,ty]
  }
  scene.onpointermove=e=>{
- if(!drag)return
+ if(!drag||!e.isPrimary)return
  tx=drag[2]+(e.clientX-drag[0])/scene.clientWidth
  ty=drag[3]+(e.clientY-drag[1])/scene.clientHeight;view()
  }
- scene.onlostpointercapture=scene.onpointerup=scene.onpointercancel=()=>drag=null
+ scene.onlostpointercapture=scene.onpointerup=scene.onpointercancel=()=>{if(drag){drag=null;layoutDevices()}}
  view();tab(false);renderKit();setupCabin()
 }
 const pins=[[40,75,'АКБ +'],[120,75,'Вход'],[202,75,'Выход'],[282,75,'30'],[375,75,'87'],[465,144,'X1/1'],[465,230,'X1/2'],[465,306,'G1'],[40,240,'Кл. 15'],[282,240,'86'],[375,240,'85'],[375,306,'ЭБУ']]
@@ -328,11 +348,11 @@ const contacts=[
  [.888,.427,'+'],[.814,.228,'30'],[.877,.228,'87'],null,null,[.766,.435,'−'],[.814,.34,'86'],[.877,.34,'85'],[.75,.26,'F5 вх'],[.75,.327,'F5 вых']
 ]
 function stopMotor(){
- clearTimeout(starterTimer);engine=0
+ clearTimeout(starterTimer);engine=0;$('launch').textContent=''
  if(ready)$('gas').value=0
 }
 function setKey(n){
- if(n===2&&engine)return
+ if(n===2&&engine||n===1&&engine===2)return
  stopMotor();ign=n!==0
  $('msg').textContent=''
  if(n===2){
@@ -340,7 +360,7 @@ function setKey(n){
   starterTimer=setTimeout(()=>{
    engine=ign&&model().I>=5?2:0
    draw()
-   if(!engine)$('desc').textContent='Запуск не удался. Проверь давление, питание насоса и команду ЭБУ во вкладке «Схемы».'
+   if(!engine)$('launch').textContent='Запуск не удался. Проверь давление, питание насоса и команду ЭБУ во вкладке «Схемы».'
   },1100)
  }
  draw()
@@ -349,6 +369,7 @@ function speed(stage,gas){return stage===1?240:stage===2?820+Math.round(gas*51.8
 function dashboard(I){
  if(!ready)return
  if(!ign||engine===2&&I<5)stopMotor()
+ if(I>=5)$('launch').textContent=''
  const r=speed(engine,+$('gas').value)
  $('needle').style.transform='rotate('+(-130+r/7000*260)+'deg)'
  $('rpm').textContent=r;$('carRpm').textContent=r+' об/мин'
@@ -357,7 +378,7 @@ function dashboard(I){
  ;['offKey','key','crank'].forEach((el,i)=>$(el).classList.toggle('active',i===(engine===1?2:+ign)))
  $('hot').selectedIndex=$('pos').selectedIndex;$('cold').selectedIndex=$('neg').selectedIndex
  $('lcd').textContent=$('display').textContent
- jumper()
+ layoutDevices()
 }
 function instrument(id){
  let el=$(id);el.hidden=!el.hidden
@@ -379,7 +400,10 @@ function jumper(){
  contacts.forEach((v,i)=>{
   if(!v)return
   const el=$('pt'+i),x=(tx+v[0]*scale)*w,y=(ty+v[1]*scale)*h
-  el.hidden=meter.hidden||x<12||x>w-12||y<12||y>h-12||i!==0&&i!==5&&scale<2.5
+  el.hidden=meter.hidden||i!==0&&i!==5&&scale<2.5
+  if(el.hidden)return
+  const dx=el.offsetWidth/2+1,dy=el.offsetHeight/2+1
+  el.hidden=x<dx||x>w-dx||y<dy||y>h-dy||x-dx<$('picker').offsetWidth&&y-dy<$('picker').offsetHeight||x+dx>w-$('scene').querySelector('.z').offsetWidth&&y-dy<3*$('scene').querySelector('.z').offsetHeight
   if(el.hidden)return
   el.style.left=x+'px';el.style.top=y+'px'
   el.style.background=nodes[0]===i?'#ce2921':nodes[1]===i?'#070a0e':'#254257'
@@ -393,20 +417,55 @@ function jumper(){
  })
  $('leads').innerHTML=wires.join('')
 }
+// Nearest legal position from the edges of the scene and occupied rectangles.
+function place(W,H,w,h,x,y,blocks){
+ const gap=5
+ if(w>W||h>H)return null
+ const clamp=(n,m)=>Math.max(0,Math.min(m,Math.round(n)))
+ const xs=new Set([0,W-w,clamp(x,W-w)]),ys=new Set([0,H-h,clamp(y,H-h)])
+ for(const b of blocks){
+  xs.add(b.x-w-gap);xs.add(b.x+b.w+gap)
+  ys.add(b.y-h-gap);ys.add(b.y+b.h+gap)
+ }
+ let best=null,dist=Infinity
+ for(const X of xs)for(const Y of ys){
+  if(X<0||Y<0||X+w>W||Y+h>H)continue
+  const d=(X-x)**2+(Y-y)**2
+  if(d>=dist||blocks.some(b=>X<b.x+b.w+gap&&X+w+gap>b.x&&Y<b.y+b.h+gap&&Y+h+gap>b.y))continue
+  best={x:X,y:Y,w,h};dist=d
+ }
+ return best
+}
 function moveBox(el,x,y){
- el.style.left=Math.max(0,Math.min(x,$('scene').clientWidth-el.offsetWidth))+'px'
- el.style.top=Math.max(0,Math.min(y,$('scene').clientHeight-el.offsetHeight))+'px'
- el.style.bottom='auto'
+ const scene=$('scene'),r=scene.getBoundingClientRect()
+ const blocks=[]
+ for(const b of scene.querySelectorAll('#picker,.z,.point,.device')){
+  if(b===el||b.hidden)continue
+  const box=b.getBoundingClientRect()
+  blocks.push({x:Math.floor(box.left-r.left),y:Math.floor(box.top-r.top),w:Math.ceil(box.width)+1,h:Math.ceil(box.height)+1})
+ }
+ const pos=place(Math.floor(r.width),Math.floor(r.height),Math.ceil(el.getBoundingClientRect().width),Math.ceil(el.getBoundingClientRect().height),x,y,blocks)
+ if(!pos)return false
+ el.style.left=pos.x+'px';el.style.top=pos.y+'px';el.style.bottom='auto'
+ return true
 }
 function layoutDevices(){
  if(!ready||$('car').hidden)return
- const holder=matchMedia('(max-width:670px) and (orientation:portrait)').matches?$('mobile'):$('scene')
- for(const id of ['dash','meter']){
-  const el=$(id)
+ const scene=$('scene'),dock=$('mobile')
+ const compact=scene.clientWidth<480||scene.clientHeight<245||matchMedia('(max-width:670px) and (orientation:portrait)').matches
+ const panels=[$('dash'),$('meter')]
+ for(const el of panels){
+  const holder=compact?dock:scene
   if(el.parentNode!==holder)holder.append(el)
-  if(!el.hidden&&holder===$('scene'))moveBox(el,el.offsetLeft,el.offsetTop)
  }
  jumper()
+ if(!compact){
+  for(const el of panels){
+   if(el.hidden)continue
+   if(!moveBox(el,el.offsetLeft,el.offsetTop))dock.append(el)
+  }
+  jumper()
+ }
 }
 function setupCabin(){
  for(let [which,id] of ['hot','cold'].entries()){
@@ -430,15 +489,16 @@ function setupCabin(){
   let origin=null
   el.addEventListener('pointerdown',()=>el.style.zIndex=++frontZ)
   grip.onpointerdown=e=>{
-   if(e.target!==grip||el.parentNode!==$('scene'))return
+   if(!e.isPrimary||e.target!==grip||el.parentNode!==$('scene'))return
    grip.setPointerCapture(e.pointerId)
    origin=[e.clientX-el.offsetLeft,e.clientY-el.offsetTop]
   }
-  grip.onpointermove=e=>{if(origin){moveBox(el,e.clientX-origin[0],e.clientY-origin[1]);jumper()}}
+  grip.onpointermove=e=>{if(origin&&e.isPrimary){moveBox(el,e.clientX-origin[0],e.clientY-origin[1]);jumper()}}
   grip.onlostpointercapture=grip.onpointercancel=grip.onpointerup=()=>origin=null
  }
  ready=true;layoutDevices();draw()
  addEventListener('resize',layoutDevices)
+ if(window.ResizeObserver)new ResizeObserver(layoutDevices).observe($('scene'))
 }
 
 start()
