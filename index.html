@@ -72,7 +72,6 @@ header{padding:9px 3%;gap:8px}header strong{font-size:23px}
 @media(max-width:670px) and (orientation:portrait){
  #scene{overflow:visible;margin-bottom:0}
  #car{overflow:hidden}
- #scene .device{position:relative!important;left:auto!important;top:auto!important;width:100%!important}
  #mobile{display:grid;gap:6px;padding:6px}
  #mobile .device{display:block;position:static;width:100%;padding:8px 12px;border-radius:12px;background:#202931;border:2px solid #48535b;font-size:14px;height:auto}
  #mobile #cluster svg{width:32%}
@@ -283,7 +282,7 @@ body:has(#car.servicing:not([hidden])) header{display:none}
 #mobile #keyRow{display:grid;gap:8px;padding:8px}
 #mobile #dash #motorState{margin:4px}
 }
-/* 0.6.1 — рабочая область автомобиля */
+/* 0.6.2 — рабочая область автомобиля */
 body{font-family:Arial,sans-serif;background:#080b0f}
 body:has(#car:not([hidden])) header{display:none}
 #car{max-width:none}
@@ -350,18 +349,40 @@ body:has(#rack:not([hidden])){overflow:hidden}
  #car #rack .pairs button:last-child:nth-child(odd){grid-column:span 2}
  #car #rack p{margin:6px 0;font-size:12px}
 }
+#world{position:absolute;inset:0;overflow:hidden}
+#car #scene .device{transform-origin:0 0;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#car #scene .carrying{cursor:grabbing;box-shadow:0 6px 22px #000b,0 0 0 1px #ffbd52}
+#car #scene .z{z-index:6}
+#scene .z:nth-of-type(3){top:max(9.6%,35px)!important}
+#scene .z:nth-of-type(4){top:max(19.2%,70px)!important}
+#car #scene #meterView{min-width:80px}
+#scene #dash .grip{height:18px}
+#scene #dash .grip button{min-width:26px}
+#car #scene #picker{z-index:9999}
+#car #launch{pointer-events:none}
+@media(orientation:portrait){
+ #car:not(.servicing) #scene{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 70%,#27323b,#090e14)}
+ #car:not(.servicing) #world{height:auto;aspect-ratio:1672/941;bottom:auto}
+ #car:not(.servicing) #scene #picker{height:36px}
+ #car #scene .z{height:33px;width:33px}
+ #car #scene .z:nth-of-type(3){top:35px!important}
+ #car #scene .z:nth-of-type(4){top:70px!important}
+ #car #readouts{display:none}
+ #car #scene #dash{width:min(46%,210px)}
+ #car #scene #meter{width:min(50%,220px)}
+}
 </style>
-<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.6.1</small></header>
+<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.6.2</small></header>
 <div id=car>
 <div id=serviceNav><button onclick="leaveEngine()">‹ Под капот</button><b>Зажигание</b><button id=svcKey onclick="setKey(ign?0:1)"></button></div>
 <div id=scene>
-<button id=coilZoom aria-label="Катушки зажигания" onclick="enterEngine()"></button>
+<div id=world><button id=coilZoom aria-label="Катушки зажигания" onclick="enterEngine()"></button>
 <div id=photo><img src="bay.png" alt="Моторный отсек 1.6 MPI"><div class=mask style="left:0;top:0;width:17.5%;height:8%">AutoLab</div><div class=mask style="left:95%;top:3%;width:5%;height:16%">MPI</div><div class=mask style="left:0;bottom:0;width:21.6%;height:19.5%"><b>AutoLab</b><small>1.6 MPI　 /　 12 V</small></div></div>
-<svg id=leads></svg>
+</div><svg id=leads></svg>
 <button id=picker aria-expanded=false aria-controls=rack onclick="drawer(true)"><span>☰</span>Инструменты</button>
 <div id=rack hidden role=dialog aria-label="Инструменты">
 <div class=top><strong>Auto<span>Lab</span></strong><button aria-label="Закрыть меню" onclick="drawer(false)">×</button></div>
-<small>Разработано в GrebenLabs · 0.6.1</small>
+<small>Разработано в GrebenLabs · 0.6.2</small>
 <h4>Приборы</h4><div class=pairs>
 <button id=menuDash onclick="instrument('dash')">Приборная панель</button>
 <button id=menuMeter onclick="instrument('meter')">Мультиметр</button>
@@ -374,7 +395,7 @@ body:has(#rack:not([hidden])){overflow:hidden}
 </div><h4>Схемы</h4><div class=pairs>
 <button onclick="bench()">Диагностика насоса</button>
 <button onclick="page('work');tab(true)">Конструктор схем</button>
-</div><p id=desc>Коснись катушек или блока реле на автомобиле. Для перемещения прибора потяни за верхний край.</p>
+</div><p id=desc>Коснись катушек или блока реле на автомобиле. Для перемещения прибора потяни за корпус.</p>
 </div>
 <button class=z style="top:0" onclick="zoom(.5)">＋</button>
 <button class=z style="top:max(10%,30px)" onclick="zoom(-.5)">−</button>
@@ -1020,7 +1041,7 @@ function draw(){
  $('bar').textContent=$('pressure').textContent.replace('Давление','').trim()
  dashboard(I);renderBox()
 }
-let scale=1,tx=0,ty=0,drag=null,spots=false
+let scale=1,tx=0,ty=0,spots=false
 const units=[
  [.81,.30,.15,.20,'Блок','F5 защищает силовую цепь. K2 соединяет 30 и 87 по команде ЭБУ. Измерения доступны на вкладке «Схемы».'],
  [.82,.49,.16,.18,'АКБ','Источник 12,6 В. Для проверки напряжения относительно кузова выбери COM → АКБ − / G1.'],
@@ -1049,7 +1070,7 @@ function view(){
   let el=$('spot'+i);el.hidden=i!==0&&!spots;el.classList.toggle('plain',!spots)
   Object.assign(el.style,{left:100*(tx+(x-w/2)*scale)+'%',top:100*(ty+(y-h/2)*scale)+'%',width:100*w*scale+'%',height:100*h*scale+'%'})
  })
- if(drag)jumper();else layoutDevices()
+ layoutDevices()
 }
 function focusPart(i){
  if(i===0)return openBox()
@@ -1073,6 +1094,47 @@ function drawer(open){
   $('rack').querySelector('button').focus({preventScroll:true})
  }else $('picker').focus({preventScroll:true})
 }
+function camera(scene){
+ const fingers=new Map()
+ let base=null,skip=false
+ function sample(){
+  const [a,b=a]=fingers.values(),r=$('world').getBoundingClientRect()
+  return {x:((a.x+b.x)/2-r.left)/r.width,y:((a.y+b.y)/2-r.top)/r.height,d:Math.hypot(a.x-b.x,a.y-b.y)}
+ }
+ function anchor(){base=fingers.size?{...sample(),scale,tx,ty}:null}
+ function reset(){fingers.clear();base=null;skip=false}
+ scene.addEventListener('pointerdown',e=>{
+  if(!fingers.size)skip=false
+  if(servicing()||$('scene').querySelector('.carrying')||!$('rack').hidden||e.button!==0||e.target.closest('.device,#picker,.z,#rack')||fingers.size>=2)return
+  fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+  if(fingers.size===2)skip=true
+  anchor()
+  e.target.setPointerCapture(e.pointerId)
+ })
+ scene.addEventListener('pointermove',e=>{
+  if(!fingers.has(e.pointerId)||scene.querySelector('.carrying'))return
+  fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+  const p=sample(),r=$('world').getBoundingClientRect()
+  if(!skip&&Math.hypot((p.x-base.x)*r.width,(p.y-base.y)*r.height)<6)return
+  skip=true
+  scale=Math.max(1,Math.min(5,base.scale*(base.d?p.d/base.d:1)))
+  tx=p.x-(base.x-base.tx)*scale/base.scale
+  ty=p.y-(base.y-base.ty)*scale/base.scale
+  view()
+ })
+ function end(e){
+  if(!fingers.delete(e.pointerId))return
+  anchor()
+
+ }
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])scene.addEventListener(event,end)
+ scene.addEventListener('click',e=>{
+  if(skip&&e.detail&&!e.target.closest('.device,#picker,.z')){e.preventDefault();e.stopPropagation()}
+ },true)
+ window.addEventListener('blur',reset)
+ window.addEventListener('resize',reset)
+ document.addEventListener('visibilitychange',reset)
+}
 function mount(){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rack').hidden)drawer(false)})
  document.addEventListener('click',e=>{
@@ -1087,18 +1149,9 @@ function mount(){
  scene.addEventListener('scroll',()=>{scene.scrollTop=0;scene.scrollLeft=0})
  units.forEach((unit,i)=>{
  let el=document.createElement('button');el.className='spot';el.id='spot'+i
- el.innerHTML='<span>'+unit[4]+'</span>';el.onclick=()=>focusPart(i);scene.append(el)
+ el.innerHTML='<span>'+unit[4]+'</span>';el.onclick=()=>focusPart(i);$('world').append(el)
  })
- scene.onpointerdown=e=>{
- if(e.target!==scene||!e.isPrimary||!$('rack').hidden||servicing())return
- scene.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,tx,ty]
- }
- scene.onpointermove=e=>{
- if(!drag||!e.isPrimary)return
- tx=drag[2]+(e.clientX-drag[0])/scene.clientWidth
- ty=drag[3]+(e.clientY-drag[1])/scene.clientHeight;view()
- }
- scene.onlostpointercapture=scene.onpointerup=scene.onpointercancel=()=>{if(drag){drag=null;layoutDevices()}}
+ camera(scene)
  view();tab(false);renderKit();setupCabin()
 }
 const pins=[[40,75,'АКБ +'],[120,75,'Вход'],[202,75,'Выход'],[282,75,'30'],[375,75,'87'],[465,144,'X1/1'],[465,230,'X1/2'],[465,306,'G1'],[40,240,'Кл. 15'],[282,240,'86'],[375,240,'85'],[375,306,'ЭБУ']]
@@ -1212,7 +1265,7 @@ function jumper(){
  const nodes=[$('pos').selectedIndex,$('neg').selectedIndex]
  contacts.forEach((v,i)=>{
   if(!v)return
-  const el=$('pt'+i),x=(tx+v[0]*scale)*w,y=(ty+v[1]*scale)*h
+  const world=$('world'),el=$('pt'+i),x=world.offsetLeft+(tx+v[0]*scale)*world.clientWidth,y=world.offsetTop+(ty+v[1]*scale)*world.clientHeight
   el.hidden=meter.hidden||i!==0&&i!==5&&scale<2.5
   if(el.hidden)return
   const dx=el.offsetWidth/2+1,dy=el.offsetHeight/2+1
@@ -1222,7 +1275,8 @@ function jumper(){
   el.style.background=nodes[0]===i?'#ce2921':nodes[1]===i?'#070a0e':'#254257'
   nodes.forEach((node,j)=>{
    if(node!==i||meter.parentNode!==scene)return
-   const x0=meter.offsetLeft+meter.offsetWidth*(j?.35:.65),y0=meter.offsetTop+meter.offsetHeight-3
+   const rect=$('meterView').getBoundingClientRect(),root=scene.getBoundingClientRect()
+   const x0=rect.left-root.left+rect.width*(j?.62:.80),y0=rect.bottom-root.top-3
    const bow=Math.min(h-6,Math.max(y0,y)+w*.09)
    const d='M'+x0+' '+y0+' C '+x0+' '+bow+' '+(x-60)+' '+bow+' '+x+' '+y
    wires.push('<path d="'+d+'" stroke="#8c96a0" style="stroke-width:6"/><path d="'+d+'" stroke="'+(j?'#101318':'#f13c35')+'"/>')
@@ -1230,56 +1284,53 @@ function jumper(){
  })
  $('leads').innerHTML=wires.join('')
 }
-// Nearest legal position from the edges of the scene and occupied rectangles.
-function place(W,H,w,h,x,y,blocks){
- const gap=5
- if(w>W||h>H)return null
- const clamp=(n,m)=>Math.max(0,Math.min(m,Math.round(n)))
- const xs=new Set([0,W-w,clamp(x,W-w)]),ys=new Set([0,H-h,clamp(y,H-h)])
- for(const b of blocks){
-  xs.add(b.x-w-gap);xs.add(b.x+b.w+gap)
-  ys.add(b.y-h-gap);ys.add(b.y+b.h+gap)
- }
- let best=null,dist=Infinity
- for(const X of xs)for(const Y of ys){
-  if(X<0||Y<0||X+w>W||Y+h>H)continue
-  const d=(X-x)**2+(Y-y)**2
-  if(d>=dist||blocks.some(b=>X<b.x+b.w+gap&&X+w+gap>b.x&&Y<b.y+b.h+gap&&Y+h+gap>b.y))continue
-  best={x:X,y:Y,w,h};dist=d
- }
- return best
+const positions=new Map()
+function bound(n){return Math.min(1,Math.max(0,n))}
+function panelRoom(el){
+ const s=$('scene'),r=el.getBoundingClientRect()
+ return [Math.max(0,s.clientWidth-r.width),Math.max(0,s.clientHeight-r.height)]
 }
-function moveBox(el,x,y){
- const scene=$('scene'),r=scene.getBoundingClientRect()
- const blocks=[]
- for(const b of scene.querySelectorAll('#picker,.z,.point,.device,#spot0,#coilZoom')){
-  if(b===el||b.hidden||scale!==1&&(b.id==='spot0'||b.id==='coilZoom'))continue
-  const box=b.getBoundingClientRect()
-  blocks.push({x:Math.floor(box.left-r.left+scene.scrollLeft),y:Math.floor(box.top-r.top+scene.scrollTop),w:Math.ceil(box.width)+1,h:Math.ceil(box.height)+1})
- }
- const pos=place(Math.floor(r.width),Math.floor(r.height),Math.ceil(el.getBoundingClientRect().width),Math.ceil(el.getBoundingClientRect().height),x,y,blocks)
- if(!pos)return false
- el.style.left=pos.x+'px';el.style.top=pos.y+'px';el.style.bottom='auto'
- return true
+function locate(el,x,y){
+ const [w,h]=panelRoom(el)
+ el.style.left=bound(x)*w+'px'
+ el.style.top=bound(y)*h+'px'
+ el.style.bottom='auto'
 }
 function layoutDevices(){
  if(!ready||$('car').hidden||servicing())return
- const scene=$('scene'),dock=$('mobile')
- if(scene.scrollTop||scene.scrollLeft){scene.scrollTop=0;scene.scrollLeft=0}
- const compact=scene.clientWidth<480||scene.clientHeight<245||matchMedia('(max-width:670px) and (orientation:portrait)').matches
- const panels=[$('dash'),$('meter')]
- for(const el of panels){
-  const holder=compact?dock:scene
-  if(el.parentNode!==holder)holder.append(el)
+ const s=$('scene')
+ for(const el of [$('meter'),$('dash')]){
+  if(el.hidden)continue
+  const margin=el.id==='meter'?$('picker').offsetHeight+5:0
+  const factor=Math.min(1,(s.clientHeight-8-margin)/el.offsetHeight,(s.clientWidth-8)/el.offsetWidth)
+  el.style.transform='scale('+factor+')'
+  const portrait=s.clientHeight>s.clientWidth
+  const left=!portrait&&!$('meter').hidden?($('meter').getBoundingClientRect().width+14)/Math.max(1,panelRoom(el)[0]):.01
+  const pos=positions.get(el)|| (el.id==='dash'?[left,.99]:portrait?[.98,.98]:[.02,.99])
+  locate(el,...pos)
  }
  jumper()
- if(!compact){
-  for(const el of panels){
-   if(el.hidden)continue
-   if(!moveBox(el,el.offsetLeft,el.dataset.moved?el.offsetTop:el.id==='dash'?scene.clientHeight-el.offsetHeight-5:el.offsetTop))dock.append(el)
-  }
-  jumper()
- }
+}
+function dragPanel(el){
+ let drag=null
+ el.addEventListener('pointerdown',e=>{
+  if(e.button!==0||!e.isPrimary)return
+  el.style.zIndex=++frontZ
+  if(e.target.closest('button,input,select,label,option'))return
+  const r=el.getBoundingClientRect()
+  drag={id:e.pointerId,x:e.clientX-r.left,y:e.clientY-r.top}
+  el.setPointerCapture(e.pointerId)
+  el.classList.add('carrying')
+ })
+ el.addEventListener('pointermove',e=>{
+  if(drag?.id!==e.pointerId)return
+  const r=$('scene').getBoundingClientRect(),[w,h]=panelRoom(el)
+  const pos=[bound((e.clientX-r.left-drag.x)/(w||1)),bound((e.clientY-r.top-drag.y)/(h||1))]
+  positions.set(el,pos);locate(el,...pos);jumper()
+ })
+ function stop(){drag=null;el.classList.remove('carrying')}
+ for(const event of ['lostpointercapture','pointerup','pointercancel'])el.addEventListener(event,e=>{if(e.pointerId===drag?.id)stop()})
+ for(const event of ['resize','blur','pagehide'])window.addEventListener(event,stop)
 }
 function setupCabin(){
  for(let [which,id] of ['hot','cold'].entries()){
@@ -1291,16 +1342,7 @@ function setupCabin(){
   el.onclick=()=>pick(i);$('scene').append(el)
  })
  for(const id of ['dash','meter']){
-  const el=$(id),grip=el.querySelector('.grip')
-  let origin=null
-  el.addEventListener('pointerdown',()=>el.style.zIndex=++frontZ)
-  grip.onpointerdown=e=>{
-   if(!e.isPrimary||e.target!==grip||el.parentNode!==$('scene'))return
-   grip.setPointerCapture(e.pointerId)
-   origin=[e.clientX-el.offsetLeft,e.clientY-el.offsetTop]
-  }
-  grip.onpointermove=e=>{if(origin&&e.isPrimary){el.dataset.moved='1';moveBox(el,e.clientX-origin[0],e.clientY-origin[1]);jumper()}}
-  grip.onlostpointercapture=grip.onpointercancel=grip.onpointerup=()=>origin=null
+  dragPanel($(id))
  }
  ready=true;layoutDevices();draw()
  addEventListener('resize',layoutDevices)
