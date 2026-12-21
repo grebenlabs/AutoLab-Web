@@ -210,14 +210,19 @@ body:has(#box:not([hidden])) header{display:none}
 #car.servicing #photo{width:283.39%;height:235.25%;left:-74.576%;top:-50%;transform:none!important}
 #car.servicing #photo .mask{display:none}
 #scene #photo .piece{position:absolute;background:transparent;border:0;border-radius:12%;pointer-events:none;touch-action:none;box-shadow:none;padding:0;user-select:none;-webkit-touch-callout:none}
-#car.servicing #photo .piece{pointer-events:auto}
-#car.servicing #photo .piece.focused{outline:2px solid #ffc756}
-#car.servicing #photo .piece:hover,#car.servicing #photo .piece.dest{outline:2px solid #52f7d0}
+#car #photo .piece{pointer-events:auto}
+#car.wrench #photo .piece.focused{outline:2px solid #ffc756}
+#car.servicing #photo .piece:hover,#car.wrench #photo .piece.dest{outline:2px solid #52f7d0}
 #scene #photo .piece.well{background:radial-gradient(circle,#08090b 0 41%,#3a3b40 45%,#101214 52%,#939298 55%,#c2bfc0 62%,#8d8885 73%);box-shadow:inset 1px 2px 6px #0007}
 .piece.well.filled:before{content:'';position:absolute;inset:25%;border-radius:50%;background:radial-gradient(#cbcbd0 10%,#343436 14%,#faf8eb 20% 39%,#86868e 44%,#19191e 55%,#b5b4b1 61%,#757372 68%)}
-#scene #photo .piece.detached{background:linear-gradient(#19191c 0 33%,#aaa8a8 36%,#bdb9b7 58%,#999 58%,#d1cecd);border-radius:2px}
-#scene #photo .piece.detached:after{content:'';position:absolute;top:56%;left:0;width:100%;height:100%;background:url(bay.png) var(--x) 43.1%/4180% 2352%;border-radius:12%;box-shadow:1px 3px 4px #0009}
-#scene #photo .piece.detached:before{content:'';position:absolute;top:6%;left:12%;width:76%;height:21%;background:repeating-linear-gradient(90deg,#09090a 0 16%,#c5a263 17% 23%)}
+#photo .wire{position:absolute;top:41.12%;width:2.99%;height:8.5%;pointer-events:none}
+#photo .wire svg{min-width:0;overflow:hidden}#photo .wire>svg{overflow:visible}
+#scene #photo .piece[data-type=connector]{background:url(bay.png) var(--x) 42.95%/4180% 2352%;border-radius:16%;z-index:2}
+#scene #photo .piece.detached{box-shadow:1px 3px 4px #000b}
+#scene #photo .piece.unlocked{outline:2px solid #50f6d3;z-index:3}
+#scene #photo .piece.unlocked:after{content:'';position:absolute;inset:23% 32% 40%;border-radius:2px;background:#ffe69d99}
+#scene #photo .piece[data-type=connector]:before{content:'';position:absolute;inset:-8% -18% -16%}
+#engineGhost .coilIcon{width:62px;height:58px;background-position:36% 37.2%}
 #pocket{display:flex;align-items:center;gap:9px;overflow:auto;min-height:74px;width:100%;background:linear-gradient(#232a31,#101318);border:3px ridge #555e68;border-radius:13px;padding:5px 10px;color:#b1bfcb}
 #pocket button,#engineGhost{flex:none;padding:4px 9px;display:grid;place-items:center;gap:2px;font-size:12px;touch-action:none;user-select:none;-webkit-touch-callout:none}
 #engineGhost{position:fixed;pointer-events:none;z-index:20000;background:#111b;border-radius:8px}
@@ -229,8 +234,12 @@ body:has(#box:not([hidden])) header{display:none}
 #serviceNav b{margin:auto}
 @media(max-height:500px) and (orientation:landscape){
 body:has(#car.servicing:not([hidden])) header{display:none}
-#car.servicing #scene{width: min(100%,83dvh)}
+#car.servicing #scene{width:min(100%,calc((100dvh - 149px)*2.65));height:calc(100dvh - 149px);aspect-ratio:auto}
+#car.servicing #scene #photo{height:auto;aspect-ratio:1672/941;top:50%;transform:translateY(-45%)!important}
 #car.servicing #service{flex-wrap:nowrap}
+#car.servicing #serviceNav{padding-top:0}
+#car.servicing #service button{padding:7px}
+#car.servicing #pocket{min-height:63px;padding:2px 6px}
 #pocket{width:36%}
 }
 #modeWrap{position:relative;min-width:0;margin-left:auto;max-width:175px;flex:1;background:#202733;border:1px solid #495564;border-radius:8px;padding:8px 4px;font-size:12px;white-space:nowrap;overflow:hidden;text-align:center}
@@ -282,7 +291,7 @@ body:has(#car.servicing:not([hidden])) header{display:none}
 #mobile #keyRow{display:grid;gap:8px;padding:8px}
 #mobile #dash #motorState{margin:4px}
 }
-/* 0.6.3 — рабочая область автомобиля */
+/* 0.6.4.1 — рабочая область автомобиля */
 body{font-family:Arial,sans-serif;background:#080b0f}
 body:has(#car:not([hidden])) header{display:none}
 #car{max-width:none}
@@ -386,10 +395,30 @@ body:has(#rack:not([hidden])){overflow:hidden}
 #scene #meter .grip{position:relative}
 #car #scene .device{user-select:none;touch-action:none}
 #car #scene #meterView{width:min(80%,max(76px,calc(39dvh - 57px)))}
+#coilZoom{pointer-events:none}
+#car.wrench #service{display:flex;position:absolute;bottom:0;left:0;right:0;align-items:center;gap:6px;padding:4px max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));background:#0d1218ed;z-index:5000;border-top:1px solid #5b636d}
+#car.wrench #serviceNav{display:flex;gap:4px;padding:0}
+#car.wrench #service button{white-space:nowrap;padding:8px}
+#car.wrench #pocket{width:37%;min-height:64px;max-height:76px;font-size:12px;padding:4px}
+#car.wrench #pocket button{padding:3px 6px}
+#car.wrench #scene #minis{bottom:calc(86px + env(safe-area-inset-bottom))}
+#car.wrench #svcNote{font-size:13px;min-width:80px}
+#car.wrench #photo .piece.dest{outline:2px solid #5bffce}
+#car #scene #photo .piece[data-type=connector]{cursor:grab}
+@media(max-width:670px){
+ #car.wrench #service{gap:3px}
+ #car.wrench #service button{font-size:11px;padding:7px 4px}
+ #car.wrench #svcNote,#car.wrench #svcNote small{font-size:11px}
+}
+@media(orientation:portrait){
+ #car.wrench #service{flex-wrap:wrap}
+ #car.wrench #pocket{width:100%}
+ #car.wrench #scene #minis{bottom:155px}
+}
 </style>
-<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.6.3</small></header>
+<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.6.4.1</small></header>
 <div id=car>
-<div id=serviceNav><button onclick="leaveEngine()">‹ Под капот</button><b>Зажигание</b><button id=svcKey onclick="setKey(ign?0:1)"></button></div>
+<div id=serviceNav><button onclick="leaveEngine()" aria-label="Скрыть лоток">×</button><button id=svcKey onclick="setKey(ign?0:1)"></button></div>
 <div id=scene>
 <div id=world><button id=coilZoom aria-label="Катушки зажигания" onclick="enterEngine()"></button>
 <div id=photo><img src="bay.png" alt="Моторный отсек 1.6 MPI"><div class=mask style="left:0;top:0;width:17.5%;height:8%">AutoLab</div><div class=mask style="left:95%;top:3%;width:5%;height:16%">MPI</div><div class=mask style="left:0;bottom:0;width:21.6%;height:19.5%"><b>AutoLab</b><small>1.6 MPI　 /　 12 V</small></div></div>
@@ -397,7 +426,7 @@ body:has(#rack:not([hidden])){overflow:hidden}
 <button id=picker aria-expanded=false aria-controls=rack onclick="drawer(true)"><span>☰</span>Инструменты</button>
 <div id=rack hidden role=dialog aria-label="Инструменты">
 <div class=top><strong>Auto<span>Lab</span></strong><button aria-label="Закрыть меню" onclick="drawer(false)">×</button></div>
-<small>Разработано в GrebenLabs · 0.6.3</small>
+<small>Разработано в GrebenLabs · 0.6.4.1</small>
 <h4>Приборы</h4><div class=pairs>
 <button id=menuDash onclick="instrument('dash')">Приборная панель</button>
 <button id=menuMeter onclick="instrument('meter')">Мультиметр</button>
@@ -517,22 +546,28 @@ const sound=id=>installed(id)&&!otherFaults.has(id)
 const keyFeed=()=>ign&&sound('F2')
 const ecuOn=()=>keyFeed()&&sound('F1')&&sound('K1')
 const canCrank=()=>sound('F11')&&sound('K4')
-const cylinders=Array.from({length:4},()=>({connected:true,coil:true,plug:true}))
+const cylinders=Array.from({length:4},()=>({connected:true,coil:true,plug:true,dx:19,dy:26}))
 let cyl=0,task='connector',lifted=null
-const servicing=()=>$('car').classList.contains('servicing')
+const servicing=()=>$('car').classList.contains('wrench')
+function showTrayOnCar(){
+ if(servicing())return
+ $('car').classList.add('wrench')
+ layoutDevices()
+}
 const firing=()=>cylinders.filter(c=>c.connected&&c.coil&&c.plug).length
 function enterEngine(){
  $('rack').hidden=true
- $('car').classList.add('servicing')
+ showTrayOnCar()
+ scale=2.35;tx=.5-.449*scale;ty=.41-.402*scale;view()
  renderEngine();window.scrollTo(0,0)
 }
 function leaveEngine(){
- cancelLift();$('car').classList.remove('servicing');view()
+ cancelLift();$('car').classList.remove('wrench');view()
 }
 function actEngine(i,type,action){
  const c=cylinders[i]
  cyl=i;task=type
- const fail=msg=>{$('svcNote').textContent=msg}
+ const fail=msg=>{renderEngine();$('svcNote').textContent=msg}
  if(ign)return fail('Сначала выключи зажигание.')
  if(type==='connector'){
   if(!c.coil)return fail('Сначала установи катушку.')
@@ -541,7 +576,7 @@ function actEngine(i,type,action){
   if(action==='remove'&&!c[type]||action!=='remove'&&c[type])return
   if(type==='coil'&&c.connected)return fail('Отсоедини разъём катушки.')
   if(type==='plug'&&c.coil)return fail('Сначала сними катушку.')
-  if(type==='coil'&&!c.plug)return fail('Сначала установи свечу.')
+
   c[type]=action!=='remove'
   task=c.coil?'connector':c.plug?'coil':'plug'
  }
@@ -550,13 +585,14 @@ function actEngine(i,type,action){
 }
 function renderEngine(){
  const c=cylinders[cyl]
- $('svcKey').textContent=ign?'Зажигание · I':'Зажигание · 0'
+ $('svcKey').textContent=ign?'Ключ I':'Ключ 0'
  $('svcKey').classList.toggle('on',ign)
  $('pocket').innerHTML=''
  cylinders.forEach((v,i)=>{
   const top=$('top'+i),conn=$('conn'+i)
   top.dataset.type=v.coil?'coil':'plug'
   top.className='piece'+(v.coil?'':' well'+(v.plug?' filled':''))+(i===cyl&&task!=='connector'?' focused':'')
+  harness(i)
   conn.className='piece'+(v.connected?'':' detached')+(i===cyl&&task==='connector'?' focused':'')
   top.setAttribute('aria-label',(v.coil?'Катушка ':v.plug?'Свеча ':'Колодец ')+(i+1))
   for(const type of ['plug','coil'])if(!v[type]){
@@ -569,8 +605,8 @@ function renderEngine(){
  })
  if(!$('pocket').children.length)$('pocket').textContent='Перетащи снятые детали сюда'
  const name=task==='connector'?'Разъём':task==='coil'?'Катушка':'Свеча'
- $('svcNote').innerHTML='Цилиндр '+(cyl+1)+' · '+name+'<small>'+(c.connected?'Разъём подключён':!c.coil?c.plug?'Катушка снята':'Колодец пуст':'Разъём отключён')+'</small>'
- $('svcNew').hidden=task==='connector'||c[task]
+ $('svcNote').innerHTML='Цилиндр '+(cyl+1)+' · '+name+'<small>'+(c.coil&&!c.plug?'Свеча не установлена':c.connected?'Разъём подключён':!c.coil?c.plug?'Катушка снята':'Колодец пуст':'Разъём отключён')+'</small>'
+ $('svcNew').hidden=task==='connector'||c[task]||task==='plug'&&c.coil
  $('svcAction').textContent=task==='connector'?c.connected?'Отсоединить':'Подключить':c[task]?'Снять':'Вернуть'
 }
 function engineIcon(type,i){return '<span class="'+type+'Icon"></span>'+(type==='coil'?'Катушка ':'Свеча ')+(i+1)}
@@ -580,15 +616,90 @@ function cancelLift(){
  $('engineGhost').hidden=true
  document.querySelectorAll('.dest,#pocket.dropOver').forEach(el=>el.classList.remove('dest','dropOver'))
 }
+const socketsX=[612,704,797,890]
+function harness(i,x,y){
+ const c=cylinders[i],el=$('conn'+i),X=socketsX[i]
+ if(x==null){x=c.connected?0:c.dx;y=c.connected?0:c.dy}
+ el.style.transform='translate('+x*2.5+'%,'+y*2.5+'%)'
+ const layer=$('wire'+i)
+ layer.hidden=c.connected&&x===0&&y===0
+ if(layer.hidden)return
+ const colors=['#ffcb32','#ef3725','#41af5e','#3285db']
+ let s='<svg x="0" y="0" width="50" height="70" viewBox="728 391 43 66" preserveAspectRatio="none"><image href="bay.png" width="1672" height="941"/></svg>'
+ if(c.coil)s+='<rect x="4" width="42" height="16" rx="4" fill="#141517" stroke="#525259"/>'+[12,21,30,39].map(a=>'<path stroke="#e6bb65" d="M'+a+' 5v7"/>').join('')
+ for(const n of [-1,0,1]){
+  const d='M'+(25+x+n*6)+' '+(34+y)+' C'+(25+x+n*7)+' '+(53+y)+' '+(25+n*12)+' 47 '+(25+n*4)+' 73'
+  s+='<path stroke="#141414" style="stroke-width:6" d="'+d+'"/><path stroke="'+(n===0?colors[i]:n<0?'#33343a':'#aa9985')+'" d="'+d+'"/>'
+ }
+ layer.querySelector('g').innerHTML=s
+}
+function cableEvents(el,i){
+ let active=null,block=false
+ const stop=()=>{
+  if(!active)return
+  active=null;el.classList.remove('unlocked');harness(i);if(servicing())renderEngine()
+ }
+ el.onpointerdown=e=>{
+  block=false
+  if(!e.isPrimary||e.button!==0||lifted)return
+  showTrayOnCar();if(ign)return
+  const c=cylinders[i]
+  active={id:e.pointerId,x:e.clientX,y:e.clientY,dx:c.connected?0:c.dx,dy:c.connected?0:c.dy}
+  el.setPointerCapture(e.pointerId)
+  el.classList.add('unlocked')
+  $('svcNote').textContent=c.connected?'Фиксатор нажат · потяни вниз':'Подведи разъём к своей катушке'
+ }
+ el.onpointermove=e=>{
+  const a=active
+  if(!a||e.pointerId!==a.id)return
+  const dx=e.clientX-a.x,dy=e.clientY-a.y
+  if(!block&&Math.hypot(dx,dy)<5)return
+  block=true
+  const k=1672/$('photo').getBoundingClientRect().width
+  a.u=a.dx+dx*k;a.v=a.dy+dy*k
+  a.ok=Math.abs(a.u)<=28&&a.v>=-15&&a.v<=80
+  a.x1=Math.max(-21,Math.min(21,a.u))
+  a.y1=Math.max(0,Math.min(32,a.v))
+  harness(i,a.x1,a.y1)
+ }
+ el.onpointerup=e=>{
+  const a=active
+  if(!a||a.id!==e.pointerId)return
+  stop()
+  if(!block)return
+  const c=cylinders[i]
+  if(ign||!a.ok){renderEngine();return}
+  if(a.v>=18){
+   c.dx=a.x1;c.dy=Math.max(23,a.y1)
+   if(c.connected)actEngine(i,'connector')
+   else renderEngine()
+  }else if(!c.connected&&Math.abs(a.u)<14)actEngine(i,'connector')
+  else renderEngine()
+ }
+ el.addEventListener('click',e=>{if(block&&e.detail){e.stopImmediatePropagation();block=false}},true)
+ for(const event of ['pointercancel','lostpointercapture'])el.addEventListener(event,stop)
+ for(const event of ['resize','blur','pagehide'])window.addEventListener(event,stop)
+ document.addEventListener('visibilitychange',stop)
+ document.addEventListener('cancelcable',stop)
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active){block=true;stop();renderEngine()}})
+}
 function initEngine(){
- for(const [i,x] of [612,704,797,890].entries()){
+ for(const [i,x] of socketsX.entries()){
   for(const conn of [false,true]){
    const el=document.createElement('button')
    el.id=(conn?'conn':'top')+i
    el.dataset.cyl=i;el.dataset.type=conn?'connector':'coil'
    el.setAttribute('aria-label','Разъём '+(i+1))
    el.style.cssText='left:'+100*(x-(conn?20:47))/1672+'%;top:'+(conn?41.12:35.55)+'%;width:'+(conn?2.40:4.84)+'%;height:'+(conn?4.25:5.54)+'%;--x:'+100*(x-20)/1632+'%'
-   el.onclick=()=>{cyl=i;task=el.dataset.type;if(conn)actEngine(i,task);else renderEngine()}
+   el.onclick=()=>{showTrayOnCar();cyl=i;task=el.dataset.type;if(conn)actEngine(i,task);else renderEngine()}
+   if(conn){
+    const layer=document.createElement('div')
+    layer.id='wire'+i;layer.className='wire'
+    layer.style.left=100*(x-25)/1672+'%'
+    layer.innerHTML='<svg viewBox="0 0 50 80"><defs><linearGradient id="metal'+i+'" x2="0" y2="1"><stop stop-color="#87878b"/><stop offset=".47" stop-color="#bfbec0"/><stop offset=".7" stop-color="#d0cbca"/><stop offset="1" stop-color="#969595"/></linearGradient></defs><g/></svg>'
+    $('photo').append(layer)
+    cableEvents(el,i)
+   }
    $('photo').append(el)
   }
  }
@@ -601,6 +712,7 @@ function initEngine(){
   const el=e.target.closest('[data-cyl]')
   if(!el||!e.isPrimary||e.button!==0||el.dataset.type==='connector')return
   const i=+el.dataset.cyl,type=el.dataset.type,back=!!el.dataset.return
+  showTrayOnCar()
   if(!back&&!cylinders[i][type])return
   el.setPointerCapture(e.pointerId)
   const h=lifted={el,i,type,back,pid:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY}
@@ -984,7 +1096,7 @@ function initBox(){
 }
 
 function start(){
- cancelLift();for(const c of cylinders)c.connected=c.coil=c.plug=true;cyl=0;task='connector'
+ cancelLift();for(const c of cylinders){c.connected=c.coil=c.plug=true;c.dx=19;c.dy=26};cyl=0;task='connector'
  endMove();otherFaults.clear();sel="K2";for(const id of ids)origin[id]=id
  fuseBank=0;more=false;removed.clear();commands.clear();asked=lidOpen=false
  $('notice').textContent=''
@@ -1070,7 +1182,7 @@ function page(id){
  for(const el of ['car','work']){
   $(el).hidden=el!==id;$(el+'Btn').classList.toggle('on',el===id)
  }
- if(id==='car'&&!servicing())view();window.scrollTo(0,0)
+ if(id==='car')view();window.scrollTo(0,0)
 }
 function tab(build){
  $('diagnosis').hidden=build;$('build').hidden=!build
@@ -1113,7 +1225,7 @@ function drawer(open){
 }
 function camera(scene){
  const fingers=new Map()
- let base=null,skip=false
+ let base=null,skip=false,part=false,wasOpen=false
  function sample(){
   const [a,b=a]=fingers.values(),r=$('world').getBoundingClientRect()
   return {x:((a.x+b.x)/2-r.left)/r.width,y:((a.y+b.y)/2-r.top)/r.height,d:Math.hypot(a.x-b.x,a.y-b.y)}
@@ -1121,15 +1233,20 @@ function camera(scene){
  function anchor(){base=fingers.size?{...sample(),scale,tx,ty}:null}
  function reset(){fingers.clear();base=null;skip=false}
  scene.addEventListener('pointerdown',e=>{
-  if(!fingers.size)skip=false
-  if(servicing()||$('scene').querySelector('.carrying')||!$('rack').hidden||e.button!==0||e.target.closest('.device,#picker,.z,#rack,#minis')||fingers.size>=2)return
+  if(!fingers.size){skip=false;part=!!e.target.closest('[data-cyl]');wasOpen=servicing()}
+  if($('scene').querySelector('.carrying')||!$('rack').hidden||e.button!==0||e.target.closest('.device,#picker,.z,#rack,#minis')||fingers.size>=2)return
   fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
-  if(fingers.size===2)skip=true
+  if(fingers.size===2){
+   skip=true;part=false;cancelLift()
+   document.dispatchEvent(new Event('cancelcable'))
+   if(!wasOpen&&servicing())leaveEngine()
+   e.stopPropagation()
+  }
   anchor()
   e.target.setPointerCapture(e.pointerId)
- })
+ },true)
  scene.addEventListener('pointermove',e=>{
-  if(!fingers.has(e.pointerId)||scene.querySelector('.carrying'))return
+  if(part||!fingers.has(e.pointerId)||scene.querySelector('.carrying'))return
   fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
   const p=sample(),r=$('world').getBoundingClientRect()
   if(!skip&&Math.hypot((p.x-base.x)*r.width,(p.y-base.y)*r.height)<6)return
@@ -1162,6 +1279,7 @@ function mount(){
 
  initEngine()
  initBox()
+ $('service').prepend($('serviceNav'))
  const scene=$('scene')
  scene.addEventListener('scroll',()=>{scene.scrollTop=0;scene.scrollLeft=0})
  units.forEach((unit,i)=>{
@@ -1303,9 +1421,10 @@ function jumper(){
 }
 const positions=new Map()
 function bound(n){return Math.min(1,Math.max(0,n))}
+function freeHeight(){return $('scene').clientHeight-(servicing()?$('service').offsetHeight+4:0)}
 function panelRoom(el){
  const s=$('scene'),r=el.getBoundingClientRect()
- return [Math.max(0,s.clientWidth-r.width),Math.max(0,s.clientHeight-r.height)]
+ return [Math.max(0,s.clientWidth-r.width),Math.max(0,freeHeight()-r.height)]
 }
 function locate(el,x,y){
  const [w,h]=panelRoom(el)
@@ -1317,12 +1436,12 @@ function locate(el,x,y){
  el.style.bottom='auto'
 }
 function layoutDevices(){
- if(!ready||$('car').hidden||servicing())return
+ if(!ready||$('car').hidden)return
  const s=$('scene')
  for(const el of [$('meter'),$('dash')]){
   if(el.hidden)continue
   const margin=$('picker').offsetTop+$('picker').offsetHeight+4
-  const factor=Math.min(sizes.get(el)||1,(s.clientHeight-8-margin)/el.offsetHeight,(s.clientWidth-8)/el.offsetWidth)
+  const factor=Math.min(sizes.get(el)||1,(freeHeight()-8-margin)/el.offsetHeight,(s.clientWidth-8)/el.offsetWidth)
   el.style.transform='scale('+factor+')'
   const portrait=s.clientHeight>s.clientWidth
   const left=!portrait&&!$('meter').hidden?($('meter').getBoundingClientRect().width+14)/Math.max(1,panelRoom(el)[0]):.01
@@ -1408,7 +1527,7 @@ function setupCabin(){
   dragPanel($(id))
  }
  ready=true;layoutDevices();draw()
- const refresh=()=>{if(!$('car').hidden&&!servicing())view()}
+ const refresh=()=>{if(!$('car').hidden)view()}
  addEventListener('resize',refresh)
  if(window.ResizeObserver)new ResizeObserver(refresh).observe($('scene'))
 }
