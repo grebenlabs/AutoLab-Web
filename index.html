@@ -291,7 +291,7 @@ body:has(#car.servicing:not([hidden])) header{display:none}
 #mobile #keyRow{display:grid;gap:8px;padding:8px}
 #mobile #dash #motorState{margin:4px}
 }
-/* 0.6.4.1 — рабочая область автомобиля */
+/* 0.6.6 — рабочая область автомобиля */
 body{font-family:Arial,sans-serif;background:#080b0f}
 body:has(#car:not([hidden])) header{display:none}
 #car{max-width:none}
@@ -415,8 +415,70 @@ body:has(#rack:not([hidden])){overflow:hidden}
  #car.wrench #pocket{width:100%}
  #car.wrench #scene #minis{bottom:155px}
 }
+#scene #photo .piece.well{background:linear-gradient(160deg,#888789,#cbc9c6 40%,#aaa8a5 63%,#797679);border-radius:19%;box-shadow:0 2px 3px #1119,inset 0 1px 2px #fff;height:8.6%!important;transform:translateY(-8%);z-index:2}
+.piece.well.filled:before{display:none}
+#scene:has(#box:not([hidden])):has(#meter:not([hidden])) #dash{visibility:hidden}
+#scene .piece svg{position:absolute;height:100%;width:100%;left:0;top:0;min-width:0;pointer-events:none}
+#scene #box{position:absolute;inset:0;max-width:none;pointer-events:none;padding:0;z-index:5}
+#scene #box :is(.baygrid,#inspect,#info,#actions){display:contents}
+#scene #box :is(#banks,#moreK,#boxState,#boxMeter,#sockets,#cords,#modeWrap,#actions button:nth-child(3),#aux,#askHelp){display:none}
+#scene #box :is(nav,#lid,#tray,.casebox,#take,#newPart,#landing){pointer-events:auto}
+#scene #box nav{position:absolute;top:3px;left:50%;transform:translateX(-50%);margin:0;z-index:4}
+#scene #box button{position:static;color:white;font:600 12px Arial;padding:7px;background:linear-gradient(#333941,#13161a);border:1px solid #6c747b}
+#scene #box button.on,#scene #box #take{background:#62e8bd;color:#0b211a}
+#scene #box .casebox{position:absolute;aspect-ratio:auto;background:linear-gradient(125deg,#323336,#080808 45%,#202225);border:3px ridge #54565a;border-radius:6%;box-shadow:0 6px 12px #000b;overflow:visible}
+#scene #box #fuselane{inset:7% 44% 7% 3%;grid-auto-flow:column;grid-template-columns:repeat(3,1fr);gap:3% 2%}
+#scene #box #relaylane{inset:7% 3% 7% 58%;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:5% 4%}
+#scene #box [data-seat]{position:relative;padding:0;border:0;background:#090a0d;border-radius:4%;box-shadow:0 2px 3px #000a}
+#scene #box [data-seat] i{font-size:2.35cqw;width:31%}
+#scene #box .blade{width:68%;height:84%}
+#scene #box .blade em{font-size:2.6cqw}
+#scene #box #relaylane em{font-size:5.2cqw}
+#scene #box .picked{outline-offset:0}
+#scene #box #lid{position:absolute;inset:44px 5% auto;max-height:calc(100% - 55px);overflow:auto;touch-action:pan-y;z-index:20;columns:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px}
+#scene #box #lid button{white-space:normal;text-align:left;background:#e6e5dc;color:#172330;box-shadow:none}
+#scene #box #lid button b{color:#14536d}
+#scene #box #tray{position:absolute;inset:auto 0 0;margin:0;padding:4px max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));height:76px;gap:6px;z-index:3}
+#scene #box #items{flex:1;min-width:60px;font-size:12px}
+#scene #box #items button{position:relative;padding:0}
+#scene #box #count{font-size:11px}
+#scene #box #card65{width:30%;font-size:12px;line-height:1.28}
+#scene #box #labelPart{font-size:14px}
+#scene #box #purpose{font:12px Arial;color:#e0e5e9}
+#scene #box #notice{position:static;display:block;font:11px Arial;background:none;text-align:left;margin:0;padding:0}
+#scene #box #notice:empty{display:none}
+#scene #box #ghost{position:fixed;pointer-events:none}
+#scene #box #landing{position:fixed}
+#scene #box #lid[hidden]{display:none}
+#car:has(#scene #box:not([hidden])) #minis{bottom:82px}
+@media(orientation:portrait){
+ #scene #box nav{top:calc(56.28cqw + 3px)}
+ #scene #box #tray{flex-wrap:wrap;height:136px}
+ #scene #box #card65{width:auto;flex:1}
+ #scene #box #items{order:6;flex-basis:100%}
+ #scene #box #count{display:none}
+ #car:has(#scene #box:not([hidden])) #minis{bottom:140px}
+}
+#car #scene:has(#box:not([hidden])) #leads{z-index:6}
+#scene #box #info>.row,#scene #box #info #actions{display:none}
+#box:not(#scene #box) #card65{display:none}
+#box #lid button{display:block;width:100%;text-align:left;color:#141c25;white-space:normal;background:#ecebe2}
+#scene #box #tray button{flex-shrink:0}
+#scene #box #tray #items button{width:63px;height:46px}
+#car #svcNote #inspectWell{display:block;min-height:0;padding:1px 0;background:none;color:#80ebce;border:none;font-size:12px;text-decoration:underline}
+#car.wrench #photo .piece.well.focused{outline:none}
+#car #scene #meterView{background:none;aspect-ratio:1/2;overflow:visible}
+#mDialog{background:#172330;color:#eef6fa;border:1px solid #536474;border-radius:20px;max-width:96vw;max-height:96dvh;padding:12px;margin:auto}
+#mDialog[open]{display:flex;gap:14px;align-items:center}
+#mDialog::backdrop{background:#050a11bc}
+#mBig{width:min(45dvh,43vw);flex:none;aspect-ratio:1/2}
+#mTools{width:min(285px,42vw);font:14px/1.35 Arial}
+#mTools button{padding:7px}#mHelp{color:#77e4c4}
+#probe66{position:fixed;z-index:99999;pointer-events:none;width:9px;height:60px;transform-origin:top;transform:rotate(30deg);border-radius:5px;border-top:13px solid silver}
+@media(orientation:portrait){#mDialog[open]{flex-direction:column}#mBig{width:min(29dvh,65vw)}#mTools{width:80vw}#mTools p{margin:5px 0}}
+@media(max-height:330px){#mTools{font-size:12px}#mTools p{margin:4px 0}#mBig{width:41dvh}}
 </style>
-<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.6.4.1</small></header>
+<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.6.6</small></header>
 <div id=car>
 <div id=serviceNav><button onclick="leaveEngine()" aria-label="Скрыть лоток">×</button><button id=svcKey onclick="setKey(ign?0:1)"></button></div>
 <div id=scene>
@@ -426,13 +488,13 @@ body:has(#rack:not([hidden])){overflow:hidden}
 <button id=picker aria-expanded=false aria-controls=rack onclick="drawer(true)"><span>☰</span>Инструменты</button>
 <div id=rack hidden role=dialog aria-label="Инструменты">
 <div class=top><strong>Auto<span>Lab</span></strong><button aria-label="Закрыть меню" onclick="drawer(false)">×</button></div>
-<small>Разработано в GrebenLabs · 0.6.4.1</small>
+<small>Разработано в GrebenLabs · 0.6.6</small>
 <h4>Приборы</h4><div class=pairs>
 <button id=menuDash onclick="instrument('dash')">Приборная панель</button>
 <button id=menuMeter onclick="instrument('meter')">Мультиметр</button>
 </div><h4>Автомобиль</h4><div class=pairs>
 <button onclick="enterEngine()">Катушки и свечи</button>
-<button onclick="openBox()">Блок реле и предохранителей</button>
+<button onclick="inlineBox()">Блок реле и предохранителей</button>
 <button onclick="focusPart(1)">Аккумулятор</button>
 <button onclick="focusPart(2)">ЭБУ</button>
 <button id=menuSpots onclick="spots=!spots;view()">Показать узлы</button>
@@ -453,7 +515,7 @@ body:has(#rack:not([hidden])){overflow:hidden}
 </div>
 <div id=keyRow><button id=offKey onclick="setKey(0)">0</button><button id=key onclick="setKey(1)">I</button><button id=crank onclick="setKey(2)">Пуск</button></div><div id=motorState></div></div>
 <div id=meter class=device hidden>
-<div class=grip>⠿　V ⎓　 <button class=fold aria-label="Свернуть мультиметр" onclick="fold('meter')">−</button><button aria-label="Скрыть мультиметр" onclick="instrument('meter')">×</button></div>
+<div class=grip>⠿ M66  <button class=fold aria-label="Свернуть мультиметр" onclick="fold('meter')">−</button><button aria-label="Скрыть мультиметр" onclick="instrument('meter')">×</button></div>
 <div id=meterView><div id=lcd></div></div>
 <label><button id=vlead class=lead onclick="probe=0;jumper()">V</button><select id=hot aria-label="Красный щуп" onchange="pinSelect(0,this.selectedIndex)"></select></label>
 <label><button id=clead class=lead onclick="probe=1;jumper()">COM</button><select id=cold aria-label="Чёрный щуп" onchange="pinSelect(1,this.selectedIndex)"></select></label>
@@ -464,7 +526,7 @@ body:has(#rack:not([hidden])){overflow:hidden}
 <div id=launch role=status></div><div id=readouts><b id=carState></b><span id=carRelay></span><span id=bar></span><span id=carRpm></span></div>
 </div>
 <div id=box hidden>
-<nav><button onclick="closeBox()">‹ Под капот</button><button onclick="lidOpen=!lidOpen;renderBox()">Крышка</button><button id=boxIgn onclick="setKey(ign?0:1)"></button><div id=modeWrap><span id=modeText></span><select id=boxMode aria-label="Режим блока" onchange="$('mode').selectedIndex=this.selectedIndex;start()"></select></div></nav>
+<nav><button id=back65 onclick="closeBox()">‹ Под капот</button><button onclick="lidOpen=!lidOpen;renderBox()">Крышка</button><button id=boxIgn onclick="setKey(ign?0:1)"></button><div id=modeWrap><span id=modeText></span><select id=boxMode aria-label="Режим блока" onchange="$('mode').selectedIndex=this.selectedIndex;start()"></select></div></nav>
 <div id=lid hidden></div>
 <div class=baygrid>
 <div class=casebox>
@@ -487,7 +549,7 @@ body:has(#rack:not([hidden])){overflow:hidden}
 </div>
 <svg id=cords></svg>
 </div>
-<div id=tray><b id=count></b><div id=items></div></div>
+<div id=tray><div id=card65></div><b id=count></b><div id=items></div></div>
 <div id=ghost hidden></div><div id=landing hidden>Отпусти в лоток</div>
 <small id=boxState></small>
 </div>
@@ -511,6 +573,9 @@ body:has(#rack:not([hidden])){overflow:hidden}
 <aside><b>V ⎓</b>　Мультиметр<output id=display></output><button id=red onclick="probe=0;draw()">🔴 V</button> <button id=black onclick="probe=1;draw()">⚫ COM</button><p><small>Выбери щуп и нажми на точку схемы или выбери её в списке.</small></p><select id=pos onchange="draw()"></select><select id=neg onchange="draw()"></select></aside></article>
 <section id=tools><h3 id=head></h3><div id=faults></div><footer><select id=part></select><button onclick="fix()">Выполнить</button><button id=check class=on onclick="verify()">Проверить ремонт</button></footer><div id=msg role=status></div></section>
 <details><summary style="padding:16px;cursor:pointer">Как проверить цепь</summary><p>В практике подсветка переключается. В профессиональном режиме и на экзамене доступна только документация. Реле может замкнуться даже при перегоревшем F5. Включи зажигание и команду ЭБУ. Это непрерывный тест насоса. Проверь напряжение между X1/1 и X1/2, затем каждый контакт относительно минуса АКБ. Сними K2 при выключенном зажигании. Для проверки колодки сравни 86 и 85, затем 30 и 87. Для ремонта выключи зажигание. При КЗ сначала восстанови провод, затем замени F5. В практике найди причину отсутствия или снижения давления.</p><small>Условная учебная схема. АКБ 12,6 В, мотор 2 Ом, плохой контакт 2 Ом. Упрощённое давление без остатка. Прочерк означает изолированную точку. Схема не предназначена для ремонта реального авто.</small></details></div></main>
+<div id=probe66 hidden></div>
+<dialog id=mDialog><div id=mBig></div><div id=mTools><b>AutoLab · M66</b><p id=mHelp></p><p>Поверните ручку или коснитесь режима. Нажмите на гнездо для подключения провода.</p><p>RANGE — следующий предел. Удерживайте для AUTO.</p>
+<button onclick="range66(true)">AUTO</button> <button id=mSample onclick="mm.freeze=null;mm.sample=(mm.sample+1)%(mm.k===5?3:2);draw()"></button> <button id=mFix onclick="mm.fuses.fill(false);choose66(0)">Заменить защиту</button> <button onclick="$('mDialog').close()">Готово</button></div></dialog>
 <script>
 const $=id=>document.getElementById(id)
 const names=['АКБ +','K2 30','K2 87','X1/1 плюс насоса','X1/2 масса насоса','АКБ − / G1','K2 86','K2 85','F5 вход','F5 выход']
@@ -550,6 +615,7 @@ const cylinders=Array.from({length:4},()=>({connected:true,coil:true,plug:true,d
 let cyl=0,task='connector',lifted=null
 const servicing=()=>$('car').classList.contains('wrench')
 function showTrayOnCar(){
+ if(inline){restoreBox();view()}
  if(servicing())return
  $('car').classList.add('wrench')
  layoutDevices()
@@ -590,6 +656,8 @@ function renderEngine(){
  $('pocket').innerHTML=''
  cylinders.forEach((v,i)=>{
   const top=$('top'+i),conn=$('conn'+i)
+  const state=v.coil?'coil':v.plug?'plug':'empty'
+  if(top.dataset.art!==state){top.dataset.art=state;top.innerHTML=v.coil?'':wellArt(i,v.plug)}
   top.dataset.type=v.coil?'coil':'plug'
   top.className='piece'+(v.coil?'':' well'+(v.plug?' filled':''))+(i===cyl&&task!=='connector'?' focused':'')
   harness(i)
@@ -606,6 +674,7 @@ function renderEngine(){
  if(!$('pocket').children.length)$('pocket').textContent='Перетащи снятые детали сюда'
  const name=task==='connector'?'Разъём':task==='coil'?'Катушка':'Свеча'
  $('svcNote').innerHTML='Цилиндр '+(cyl+1)+' · '+name+'<small>'+(c.coil&&!c.plug?'Свеча не установлена':c.connected?'Разъём подключён':!c.coil?c.plug?'Катушка снята':'Колодец пуст':'Разъём отключён')+'</small>'
+ if(!c.coil)$('svcNote').innerHTML+='<button id="inspectWell" onclick="inspectWell()">Приблизить</button>'
  $('svcNew').hidden=task==='connector'||c[task]||task==='plug'&&c.coil
  $('svcAction').textContent=task==='connector'?c.connected?'Отсоединить':'Подключить':c[task]?'Снять':'Вернуть'
 }
@@ -937,6 +1006,7 @@ function loose(id){
  return parts[id].amp?'<span class="blade" style="width:100%;height:50%;font-size:15px">'+blade(parts[id].amp)+'</span>':art(950,390,154,112)+'<em>'+id+'</em>'
 }
 function wireBox(cursor){
+ if(inline)return
  const root=$('cords'),r=root.getBoundingClientRect()
  const point=(el,u,v)=>{let b=el.getBoundingClientRect();return [b.left-r.left+b.width*u,b.top-r.top+b.height*v]}
  root.innerHTML=['pos','neg'].map((key,j)=>{
@@ -998,13 +1068,83 @@ function showTray(){
   if(el.dataset.loose===sel)items.scrollLeft=el.offsetLeft
  }
 }
+function wellArt(i,filled){
+ const grad=(id,colors)=>'<linearGradient id="spark'+i+id+'">'+colors.split(' ').map((c,j,a)=>'<stop offset="'+j/(a.length-1)+'" stop-color="#'+c+'"/>').join('')+'</linearGradient>'
+ const paint=id=>'url(#spark'+i+id+')'
+ const steel=paint('s'),white=paint('w'),wall=paint('b')
+ const ring=(x,y,r,f,s='none',t=.5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+t+'"/>'
+ let art='<svg viewBox="0 0 100 100" aria-hidden="true"><defs>'+
+ grad('s','333236 9d9a95 fdfbf2 85817e 444144 696865 e1dfd7 fffffb 69676a 212023')+
+ grad('w','605b50 b9b5a8 fffef9 f2efe4 dedace 989487 45443f')+
+ grad('b','232226 555455 232226 09090c 08080b 131317 35343a 151518')+
+ '</defs>'+ring(50,50,48,'#29292b')+ring(50,49,47,steel,'#656568')+ring(50,49,44,wall,'#ddd9cf')+ring(50,50,42,'none','#0c0b10',1.3)+ring(50,55,35,'#09090c','#28282b')+ring(50,56,31,'#151519','#040405',2)
+ if(filled){
+ art+='<g transform="rotate('+(i*13-20)+' 50 56)"><path d="M25 56L37.5 34.35H62.5L75 56 62.5 77.65H37.5Z" fill="'+steel+'" stroke="#08080a" stroke-width="2"/><path d="M27 56L38.5 36H61.5L73 56 61.5 76H38.5Z" fill="#464446" stroke="#afa99c"/></g>'+ring(50,56,19,steel,'#19191a')+ring(50,56,16,'#292725','#c9c4b8')+ring(50,55,14,white)
+ for(let j=0;j<5;j++)art+=ring(50,53-j*2.7,13-j*.35,white,'#928e80',.55)
+ art+=ring(50,40,10.6,'#eeeadd','#bbb9af')+ring(50,40,7.8,'#565352')+'<rect x="43" y="33" width="14" height="8" fill="'+steel+'"/>'+ring(50,33,7.5,steel,'#393634')+ring(50,33,6,'#97958e','#e7e5df')+'<ellipse cx="48" cy="31" rx="3.3" ry="1.7" fill="#fff" opacity=".8"/>'
+ }else{
+ art+=ring(50,56,18,steel)+ring(50,56,16,'#030304')
+ for(let j=0;j<4;j++)art+=ring(50,56+j,15-j,'none','#535051',.65)
+ }
+ return art+'</svg>'
+}
+function inspectWell(){
+ const w=$('photo'),r=$('top'+cyl).getBoundingClientRect(),b=w.getBoundingClientRect()
+ const x=(r.left+r.width/2-b.left)/b.width,y=(r.top+r.height/2-b.top)/b.height
+ scale=5;tx=.5-x*scale;ty=.4-y*scale;view()
+}
+let inline=false
+function blockPosition(){
+ if(!inline)return
+ const b=$('photo').getBoundingClientRect(),s=$('scene').getBoundingClientRect()
+ Object.assign(document.querySelector('.casebox').style,{left:b.left-s.left+.732*b.width+'px',top:b.top-s.top+.216*b.height+'px',width:.166*b.width+'px',height:.167*b.height+'px'})
+}
+function focusBlock(){
+ const s=$('scene'),w=$('world')
+ const height=s.clientHeight-124
+ scale=Math.max(1,Math.min(5,s.clientWidth*.68/(w.clientWidth*.166),height/(w.clientHeight*.167)))
+ tx=.56-.815*scale
+ ty=.5-18/w.clientHeight-.2995*scale
+ view()
+}
+function inlineBox(){
+ if($('car').hidden)page('car')
+ if(servicing())leaveEngine()
+ endMove()
+ inline=true
+ $('scene').append($('box'))
+ $('box').hidden=false
+ $('rack').hidden=true
+ $('info').style.display=''
+ $('tray').prepend($('card65'))
+ $('card65').append($('labelPart'),$('purpose'),$('notice'))
+ $('tray').append($('take'),$('newPart'))
+ $('back65').textContent='× Блок'
+ $('spot0').hidden=true
+ asked=false;lidOpen=false;$('notice').textContent=''
+ renderBox();focusBlock()
+}
+function restoreBox(){
+ if(!inline)return
+ endMove();inline=false
+ $('box').hidden=true
+ $('work').before($('box'))
+ const area=document.querySelector('.casebox')
+ area.removeAttribute('style');area.append($('notice'))
+ $('info').querySelector('.row').prepend($('labelPart'))
+ $('actions').before($('purpose'))
+ $('actions').prepend($('take'),$('newPart'))
+ $('back65').textContent='‹ Под капот'
+}
 function openBox(){
+ silent()
+ restoreBox()
  $('rack').hidden=true
  $('car').hidden=$('work').hidden=true;$('box').hidden=false
  asked=false;lidOpen=false;$('notice').textContent=''
  renderBox();window.scrollTo(0,0)
 }
-function closeBox(){page('car')}
+function closeBox(){if(inline){restoreBox();scale=1;tx=ty=0;view()}else page("car")}
 function selectPart(id){
  sel=id;asked=false;lidOpen=false;if(parts[id].amp)fuseBank=Math.floor((+id.slice(1)-1)/6);else if(+id.slice(1)>4)more=true;else if(+id.slice(1)<3)more=false;$('notice').textContent='';renderBox()
 
@@ -1051,7 +1191,7 @@ function renderBox(){
   el.className=[sel===id?'picked':'',removed.has(id)?'empty':'',show&&related(sel).split(', ').includes(id)?'related':''].join(' ')
   el.setAttribute('aria-pressed',String(sel===id))
   const amp=parts[id].amp,k=+id.slice(1)
-  el.hidden=amp?Math.floor((k-1)/6)!==fuseBank:more?k<3:k>4
+  el.hidden=!inline&&(amp?Math.floor((k-1)/6)!==fuseBank:more?k<3:k>4)
   const empty=removed.has(id)
   if(el.dataset.state!==String(empty)){
    el.dataset.state=String(empty)
@@ -1074,7 +1214,7 @@ function renderBox(){
  $('boxLCD').textContent=$('display').textContent
  $('probeV').textContent='V · '+names[a];$('probeC').textContent='COM · '+names[b]
  $('probeV').classList.toggle('chosen',probe===0);$('probeC').classList.toggle('chosen',probe===1)
- wireBox();$('boxState').textContent=$('status').textContent+' · '+$('pressure').textContent
+ if(inline)jumper();else wireBox();$('boxState').textContent=$('status').textContent+' · '+$('pressure').textContent
 }
 function initBox(){
  probes();setupHandling()
@@ -1084,18 +1224,20 @@ function initBox(){
   el.id='cell'+id;el.setAttribute('aria-label',partLabel(id))
   el.innerHTML=p.amp?'<i>'+id+'</i><span class="blade" style="--c:'+ink[p.amp]+'">'+p.amp+'</span>':id
   el.dataset.seat=id;el.onclick=e=>{
-   const n=e.detail&&sel===id?socketAt(id,e.clientX,e.clientY):null
+   const n=e.detail&&(sel===id||inline&&!$('meter').hidden)?socketAt(id,e.clientX,e.clientY):null
    selectPart(id)
    if(n!=null)pick(n)
   }
   $(p.amp?'fuselane':'relaylane').append(el)
-  const row=document.createElement('div')
+  const row=document.createElement('button')
+  row.onclick=()=>{selectPart(id);if(inline)focusBlock()}
   row.innerHTML='<b>'+partLabel(id)+'</b> '+p.title+' · '+related(id)
   $('lid').append(row)
  }
 }
 
 function start(){
+ Object.assign(mm,meterDefaults())
  cancelLift();for(const c of cylinders){c.connected=c.coil=c.plug=true;c.dx=19;c.dy=26};cyl=0;task='connector'
  endMove();otherFaults.clear();sel="K2";for(const id of ids)origin[id]=id
  fuseBank=0;more=false;removed.clear();commands.clear();asked=lidOpen=false
@@ -1125,8 +1267,172 @@ function verify(){
  if(kind()===6){$('msg').textContent=ign&&test&&!removed.size&&!otherFaults.size&&!f.size?'Сдал':'Не сдал';return}
  $('msg').textContent=!ign||!test?'Включи зажигание и команду ЭБУ.':removed.size?'Верни снятые детали в блок.':otherFaults.size?'Проверь переставленные детали.':f.size?'Цепь неисправна. Продолжи диагностику.':'Проверка пройдена. Подача топлива восстановлена.'
 }
+const meterHTML=`<style>
+*{box-sizing:border-box}#unit{position:relative;width:100%;aspect-ratio:1/2;container-type:inline-size;filter:drop-shadow(0 10px 12px #0009)}
+.shell,.face,.glass,.dial,.knob,button,.port,.legend,.brand,.line{position:absolute}
+.shell{inset:0;border-radius:17% / 9%;background:linear-gradient(100deg,#a84f06,#ffb437 5%,#f5900c 12%,#ffc044 50%,#e37a04 90%,#ffb334 96%,#944005);box-shadow:inset 0 1.6cqw 1cqw #ffe2a688,inset 0 -2cqw 1cqw #843600}
+.face{inset:4% 6%;border-radius:13% / 7%;background:linear-gradient(120deg,#44454a,#25262b 60%,#191a1e);box-shadow:0 0 0 1cqw #743604,inset 0 0 0 1cqw #111,inset 0 1.6cqw 1cqw #777}
+.brand{top:6%;left:13%;font:italic 900 5cqw Arial}.brand b{color:#74e5cb}.brand span{margin-left:23cqw;font:700 3.6cqw Arial;color:#c2c6cd}
+.glass{top:11%;left:11%;width:78%;height:17%;background:linear-gradient(150deg,#d9e3ce,#b9c9ad);border:1.6cqw solid #141517;border-radius:3cqw;color:#1b281d;box-shadow:inset 0 1cqw 2cqw #0007,0 .5cqw #777;padding:2cqw 3cqw;font:700 4cqw Arial}
+#value{font:italic 700 18cqw monospace;letter-spacing:-1cqw;display:block;text-align:right}#value small{font:700 7cqw Arial;letter-spacing:0;margin-left:2cqw}#h{float:right}
+button{color:white;cursor:pointer;background:linear-gradient(#505157,#191a1e);border:.6cqw solid #121316;box-shadow:0 1cqw 1cqw #0009,inset 0 .4cqw #777;border-radius:2cqw;top:30%;height:6%;width:22%;font:bold 3.7cqw Arial;padding:0}
+button:active{filter:brightness(1.6)}
+.dial{width:55%;aspect-ratio:1;left:22.5%;top:46%;border-radius:50%;background:repeating-conic-gradient(#faa22b 0deg 5deg,#28292d 5deg 7deg);box-shadow:0 1cqw 1cqw #000}
+.knob{inset:4%;border-radius:50%;background:radial-gradient(circle at 30% 20%,#55565a,#18191e 70%);box-shadow:inset 0 0 0 1cqw #151618,inset 0 0 0 2cqw #404147;transition:transform .18s}
+.knob:before{content:'';position:absolute;inset:3% 30%;background:linear-gradient(90deg,#141519,#636469 16%,#37383e 30%,#222328 85%,#090a0d);border-radius:32%;box-shadow:1cqw 2cqw 2cqw #000}
+.knob:after{content:'';position:absolute;top:7%;left:46%;width:8%;height:26%;background:#ffb12b;border-radius:1cqw}
+.legend{transform:translate(-50%,-50%);font:bold 5.2cqw Arial;cursor:pointer;white-space:nowrap;padding:1cqw}
+.port{top:82%;width:15%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#050608 23%,#929397 25%,#151619 32%,#0a0a0b 54%,#444 58%,#070709 67%);box-shadow:0 1cqw 1cqw #000}
+.port span{position:absolute;bottom:110%;width:130%;left:-15%;text-align:center;font:bold 4.3cqw Arial}
+.port.in:after{content:'';position:absolute;inset:7%;border-radius:50%;background:var(--wire);box-shadow:inset 1cqw 1cqw 2cqw #ffffff55,0 1cqw 2cqw black}
+.port.in:before{content:'';position:absolute;top:44%;left:25%;width:50%;height:140%;z-index:2;background:linear-gradient(90deg,#0007,#fff3,#0003),var(--wire);border-radius:2cqw}
+.line{width:1.9%;height:6%;top:94%;background:var(--wire)}
+button,.port,.dial,.glass{touch-action:none;cursor:pointer}#unit{font-family:Arial;line-height:normal;text-align:left;user-select:none;-webkit-user-select:none}#value{letter-spacing:-.7cqw;white-space:nowrap;margin-top:1cqw}.glass{white-space:nowrap;font-size:3.8cqw}</style>
+<div id=unit><div class=shell></div><div class=face></div><div class=brand>Auto<b>Lab</b><span>M66</span></div>
+<div class=glass><span id=mode></span><span id=h></span><span id=value></span></div>
+<button style="left:12%">HOLD</button><button style="left:39%;color:#ffcb54;font-size:7cqw">☀</button><button style="left:66%">RANGE</button><div class=dial><div class=knob></div></div><div class=line style="left:59.05%;--wire:#151619"></div><div class="line redline" style="--wire:#cd2026"></div></div>`
+const meterDefaults=()=>({k:2,j:3,n:-1,auto:0,freeze:null,light:false,fuses:[false,false],sample:0})
+const mm=meterDefaults(), faces=[]
+const limits=[[],[.2,2,20,200,600],[.2,2,20,200,600],[200,2000,20000,200000,2000000,20000000],[],[],[2,20,200],[10],[]]
+const ports=['10A','mA','COM','VΩ']
+const acrossF5=()=>removed.has('F5')&&[8,9].every(x=>[$('pos').selectedIndex,$('neg').selectedIndex].includes(x))
+function series(){
+ return mm.k===7&&mm.j===0&&!mm.fuses[0]&&acrossF5()&&!(f.has(5)&&!f.has(3)&&!removed.has('K2')&&!f.has(1)&&ecuOn()&&test&&!f.has(7))
+}
+function ohms(a,b,closed){
+ const edges=[[0,8,0],[9,1,0]]
+ for(const [id,[x,y]] of Object.entries(fusePins))if(sound(id)&&!(id==='F5'&&f.has(0)))edges.push([x,y,0])
+ if(closed)edges.push([1,2,f.has(2)?2:0])
+ if(!f.has(3))edges.push([2,3,0])
+ if(!f.has(4))edges.push([4,5,0])
+ if(!f.has(6))edges.push([3,4,2])
+ if(f.has(5))edges.push([3,5,0])
+ const d=names.map(()=>Infinity);d[a]=0
+ for(let i=0;i<edges.length;i++)for(const [x,y,r] of edges){d[x]=Math.min(d[x],d[y]+r);d[y]=Math.min(d[y],d[x]+r)}
+ return d[b]
+}
+function measure66(){
+ const {k,j,n,sample}=mm,a=$('pos').selectedIndex,b=$('neg').selectedIndex
+ const {V,I,closed}=model(),v=a===b?0:V[a]==null||V[b]==null?null:V[a]-V[b]
+ const out=(val,msg='',label='',tone=false)=>({val,msg,label,tone})
+ if(!k||k===8)return out('')
+ if(mm.fuses[j])return out('FUSE','Замените предохранитель прибора')
+ const port=k===7?0:k===6?1:3
+ if(j!==port)return out('LEAd','Подключите красный провод к '+ports[port])
+ let x=v,msg=''
+ if(sample&&k===5)return out(sample===1?'0.640 V':'OL','Учебный диод · '+(sample===1?'прямое включение':'обратное включение'))
+ if(sample&&k===6){x=12.6;msg='Учебная цепь · 12,6 В / 1 кΩ'}
+ else if(k>=6){
+  if(acrossF5()){
+   if(closed&&!f.has(3)&&(f.has(5)||k===6&&!f.has(4)&&!f.has(6)))mm.fuses[j]=true
+   x=(a===8?1:-1)*I
+  }else if(v&&[0,8,9,1].includes(v>0?a:b)&&[4,5].includes(v>0?b:a))mm.fuses[j]=true
+  else return out('OPEN','Для тока выберите оба контакта снятого F5')
+  if(mm.fuses[j])return out('FUSE','Перегрузка · разрыв цепи')
+ }else if(k>=3){
+  if(V[a]>0||V[b]>0)return out('LIVE','На цепи есть напряжение')
+  x=ohms(a,b,closed)
+  if(!isFinite(x))return out('OL','Обрыв или путь не задан')
+  if(k===4)return out(x.toFixed(1)+' Ω',x<30?'Контакт':'','',x<30)
+  if(k===5)return out((x*.001).toFixed(3)+' V','Тестовый ток 1 мА')
+ }else if(v==null)return out('—','Нет опорного потенциала')
+ else if(k===1){x=0;msg='В модели постоянное питание'}
+ const list=limits[k]
+ mm.auto=list.findIndex(r=>Math.abs(x)<r)
+ if(mm.auto<0)mm.auto=list.length-1
+ const r=list[n<0?mm.auto:n],mult=r<1?1000:k!==3?1:r>=1e6?1e-6:r>=1000?.001:1
+ const unit=(mult===1000?'m':mult===.001?'k':mult===1e-6?'M':'')+['','V','V','Ω','','','mA','A'][k]
+ const limit=r*mult,prec=limit<10?3:limit<100?2:limit<500?1:0
+ const over=Math.abs(x)>r||Math.abs(x)===r&&r!==list.at(-1)
+ return out(over?'OL':(x*mult).toFixed(prec)+' '+unit,msg,(n<0?'AUTO ':'MAN ')+limit+' '+unit)
+}
+let ac66,buzz
+function silent(){if(buzz){buzz.stop();buzz=null}}
+function paint66(){
+ const m=measure66(),r=mm.freeze&&!['LIVE','FUSE','LEAd'].includes(m.val)?mm.freeze:m
+ $('lcd').textContent=r.val
+ if(!m.tone||$('car').hidden||$('meter').hidden||document.hidden)silent()
+ else if(ac66&&!buzz){buzz=ac66.createOscillator();const gain=ac66.createGain();gain.gain.value=.03;buzz.frequency.value=1800;buzz.connect(gain);gain.connect(ac66.destination);buzz.start()}
+ for(const root of faces){
+  const q=s=>root.querySelector(s)
+  q('.knob').style.transform='rotate('+((mm.k-4)*32)+'deg)'
+  q('.glass').style.filter=mm.light?'brightness(1.3)':''
+  q('#value').textContent=r.val;q('#value').style.fontSize=r.val.length>7?'12cqw':'15cqw'
+  q('#mode').textContent=(mm.freeze?'HOLD ':mm.k===2?'DC ':mm.k===1?'AC ':'')+r.label
+  root.querySelectorAll('.legend').forEach((el,i)=>el.style.color=i===mm.k?'#ffbf43':'white')
+  root.querySelectorAll('.port').forEach((el,i)=>el.classList.toggle('in',i===2||i===mm.j))
+  q('.redline').style.left=(19.05+mm.j*20)+'%'
+ }
+ $('mHelp').textContent=r.msg||names[$('pos').selectedIndex]+' / '+names[$('neg').selectedIndex]
+ $('mFix').hidden=!mm.fuses.some(Boolean)
+ $('mSample').hidden=![5,6].includes(mm.k)
+ $('mSample').textContent=mm.k===6?mm.sample?'К авто':'Тест 1 кΩ':['Тест диода','Сменить полярность','К авто'][mm.sample]
+ $('vlead').textContent=ports[mm.j]
+}
+function choose66(k){
+ if(k===4)try{ac66??=new (window.AudioContext||window.webkitAudioContext)();ac66.resume()}catch{}
+ Object.assign(mm,{k,n:-1,freeze:null,sample:0});draw()
+}
+function range66(auto){
+ if(!limits[mm.k].length)return
+ mm.freeze=null;mm.n=auto?-1:((mm.n<0?mm.auto:mm.n)+1)%limits[mm.k].length;paint66()
+}
+function buildMeter(){
+ $('mDialog').onclose=()=>{if(mm.sample){mm.sample=0;mm.freeze=null;draw()}}
+ document.addEventListener('visibilitychange',paint66)
+ for(const host of [$('meterView'),$('mBig')]){
+  const root=host.attachShadow({mode:'open'});faces.push(root);root.innerHTML=meterHTML
+  const get=s=>root.querySelector(s),unit=get('#unit'),big=host.id==='mBig'
+  get('.glass').onclick=()=>big?$('mDialog').close():$('mDialog').showModal()
+  const [hold,light,range]=root.querySelectorAll('button')
+  hold.onclick=()=>{mm.freeze=mm.freeze?null:measure66();paint66()}
+  light.onclick=()=>{mm.light=!mm.light;paint66()}
+  let timer,long=false
+  range.onpointerdown=e=>{range.setPointerCapture(e.pointerId);long=false;timer=setTimeout(()=>{long=true;range66(true)},550)}
+  range.onpointerup=range.onpointercancel=()=>clearTimeout(timer)
+  range.onclick=()=>{if(!long)range66(false);long=false}
+  range.oncontextmenu=e=>e.preventDefault()
+  ;['OFF','V~','V⎓','Ω','•)))','▷|','mA','A','OFF'].forEach((s,i)=>{
+   const a=(i-4)*Math.PI*32/180,el=document.createElement('div')
+   el.className='legend';el.textContent=s;el.style.left=50+35*Math.sin(a)+'%';el.style.top=59.75-17.5*Math.cos(a)+'%'
+   el.onclick=()=>choose66(i);unit.append(el)
+  })
+  const dial=get('.dial')
+  if(big){
+   const rotate=e=>{const b=dial.getBoundingClientRect(),a=Math.atan2(e.clientX-b.x-b.width/2,b.y+b.height/2-e.clientY)
+    choose66(Math.min(8,Math.max(0,4+Math.round(a*180/Math.PI/32))))}
+   dial.onpointerdown=e=>{dial.setPointerCapture(e.pointerId);rotate(e)}
+   dial.onpointermove=e=>{if(dial.hasPointerCapture(e.pointerId))rotate(e)}
+  }
+  ports.forEach((s,i)=>{
+   const el=document.createElement('div');el.className='port';el.style.left=12.5+i*20+'%';el.style.setProperty('--wire',i===2?'#151619':'#cd2026')
+   el.innerHTML='<span>'+s+'</span>';unit.append(el)
+   let dragged=false
+   el.onclick=()=>{if(dragged)return;probe=+(i===2);if(!probe){mm.j=i;mm.freeze=null}draw()}
+   if(big)return
+   el.onpointerdown=e=>{
+    dragged=false
+    if(i!==2&&i!==mm.j)return
+    el.setPointerCapture(e.pointerId)
+    const ghost=$('probe66')
+    el.onpointermove=p=>{ghost.hidden=false;ghost.style.cssText='left:'+p.clientX+'px;top:'+p.clientY+'px;background:'+(i===2?'#19191a':'#d52929')}
+    el.onpointercancel=el.onlostpointercapture=()=>{ghost.hidden=true;el.onpointermove=null}
+    el.onpointerup=p=>{
+     ghost.hidden=true
+     const t=document.elementFromPoint(p.clientX,p.clientY)?.closest('.point,[data-seat]')
+     if(!t)return
+     const n=t.dataset.seat?socketAt(t.dataset.seat,p.clientX,p.clientY):Number(t.id.slice(2))
+     if(n!=null){dragged=true;pinSelect(+(i===2),n)}
+    }
+   }
+  })
+  root.addEventListener('pointerdown',e=>{if(e.target.closest('button,.port,.glass')||big)e.stopPropagation()})
+ }
+}
+
 function model(){
- const bad=i=>f.has(i)||i===0&&removed.has('F5')||i===1&&removed.has('K2')
+ const bridged=series()
+ const bad=i=>i===0?!bridged&&(f.has(0)||removed.has('F5')):f.has(i)||i===1&&removed.has('K2')
  const cmd=ecuOn()&&test&&!bad(7),closed=cmd&&!bad(1)
  if(closed&&!bad(3)&&bad(5)&&!bad(0)){f.add(0);$('msg').textContent='Сработала защита F5. Проверь цепь перед заменой.'}
  const supply=!bad(0)&&closed&&!bad(3),ground=!bad(4),motor=!bad(6)
@@ -1175,6 +1481,8 @@ const units=[
  [.166,.5,.13,.19,'ЭБУ','ЭБУ замыкает цепь обмотки K2 на массу через вывод 85. Команду можно переключать на стенде.']
 ]
 function page(id){
+ silent()
+ restoreBox()
  cancelLift()
  endMove()
  $('box').hidden=true
@@ -1196,13 +1504,13 @@ function view(){
  Object.assign($('coilZoom').style,{left:100*(tx+.34*scale)+'%',top:100*(ty+.33*scale)+'%',width:22*scale+'%',height:13*scale+'%'})
  $('photo').style.transform='translate('+100*tx+'%,'+100*ty+'%) scale('+scale+')'
  units.forEach(([x,y,w,h],i)=>{
-  let el=$('spot'+i);el.hidden=i!==0&&!spots;el.classList.toggle('plain',!spots)
+  let el=$('spot'+i);el.hidden=inline||i!==0&&!spots;el.classList.toggle('plain',!spots)
   Object.assign(el.style,{left:100*(tx+(x-w/2)*scale)+'%',top:100*(ty+(y-h/2)*scale)+'%',width:100*w*scale+'%',height:100*h*scale+'%'})
  })
- layoutDevices()
+ blockPosition();layoutDevices()
 }
 function focusPart(i){
- if(i===0)return openBox()
+ if(i===0)return inlineBox()
  let [x,y,,,label,info]=units[i]
  scale=3;tx=.5-x*scale;ty=.5-y*scale;spots=$('meter').hidden;view()
  $('desc').textContent=label+' · '+info
@@ -1234,7 +1542,7 @@ function camera(scene){
  function reset(){fingers.clear();base=null;skip=false}
  scene.addEventListener('pointerdown',e=>{
   if(!fingers.size){skip=false;part=!!e.target.closest('[data-cyl]');wasOpen=servicing()}
-  if($('scene').querySelector('.carrying')||!$('rack').hidden||e.button!==0||e.target.closest('.device,#picker,.z,#rack,#minis')||fingers.size>=2)return
+  if($('scene').querySelector('.carrying')||!$('rack').hidden||e.button!==0||e.target.closest('.device,#picker,.z,#rack,#minis,#box')||fingers.size>=2)return
   fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
   if(fingers.size===2){
    skip=true;part=false;cancelLift()
@@ -1263,7 +1571,7 @@ function camera(scene){
  }
  for(const event of ['pointerup','pointercancel','lostpointercapture'])scene.addEventListener(event,end)
  scene.addEventListener('click',e=>{
-  if(skip&&e.detail&&!e.target.closest('.device,#picker,.z,#minis')){e.preventDefault();e.stopPropagation()}
+  if(skip&&e.detail&&!e.target.closest('.device,#picker,.z,#minis,#box')){e.preventDefault();e.stopPropagation()}
  },true)
  window.addEventListener('blur',reset)
  window.addEventListener('resize',reset)
@@ -1378,14 +1686,14 @@ function dashboard(I){
  $('pedal').textContent=$('gas').value+' %';$('gas').disabled=engine!==2
  ;['offKey','key','crank'].forEach((el,i)=>$(el).classList.toggle('active',i===(engine===1?2:+ign)))
  $('hot').selectedIndex=$('pos').selectedIndex;$('cold').selectedIndex=$('neg').selectedIndex
- $('lcd').textContent=$('display').textContent
+ paint66()
  layoutDevices()
 }
 function instrument(id){
  let el=$(id);$('mini'+id).hidden=true;el.hidden=!el.hidden
  $('rack').hidden=true
  el.style.zIndex=++frontZ
- layoutDevices()
+ paint66();layoutDevices()
  if(id==='meter'&&!el.hidden){
   spots=false;view()
   $('desc').textContent='На АКБ доступны + и −. Открой блок реле для доступа к контрольным точкам. Контакты насоса X1 доступны в списке щупов.'
@@ -1411,17 +1719,26 @@ function jumper(){
   nodes.forEach((node,j)=>{
    if(node!==i||meter.parentNode!==scene)return
    const rect=$('meterView').getBoundingClientRect(),root=scene.getBoundingClientRect()
-   const x0=rect.left-root.left+rect.width*(j?.62:.80),y0=rect.bottom-root.top-3
+   const x0=rect.left-root.left+rect.width*(j?.60:.20+mm.j*.2),y0=rect.bottom-root.top-3
    const bow=Math.min(h-6,Math.max(y0,y)+w*.09)
    const d='M'+x0+' '+y0+' C '+x0+' '+bow+' '+(x-60)+' '+bow+' '+x+' '+y
    wires.push('<path d="'+d+'" stroke="#8c96a0" style="stroke-width:6"/><path d="'+d+'" stroke="'+(j?'#101318':'#f13c35')+'"/>')
   })
  })
+ if(inline&&!meter.hidden)nodes.forEach((n,j)=>{
+  const id=pinOwner[n]
+  if(!id||blockedPin(n))return
+  const root=scene.getBoundingClientRect(),r=$('cell'+id).getBoundingClientRect(),m=$('meterView').getBoundingClientRect()
+  const [u,v]=parts[id].amp?[[.4,.5],[.9,.5]][fusePins[id].indexOf(n)]:[[.5,.27],[.30,.5],[.70,.5],[.5,.74]][relayPins[id].indexOf(n)]
+  const x=r.left-root.left+r.width*u,y=r.top-root.top+r.height*v,a=m.left-root.left+m.width*(j?.60:.20+mm.j*.2),b=m.bottom-root.top-3
+  const color=j?'#15171a':'#e32c22'
+  wires.push('<path d="M'+a+' '+b+' Q '+a+' '+(b+60)+' '+(x-28)+' '+(y+32)+'" stroke="'+color+'"/><path stroke="'+color+'" style="stroke-width:8" d="M'+(x-28)+' '+(y+32)+'l18 -20"/><path stroke="#eee" style="stroke-width:2" d="M'+x+' '+y+'l-10 12"/>')
+ })
  $('leads').innerHTML=wires.join('')
 }
 const positions=new Map()
 function bound(n){return Math.min(1,Math.max(0,n))}
-function freeHeight(){return $('scene').clientHeight-(servicing()?$('service').offsetHeight+4:0)}
+function freeHeight(){return $('scene').clientHeight-(inline?$('tray').offsetHeight+4:0)-(servicing()?$('service').offsetHeight+4:0)}
 function panelRoom(el){
  const s=$('scene'),r=el.getBoundingClientRect()
  return [Math.max(0,s.clientWidth-r.width),Math.max(0,freeHeight()-r.height)]
@@ -1459,7 +1776,7 @@ function fold(id){
  el.hidden=!el.hidden
  $('mini'+id).hidden=!el.hidden
  if(!el.hidden)el.style.zIndex=++frontZ
- layoutDevices()
+ paint66();layoutDevices()
 }
 function dragPanel(el){
  const pts=new Map()
@@ -1483,7 +1800,7 @@ function dragPanel(el){
   if(e.target.closest('button,input,select,label,option'))return
   pts.set(e.pointerId,{x:e.clientX,y:e.clientY})
   if(pts.size===2){multi=true;lastTap=null}
-  begin();el.setPointerCapture(e.pointerId);el.classList.add('carrying')
+  begin();anchor.control=e.composedPath()[0].closest('.legend');el.setPointerCapture(e.pointerId);el.classList.add('carrying')
  })
  el.addEventListener('pointermove',e=>{
   if(!pts.has(e.pointerId))return
@@ -1507,7 +1824,7 @@ function dragPanel(el){
   if(!multi&&!anchor.moved&&e.type==='pointerup'&&now-anchor.time<300){
    if(lastTap&&now-lastTap.time<380&&Math.hypot(anchor.x-lastTap.x,anchor.y-lastTap.y)<30){
     sizes.delete(el);layoutDevices();lastTap=null
-   }else lastTap={...anchor,time:now}
+   }else {lastTap={...anchor,time:now};anchor.control?.click()}
   }else lastTap=null
   stop();savePanel(el)
  }
@@ -1526,8 +1843,8 @@ function setupCabin(){
  for(const id of ['dash','meter']){
   dragPanel($(id))
  }
- ready=true;layoutDevices();draw()
- const refresh=()=>{if(!$('car').hidden)view()}
+ buildMeter();ready=true;layoutDevices();draw()
+ const refresh=()=>{if(!$('car').hidden){if(inline)focusBlock();else view()}}
  addEventListener('resize',refresh)
  if(window.ResizeObserver)new ResizeObserver(refresh).observe($('scene'))
 }
