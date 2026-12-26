@@ -1,0 +1,1881 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>AutoLab • GrebenLabs</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c141d;color:#eef6ff;font:15px system-ui;--mint:#54e4bf}header,nav,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:16px 3%;background:#16222e;border-bottom:1px solid #354556}strong{font:bold italic 28px Arial}b,strong span{color:var(--mint)}small{display:block;color:#a8bed0;font-size:12px}main{max-width:1320px;margin:auto;padding:2vw}button,select{font:inherit;background:#203243;border:1px solid #405367;color:inherit;padding:10px;border-radius:9px;cursor:pointer}button:hover,select:hover{border-color:var(--mint)}.on{background:var(--mint);color:#082923;font-weight:bold}nav{margin:14px 0}.right{margin-left:auto}article{display:grid;grid-template-columns:1fr 284px;gap:14px}section,aside{background:#152230;border:1px solid #314151;border-radius:14px;min-width:0;padding:16px}section{background:radial-gradient(#344657 1px,transparent 1px) 0 0/19px 19px,#111c28}svg{width:100%;display:block}svg text{text-anchor:middle;fill:#d7e5ef;font:16px system-ui}svg path{fill:none;stroke-width:3}g{cursor:pointer}g:hover circle{stroke:white;stroke-width:5}aside{background:linear-gradient(140deg,#334253,#17232f);border:4px solid #d88d38}output{display:block;background:#ccddc8;color:#152523;font:bold 37px monospace;text-align:right;padding:10px;border-radius:6px;margin:12px 0;box-shadow:inset 0 3px 6px #0005}aside select{width:100%;margin:5px 0 12px}footer{margin-top:14px}#tools{margin-top:14px;line-height:2}label{display:inline-block;margin-right:16px;cursor:pointer}input{accent-color:#42d7af}#msg{color:#ffd697;margin-top:12px}h3{margin:0 0 10px}p{line-height:1.55} @media(max-width:950px){article{grid-template-columns:1fr 211px}body{font-size:13px}aside,section{padding:9px}output{font-size:26px}button,select{padding:8px}header{padding:9px}}@media(max-width:670px){article{display:block}aside{margin-top:10px}section{overflow:auto}svg{min-width:575px}}
+[hidden]{display:none!important}
+body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{padding:9px 3%;gap:8px}header strong{font-size:23px}
+#car{max-width:1450px;margin:auto}#scene{position:relative;overflow:hidden;aspect-ratio:1672/941;touch-action:none;user-select:none;background:#0b141f}
+#photo{width:100%;height:100%;position:absolute;transform-origin:0 0;pointer-events:none}
+#scene button{position:absolute;background:linear-gradient(#303338,#101218);color:#ffc15c;padding:0;border-color:#64666a;font-size:clamp(11px,1.55vw,22px);box-shadow:0 3px 8px #0006}
+#scene .spot{border:2px solid #64ffdd;background:#39f2bf24;border-radius:12px}
+#scene .spot span{background:#112635;color:white;position:absolute;bottom:0;left:0;padding:4px;border-radius:6px;white-space:nowrap;font-size:13px}
+#dash{position:absolute;bottom:0;left:0;width:22%;height:20%;background:#101820;border-radius:0 14px 0 0;display:grid;place-content:center;text-align:center;font-size:clamp(10px,1.6vw,22px)}
+#dash button{position:static;background:#223447;width:100%;padding:4px 8px;font-size:inherit}
+#scene #dash button.on{background:#54e4bf;color:#091e20}
+#strip{padding:12px;background:#16222e}
+#work{padding-top:4px}#work>nav{margin:8px 0}
+#build svg{min-width:0;max-height:47vh}#build text{font-size:17px}
+#build .terminal{cursor:pointer}#build .terminal:hover circle{stroke:#fff}
+#hint{margin:10px 0;color:#ffcf80;min-height:1.6em}
+#panel{display:grid;gap:12px;grid-template-columns:1fr 280px}
+#metrics{display:grid;gap:10px;align-content:start}#metrics b{font: bold 22px monospace}
+#metrics label{margin:0}#metrics select{width:100%}
+#work button,select{max-width:100%}
+#board{min-width:0}#board text{font-size:19px}
+@media(max-width:800px){#panel{grid-template-columns:1fr}#metrics{grid-template-columns:1fr 1fr}#metrics h3,#metrics small{grid-column:1/-1}}
+@media(max-width:670px){
+ header{padding:8px;gap:5px}header small{font-size:10px}header strong{font-size:19px}
+ main{padding:9px}#work nav,footer,.row{gap:6px}
+ #mode{max-width:calc(100% - 88px);margin-left:0}#tools select{width:100%}
+ #board text{font-size:22px}#build text{font-size:19px}
+ #dash{width:25%;height:23%}#scene #dash button{padding:2px 6px}
+ #scene .spot span{font-size:10px;padding:2px}#scene button{border-radius:5px}
+ #strip{padding:10px}#scene{margin-top:5px}
+ #work aside p{margin:6px 0}#work aside select{width:49%;font-size:12px}
+ #work aside output{display:inline-block;font-size:20px;margin:6px 0}
+ #work aside{padding:6px}#work aside button{padding:6px}
+}
+#scene{isolation:isolate;container-type:inline-size}
+#photo{overflow:hidden}
+#photo img{width:100%;height:100%;display:block}
+#scene #photo .mask{position:absolute;background:linear-gradient(140deg,#1d2730,#080c12);color:#92a4b8;display:grid;place-items:center;font-size:1.55cqw;border:1px solid #49515b;border-radius:1cqw}
+#scene .z{z-index:5;right:0;width:max(6%,32px);height:max(10%,30px)}
+#scene #picker{left:0;top:0;width:max(18%,100px);height:max(10%,32px);z-index:6}
+#car #rack{position:absolute;top:max(10%,32px);left:0;display:grid;gap:4px;padding:6px;background:#111a23;border-radius:8px;z-index:12}
+#car #rack button,#scene .device button{position:static;font:inherit;padding:6px 9px;width:auto;box-shadow:none}
+#scene .device{position:absolute;touch-action:none;z-index:7;border:2px solid #565d62;background:linear-gradient(135deg,#31373c,#111419 65%);border-radius:14px;box-shadow:0 6px 18px #000b,inset 0 0 2px #fff7;font-size:clamp(12px,1.2cqw,17px);padding:6px;color:white}
+.grip{cursor:grab;display:flex;align-items:center;justify-content:space-between;font-weight:600;letter-spacing:.03em;color:#d4dde2;min-height:26px}
+#scene .device .grip button{border:0;background:none;color:white;padding:2px 6px;font-size:18px}
+#scene #dash{display:block;left:0;top:auto;bottom:0;width:clamp(232px,27%,365px);height:auto}
+#cluster{display:flex;align-items:center;gap:6px}
+#cluster svg{width:41%;min-width:0}
+#cluster svg text{font:bold 10px Arial}
+#cluster #needle{transition:transform .28s;transform-origin:60px 60px}
+#cluster>div{flex:1}
+#scene #dash button{padding:6px}
+#scene .device button.active{background:#ffbf4a;color:#191d21}
+#gas{width:100%;accent-color:#ffa530;margin:7px 0 0}
+#scene #meter{top:13%;left:2%;border:6px solid #ea951e;width:clamp(185px,21%,270px);padding:4px 8px}
+#lcd{background:#cbdbb9;color:#152720;box-shadow:inset 1px 3px 6px #0008;border-radius:4px;font:bold clamp(26px,3cqw,46px) monospace;text-align:right;margin:4px 0;padding:4px}
+#meter label{display:flex;gap:3px;align-items:center;margin:5px 0}
+#meter select{padding:6px 2px;min-width:0;flex:1;font-size:inherit;background:#18222c}
+#scene #meter button.lead{padding:6px;width:42px;color:white;background:#06090b}
+#scene #meter #vlead{background:#bf2825}
+#scene #meter .chosen{outline:2px solid #ffcd55}
+#scene .point{transform:translate(-50%,-50%);border:2px solid #ffcd55;border-radius:100px;min-width:31px;height:31px;font:bold 12px Arial;color:white;z-index:4;padding:0 4px;box-shadow:0 1px 5px #000}
+#scene #leads{position:absolute;inset:0;width:100%;height:100%;min-width:0;pointer-events:none;z-index:3;overflow:hidden}
+#scene #leads path{stroke-width:4;stroke-linecap:round}
+#car #strip{gap:7px;padding:9px}
+#strip button{padding:8px}
+#car #desc{line-height:1.4}
+#car #readouts{display:flex;gap:14px;flex-wrap:wrap;padding:9px 12px;background:#101b27}
+@media(max-width:670px) and (orientation:portrait){
+ #scene{overflow:visible;margin-bottom:0}
+ #car{overflow:hidden}
+ #mobile{display:grid;gap:6px;padding:6px}
+ #mobile .device{display:block;position:static;width:100%;padding:8px 12px;border-radius:12px;background:#202931;border:2px solid #48535b;font-size:14px;height:auto}
+ #mobile #cluster svg{width:32%}
+ #mobile #meter{border:4px solid #ea951e}
+ #mobile .grip{cursor:default}
+ #mobile .grip button{padding:4px 10px}
+ #mobile #vlead{background:#bf2825}
+ #mobile .chosen{outline:2px solid #ffcd55}
+ #mobile #dash .active{color:#12191f;background:#ffbf4a}
+ #scene{overflow:hidden}
+ #scene .point{min-width:26px;height:26px}
+}
+
+#car #rack{z-index:10000}
+#scene #picker{z-index:9999}
+#scene .z{z-index:9998}
+#scene #meter{top:max(11%,34px)}
+#scene #dash{max-height:100%}
+#scene .spot{z-index:1}
+#scene .device{max-width:100%}
+@media(orientation:landscape) and (max-height:520px){
+header{padding:3px 8px}header strong{font-size:16px}header small{font-size:10px}
+header button{padding:5px 8px}
+#scene{max-height:calc(100dvh - 45px);width:min(100%,calc((100dvh - 45px)*1.777));margin:auto}
+}
+#launch:not(:empty){padding:10px;color:#ffca66;background:#30261e}
+#mobile{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:6px}
+#mobile .device{position:static;display:block;width:100%;height:auto;padding:8px;background:#1a2934;border-radius:12px;min-width:0}
+#mobile .grip{cursor:default}
+#mobile #dash button{width:auto;padding:6px 9px}
+#mobile #dash .active{color:#12191f;background:#ffbf4a}
+#mobile #meter{border:3px solid #ea951e}
+#mobile #vlead{background:#bf2825}
+#mobile .chosen{outline:2px solid #ffcd55}
+#mobile #cluster svg{width:32%;min-width:0;max-width:130px}
+#scene #dash{max-height:none}
+#car #rack{max-height:calc(100% - max(10%,32px));overflow:auto;touch-action:pan-y}
+#scene #cluster>div{min-width:0}
+#scene .point{white-space:nowrap}
+#motorState{min-height:2.6em}
+#scene #meter select{width:0}
+#scene #dash button{width:auto}
+#scene #cluster{align-items:center}
+@media(max-width:670px){#scene .point{font-size:11px;padding:0 2px}}
+#car,#scene{overflow:clip;overflow-anchor:none}
+#scene #spot0.plain,#scene #coilZoom{background:none;border:none;box-shadow:none}
+#scene .plain span{display:none}
+#scene #coilZoom{left:34%;top:33%;width:22%;height:13%;z-index:1}
+#box{max-width:1210px;margin:auto;padding:0 6px 12px}
+#box nav{margin:6px 0;gap:5px;flex-wrap:nowrap}
+#box nav select{min-width:0;flex:1;max-width:270px;margin-left:auto}
+#box button,#box select{padding:9px;font-size:clamp(12px,1.25vw,16px);white-space:nowrap;background:linear-gradient(#343b41,#13171c);border:1px solid #59616b;box-shadow:0 2px 6px #0007}
+#box .on,#box #take,#box button.chosen{background:linear-gradient(#7fffd7,#25cd98);color:#071e17;font-weight:bold}
+#lid{columns:3;background:#dadbd3;color:#151c23;padding:10px;border:5px ridge #525862;border-radius:10px;font-size:13px}
+#lid div{break-inside:avoid;padding:5px;border-bottom:1px solid #0002}
+#lid b{color:#102f47}
+.baygrid{display:grid;grid-template-columns:55% 45%;position:relative;background:#0b0d0f;isolation:isolate;border-radius:15px;overflow:hidden}
+.casebox{position:relative;background:url(bench.webp) 0 49%/203% auto;aspect-ratio:946/856;container-type:inline-size}
+#banks,#notice{position:absolute;display:flex;justify-content:center;gap:5px;left:2%;right:2%;top:2%}
+#banks button{padding:7px 2%;font-weight:600}
+#notice{top:auto;bottom:2%;margin:auto;width:fit-content;padding:6px 10px;color:#ffdd97;background:#080e15ed;border-radius:7px;text-align:center;font-size:clamp(11px,2.7cqw,16px)}
+#notice:empty{display:none}
+#fuselane,#relaylane{display:grid;position:absolute}
+#fuselane{inset:25.5% 56% 21.3% 13.4%;grid-template-rows:repeat(6,1fr);background:#08090a;gap:1%}
+#relaylane{inset:24% 8.3% 20% 46%;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6% 4%;background:#090a0d}
+#box [data-seat],#box [data-loose],#box #ghost{position:relative;display:flex;align-items:center;border:0;padding:0;background:#07080a;box-shadow:none;min-width:0;min-height:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;border-radius:5px}
+#box [data-seat] i{background:linear-gradient(110deg,#ccc,#fff,#bbb);color:#111;width:28%;height:98%;font:bold 3.25cqw Arial;display:grid;place-items:center}
+.blade{position:relative;width:71%;height:93%;margin-left:auto}
+.art{position:absolute;inset:0;width:100%;height:100%;min-width:0;pointer-events:none}
+.blade em,#relaylane em,#items em,#ghost em{position:absolute;left:30%;top:15%;width:41%;height:70%;display:grid;place-items:center;font:bold 3.8cqw Arial;background:var(--c);box-shadow:0 0 5px var(--c);border-radius:4px}
+#relaylane em{inset:26% 14%;width:auto;height:auto;font-size:7cqw;background:linear-gradient(140deg,#44454b,#2a2a31);box-shadow:0 0 6px #303136}
+#box .casebox .picked,#box .chosenItem{outline:2px solid #ffbc45;outline-offset:-2px;z-index:1}
+#box .casebox .related,#box .casebox .empty.picked{outline:2px solid var(--mint);outline-offset:-2px}
+#box .casebox .empty .blade{background:linear-gradient(90deg,#121212 12%,#e0ad46 13% 17%,#121212 18% 82%,#e0ad46 83% 87%,#121212 88%)}
+#inspect{display:grid;grid-template-columns:56% 44%;padding:4%;gap:2%;background:linear-gradient(120deg,#1d2024,#08090b);border:3px ridge #565960;border-radius:14px;align-items:center}
+#info,#boxMeter{display:grid;gap:9px;min-width:0}
+#labelPart{font-size:clamp(16px,2vw,26px)}
+#purpose{font-weight:600;font-size:clamp(13px,1.6vw,22px)}
+#actions,#boxMeter .row{display:flex;gap:5px;flex-wrap:wrap}
+#actions button,#boxMeter .row button{flex:1}
+#sockets{position:relative;color:#b9c9d6;display:flex;gap:4px;align-items:center;justify-content:center;text-align:center;font-size:13px}
+#sockets.socket{aspect-ratio:1;width:85%;max-width:220px;margin:auto;background:url(bench.webp) 61.45% 0/513.37% auto}
+#box #sockets.socket button{position:absolute;width:32%;height:32%;background:transparent;box-shadow:none;border:0;color:transparent}
+.socket button:first-child{top:6%;left:34%}.socket button:nth-child(2){left:5%;top:34%}.socket button:nth-child(3){right:5%;top:34%}.socket button:last-child{bottom:6%;left:34%}
+#sockets .positive{outline:2px solid #f24739}#sockets .negative{box-shadow:inset 0 0 0 3px #8abcff!important}
+#dmm{position:relative;width:92%;margin:auto;aspect-ratio:432/850;background:url(bench.webp) 89.38% 0/444.444% auto;container-type:inline-size;border-radius:18%/10%}
+#boxLCD{position:absolute;inset:12.5% 14% 73% 16%;background:linear-gradient(#899775,#bccda0);color:#0e170e;font:bold 14.3cqw monospace;letter-spacing:-.08em;display:grid;place-items:center}
+#boxMeter>button{overflow:hidden;text-overflow:ellipsis;touch-action:none}
+#box #probeV{border-color:#e55042}
+#cords{position:absolute;inset:0;height:100%;min-width:0;pointer-events:none;z-index:4}
+#tray,#landing{border:3px ridge #505965;border-radius:13px;background:linear-gradient(#252b33,#101418);display:flex;align-items:center;padding:5px 10px;gap:12px;min-height:70px;color:#b9ccdb;margin:5px 0}
+#items{position:relative;display:flex;gap:9px;overflow-x:auto;min-width:0;padding:4px;align-items:center}
+#count{white-space:nowrap}
+#box #items button,#box #ghost{width:72px;height:52px;flex:none;color:white}
+#box #items em,#box #ghost em{left:10%;width:54%;height:56%;top:22%;background:#30333c;font-size:17px}
+#box #ghost,#landing{position:fixed;z-index:101;pointer-events:none;border-radius:9px;box-shadow:0 8px 18px #000b;border:2px solid var(--mint)}
+#landing{bottom:4px;left:8%;width:84%;justify-content:center;pointer-events:auto;z-index:100}
+.lift{opacity:.32}
+.casebox .dropOK{outline:2px dashed var(--mint)!important}
+.dropOver,#tray.dropOver{outline:3px solid var(--mint)!important}
+@media(max-width:740px) and (orientation:portrait){
+.baygrid{display:flex;flex-direction:column}
+#inspect{order:2;padding:9px;grid-template-columns:47% 51%}
+#boxMeter{grid-template-columns:46% 52%;gap:4px;align-items:center}
+#dmm{grid-row:1/4;width:100%}
+#boxMeter .row{gap:2px}
+#box button,#box select{padding:7px 4px;font-size:12px}
+#info{gap:5px}#sockets.socket{width:65%;max-width:116px}
+#lid{columns:2;font-size:11px}
+#tray{min-height:58px}
+}
+@media(orientation:landscape) and (max-height:600px){
+body:has(#box:not([hidden])) header{display:none}
+#box{max-width:min(100%,224dvh)}
+.baygrid{grid-template-columns:48% 52%}
+#inspect{padding:6px;grid-template-columns:42% 56%}
+#box button,#box select{padding:5px;font-size:12px}
+#boxMeter{grid-template-columns:50% 48%;gap:4px}
+#dmm{grid-row:1/4}
+#sockets.socket{max-width:120px}
+#info{gap:5px}
+}
+#box nav select{height:34px;padding:0 6px;appearance:auto;line-height:normal}
+#box #sockets.socket button{width:29%;height:29%}
+.socket button:first-child,.socket button:last-child{left:35.5%}
+.socket button:nth-child(2),.socket button:nth-child(3){top:35.5%}
+#box .casebox{align-self:center;width:100%}
+#box #items .blade em,#box #ghost .blade em{inset:10% 27%;width:auto;height:auto;font-size:14px;background:var(--c)}
+#box .empty.picked{box-shadow:inset 0 0 12px #00ffd5}
+#box .picked{outline-offset:0}
+#box .casebox #relaylane em{background:linear-gradient(130deg,#414247,#303138);box-shadow:0 0 8px 5px #36373c}
+#car.servicing :is(#coilZoom,.device,#picker,.z,.point,.spot,#leads,#mobile,#strip,#readouts,#launch,#desc){display:none!important}
+#service,#serviceNav{display:none}
+#car.servicing :is(#service,#serviceNav){display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px auto;padding:0 8px;max-width:980px}
+#car.servicing #scene{margin:auto;width:min(100%,980px,133dvh);max-height:none;aspect-ratio:590/400}
+#car.servicing #photo{width:283.39%;height:235.25%;left:-74.576%;top:-50%;transform:none!important}
+#car.servicing #photo .mask{display:none}
+#scene #photo .piece{position:absolute;background:transparent;border:0;border-radius:12%;pointer-events:none;touch-action:none;box-shadow:none;padding:0;user-select:none;-webkit-touch-callout:none}
+#car #photo .piece{pointer-events:auto}
+#car.wrench #photo .piece.focused{outline:2px solid #ffc756}
+#car.servicing #photo .piece:hover,#car.wrench #photo .piece.dest{outline:2px solid #52f7d0}
+#scene #photo .piece.well{background:radial-gradient(circle,#08090b 0 41%,#3a3b40 45%,#101214 52%,#939298 55%,#c2bfc0 62%,#8d8885 73%);box-shadow:inset 1px 2px 6px #0007}
+.piece.well.filled:before{content:'';position:absolute;inset:25%;border-radius:50%;background:radial-gradient(#cbcbd0 10%,#343436 14%,#faf8eb 20% 39%,#86868e 44%,#19191e 55%,#b5b4b1 61%,#757372 68%)}
+#photo .wire{position:absolute;top:41.12%;width:2.99%;height:8.5%;pointer-events:none}
+#photo .wire svg{min-width:0;overflow:hidden}#photo .wire>svg{overflow:visible}
+#scene #photo .piece[data-type=connector]{background:url(bay.png) var(--x) 42.95%/4180% 2352%;border-radius:16%;z-index:2}
+#scene #photo .piece.detached{box-shadow:1px 3px 4px #000b}
+#scene #photo .piece.unlocked{outline:2px solid #50f6d3;z-index:3}
+#scene #photo .piece.unlocked:after{content:'';position:absolute;inset:23% 32% 40%;border-radius:2px;background:#ffe69d99}
+#scene #photo .piece[data-type=connector]:before{content:'';position:absolute;inset:-8% -18% -16%}
+#engineGhost .coilIcon{width:62px;height:58px;background-position:36% 37.2%}
+#pocket{display:flex;align-items:center;gap:9px;overflow:auto;min-height:74px;width:100%;background:linear-gradient(#232a31,#101318);border:3px ridge #555e68;border-radius:13px;padding:5px 10px;color:#b1bfcb}
+#pocket button,#engineGhost{flex:none;padding:4px 9px;display:grid;place-items:center;gap:2px;font-size:12px;touch-action:none;user-select:none;-webkit-touch-callout:none}
+#engineGhost{position:fixed;pointer-events:none;z-index:20000;background:#111b;border-radius:8px}
+.coilIcon{width:42px;height:40px;background:url(bay.png) 36% 37.2%/2200% auto;clip-path:polygon(9% 22%,30% 20%,37% 3%,90% 3%,99% 26%,98% 90%,30% 90%,25% 79%,4% 72%)}
+.plugIcon{height:40px;width:15px;clip-path:polygon(35% 0,65% 0,65% 10%,82% 10%,82% 50%,100% 50%,100% 64%,84% 64%,84% 96%,63% 100%,21% 96%,21% 64%,0 64%,0 50%,20% 50%,20% 10%,35% 10%);background:linear-gradient(90deg,#4446,transparent,#0007),linear-gradient(#888 10%,ivory 10% 50%,#888 50%,#fff 60%,transparent 65%),repeating-linear-gradient(#bebebe 0 2px,#666 2px 4px)}
+#svcNote{flex:1;min-width:125px;font-size:14px}
+#svcAction{background:var(--mint);color:#091a17;font-weight:bold}
+#svcNote small{margin-top:3px}
+#serviceNav b{margin:auto}
+@media(max-height:500px) and (orientation:landscape){
+body:has(#car.servicing:not([hidden])) header{display:none}
+#car.servicing #scene{width:min(100%,calc((100dvh - 149px)*2.65));height:calc(100dvh - 149px);aspect-ratio:auto}
+#car.servicing #scene #photo{height:auto;aspect-ratio:1672/941;top:50%;transform:translateY(-45%)!important}
+#car.servicing #service{flex-wrap:nowrap}
+#car.servicing #serviceNav{padding-top:0}
+#car.servicing #service button{padding:7px}
+#car.servicing #pocket{min-height:63px;padding:2px 6px}
+#pocket{width:36%}
+}
+#modeWrap{position:relative;min-width:0;margin-left:auto;max-width:175px;flex:1;background:#202733;border:1px solid #495564;border-radius:8px;padding:8px 4px;font-size:12px;white-space:nowrap;overflow:hidden;text-align:center}
+#box #boxMode{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+#modeWrap:focus-within{outline:2px solid var(--mint)}
+#modeText:after{content:' ▾'}
+@media(max-width:370px){#box nav{gap:3px}#box nav button,#modeWrap{font-size:11px}}
+#boxMeter #probeC,#boxMeter #probeV{font-size:clamp(10px,1vw,15px)}
+#box #relaylane .empty.picked{outline:3px solid #54f5d6;outline-offset:-2px}
+#pocket button{touch-action:pan-x}
+#box #items button .art{pointer-events:none}
+#box #items button>*{pointer-events:none}
+#box #ghost{transform:rotate(9deg)}
+#car #dash,#car #meter{background:linear-gradient(130deg,#25272b,#0d0e10);border:1px solid #494b50;padding:4px 7px;box-shadow:0 6px 12px #0009;border-radius:12px}
+#car #dash{max-width:385px}
+#car #cluster{position:relative;display:block;aspect-ratio:537/391;background:url(key.webp) center/100% 100%;border-radius:8%;overflow:hidden;width:100%;container-type:inline-size}
+#car #cluster svg{position:absolute;inset:0;width:100%;max-width:none;height:100%;min-width:0;pointer-events:none}
+#cluster #needle{transform-origin:174px 180px}
+#car #cluster #turnKey{position:absolute;left:63%;top:36%;width:25%;height:46%;background:url(key.webp) 84% 66.667%/400% 217.39%;border-radius:45%;box-shadow:none;border:0;transform-origin:50% 32%;transition:transform .18s;clip-path:polygon(0 0,100% 0,100% 100%,38% 100%,38% 64%,0 64%)}
+#car #cluster #turnKey.off{transform:rotate(32deg)}
+#car #cluster #turnKey.starting{transform:rotate(-32deg)}
+#lampShade{position:absolute;left:54%;top:8%;width:38%;height:13%;border-radius:9px;background:#161617e6;pointer-events:none}
+#cluster #gas{position:absolute;bottom:11%;left:23%;width:48%;margin:0;height:9%;appearance:none;background:#0a0a0b;border-radius:9px;border:1px solid #444}
+#gas::-webkit-slider-thumb{appearance:none;background:linear-gradient(#ffdc61,#f49700);width:11cqw;height:6cqw;border-radius:4px;box-shadow:0 2px 6px #0009}
+#pedal{position:absolute;bottom:6%;right:5%;font:bold 4cqw Arial}
+#motorState{min-height:0;font-size:12px;color:#c1cbd2}
+#keyRow{display:flex;align-items:center;gap:4px;margin:4px 0}
+#car #keyRow button{flex:1;padding:5px}
+#car #meterView{position:relative;aspect-ratio:432/850;background:url(bench.webp) 89.38% 0/444.444% auto;border-radius:18%/10%;width:74%;margin:auto;container-type:inline-size}
+#car #lcd{position:absolute;inset:12.5% 14% 73% 16%;margin:0;padding:0;background:linear-gradient(#899775,#bccda0);color:#0e170e;font:bold 14.3cqw monospace;letter-spacing:-.08em;display:grid;place-items:center}
+#car #meter small{display:none}
+#car #meter label{font-size:12px}
+#car #meter select{padding:4px}
+#car .grip{padding:2px 4px;font-size:13px}
+#car .grip button{padding:1px 5px}
+#car #scene #dash{width:clamp(210px,23%,308px)}
+#car #scene #meter{width:clamp(165px,17%,255px);top:9%}
+#mobile{justify-items:center}
+#mobile #meter{max-width:330px}
+#mobile #meterView{width:50%}
+@media(max-height:500px) and (orientation:landscape){
+#car #scene #meterView{width:54%}
+#car #scene #dash{width:190px}
+#car #scene #meter{width:156px}
+#car #scene #motorState{font-size:11px}
+}
+@media(max-width:670px) and (orientation:portrait){
+#mobile #cluster{width:68%;float:left}
+#mobile #keyRow{display:grid;gap:8px;padding:8px}
+#mobile #dash #motorState{margin:4px}
+}
+/* 0.6.6_godot — рабочая область автомобиля */
+body{font-family:Arial,sans-serif;background:#080b0f}
+body:has(#car:not([hidden])) header{display:none}
+#car{max-width:none}
+#car:not(.servicing) #scene{width:100%;max-height:none;aspect-ratio:1672/941;margin:auto;container-type:inline-size}
+#car:not(.servicing) #scene #picker{width:max(18%,124px);height:max(8.7%,37px);border:1px solid #525358;border-radius:0 0 12px 0;background:linear-gradient(#303136,#131416);color:white;font:bold clamp(13px,1.45cqw,22px) Arial}
+#picker span{color:#ffb831;margin-right:8px;font-size:1.2em}
+#scene .z{width:max(5.5%,34px);height:max(9.4%,34px);border:1px solid #67686c;color:#ffbe43;font:bold clamp(15px,2cqw,29px) Arial}
+#scene .z:nth-of-type(4){top:max(9.6%,35px)!important}
+#scene .z:nth-of-type(5){top:max(19.2%,70px)!important}
+#car #rack{position:absolute;inset:0 auto 0 0;width:min(315px,88%);max-height:none;z-index:20000;padding:12px;display:block;background:#101419f7;border-right:1px solid #545b60;box-shadow:0 0 0 200vw #0005;touch-action:pan-y;overflow:auto;overscroll-behavior:contain}
+#rack .top{display:flex;align-items:center;justify-content:space-between}
+#rack small{margin:2px 0 12px}
+#car #rack button{background:#24292f;border-color:#404850;width:100%;text-align:left;color:#f5f6f7;padding:11px 12px;margin:2px 0;font:15px Arial}
+#car #rack .top button{width:auto;padding:6px 12px;font-size:20px}
+#car #rack button:hover,#car #rack button[aria-pressed=true]{color:#ffbf4a;background:#36312a;border-color:#977440}
+#rack h4{margin:12px 0 4px;color:#a6b1bd;font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+#rack p{margin:12px 0;color:#b1bfcc;font-size:13px}
+#scene #photo .mask{background:#121518;color:white;font:600 1.65cqw Arial}
+#scene #photo .mask:last-of-type{background:linear-gradient(130deg,#23282f,#101216);border:2px ridge #51545a;border-radius:0 12px 0 0}
+#scene #photo .mask b{font:bold italic 2.8cqw Arial}
+#scene #photo .mask small{font-size:1.2cqw}
+#car #scene #dash{width:clamp(182px,22%,330px);border:2px ridge #575959;background:#141516;padding:3px;bottom:0}
+#scene #dash .grip{position:absolute;inset:0 0 auto;height:25px;z-index:2;min-height:0;color:transparent;background:none}
+#scene #dash .grip button{margin-left:auto;background:#111b;color:white;border-radius:50%;font-size:16px}
+#scene #dash #motorState{display:none}
+#scene #dash #keyRow{margin:1px 0}
+#scene #dash #keyRow button{font:600 12px Arial;padding:5px;border-color:#494a4d}
+#scene #dash #keyRow button.active{background:#ffb536;color:#111}
+#car #scene #meter{background:#141519;border-color:#62656a;top:10%;left:1%}
+#car #scene #meterView{width:85%}
+#car #rack[hidden],#mobile:empty,#car.servicing #car #rack{display:none}
+#car #readouts{font-size:13px;justify-content:center;gap:12px;background:#11151a;color:#ccd5de}
+#car #launch:not(:empty){position:absolute;z-index:80;bottom:5%;left:26%;max-width:60%;border-radius:8px}
+#car.servicing #launch{display:none}
+#car{position:relative}
+#car #serviceNav{padding-top:6px}
+@media(orientation:landscape){
+ #car:not(.servicing) #scene{width:min(100%,177.68dvh)}
+ #car:not(.servicing) #readouts{display:none}
+ #car:not(.servicing){min-height:100dvh;display:grid;align-content:center}
+ #car[hidden]{display:none!important}
+ #car #scene #meterView{width:min(84%,calc(50dvh - 57px))}
+}
+@media(orientation:portrait){
+ #car:not(.servicing) #scene{margin-top:0}
+ #car #mobile{padding:10px 6px}
+ #car #mobile #dash{max-width:480px}
+ #car #readouts{font-size:12px}
+ #car #rack{position:fixed;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);left:0;max-height:100dvh}
+}
+@media(prefers-reduced-motion:no-preference){#rack:not([hidden]){animation:slideRack .18s ease-out}@keyframes slideRack{from{transform:translateX(-100%)}to{transform:none}}}
+#car #rack{position:fixed;inset:env(safe-area-inset-top) auto env(safe-area-inset-bottom) env(safe-area-inset-left);max-height:100dvh;z-index:50000}
+#car #rack .top button{width:auto}
+#car #rack button{display:block}
+#car #rack button:focus-visible{outline:2px solid #ffc250}
+body:has(#rack:not([hidden])){overflow:hidden}
+@media(orientation:landscape) and (max-height:540px){
+ #car #rack{width:min(365px,75vw);padding:8px 12px}
+ #car #rack h4{margin:8px 0 3px}
+ #car #rack button{padding:9px 5px;font-size:13px}
+ #car #rack small{margin:0 0 6px}
+ #car #rack .pairs{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px}
+ #car #rack .pairs button{text-align:center;line-height:16px}
+ #car #rack .pairs button:last-child:nth-child(odd){grid-column:span 2}
+ #car #rack p{margin:6px 0;font-size:12px}
+}
+#world{position:absolute;inset:0;overflow:hidden}
+#car #scene .device{transform-origin:0 0;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#car #scene .carrying{cursor:grabbing;box-shadow:0 6px 22px #000b,0 0 0 1px #ffbd52}
+#car #scene .z{z-index:6}
+#scene .z:nth-of-type(3){top:max(9.6%,35px)!important}
+#scene .z:nth-of-type(4){top:max(19.2%,70px)!important}
+#car #scene #meterView{min-width:80px}
+#scene #dash .grip{height:18px}
+#scene #dash .grip button{min-width:26px}
+#car #scene #picker{z-index:9999}
+#car #launch{pointer-events:none}
+@media(orientation:portrait){
+ #car:not(.servicing) #scene{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 70%,#27323b,#090e14)}
+ #car:not(.servicing) #world{height:auto;aspect-ratio:1672/941;bottom:auto}
+ #car:not(.servicing) #scene #picker{height:36px}
+ #car #scene .z{height:33px;width:33px}
+ #car #scene .z:nth-of-type(3){top:35px!important}
+ #car #scene .z:nth-of-type(4){top:70px!important}
+ #car #readouts{display:none}
+ #car #scene #dash{width:min(46%,210px)}
+ #car #scene #meter{width:min(50%,220px)}
+}
+@media(orientation:landscape){
+ body:has(#car:not([hidden]):not(.servicing)){padding:0;overflow:hidden}
+ #car:not(.servicing) #scene{height:100dvh;width:100%;aspect-ratio:auto}
+ #car:not(.servicing) #world{inset:auto;left:50%;top:50%;width:max(100%,177.68dvh);height:auto;aspect-ratio:1672/941;transform:translate(-50%,-50%);overflow:hidden}
+ #car:not(.servicing) #scene:before{content:'';position:absolute;inset:-8%;background:url(bay.png) center/cover;filter:blur(16px) brightness(.6);pointer-events:none}
+ #car #scene #picker{left:env(safe-area-inset-left);top:env(safe-area-inset-top)}
+ #car #scene .z{right:env(safe-area-inset-right)}
+}
+#scene #minis{position:absolute;bottom:max(5px,env(safe-area-inset-bottom));right:max(5px,env(safe-area-inset-right));display:flex;gap:5px;z-index:9998}
+#scene #minis button{position:static;padding:9px;font:bold 13px Arial;color:#ffca66}
+#car.servicing #minis{display:none}
+#car #scene .device .grip .fold{position:absolute;right:32px;top:0;width:27px;height:24px;padding:0;background:#14181cdc;color:#eee;font:bold 18px Arial;border-radius:6px}
+#scene #meter .grip{position:relative}
+#car #scene .device{user-select:none;touch-action:none}
+#car #scene #meterView{width:min(80%,max(76px,calc(39dvh - 57px)))}
+#coilZoom{pointer-events:none}
+#car.wrench #service{display:flex;position:absolute;bottom:0;left:0;right:0;align-items:center;gap:6px;padding:4px max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));background:#0d1218ed;z-index:5000;border-top:1px solid #5b636d}
+#car.wrench #serviceNav{display:flex;gap:4px;padding:0}
+#car.wrench #service button{white-space:nowrap;padding:8px}
+#car.wrench #pocket{width:37%;min-height:64px;max-height:76px;font-size:12px;padding:4px}
+#car.wrench #pocket button{padding:3px 6px}
+#car.wrench #scene #minis{bottom:calc(86px + env(safe-area-inset-bottom))}
+#car.wrench #svcNote{font-size:13px;min-width:80px}
+#car.wrench #photo .piece.dest{outline:2px solid #5bffce}
+#car #scene #photo .piece[data-type=connector]{cursor:grab}
+@media(max-width:670px){
+ #car.wrench #service{gap:3px}
+ #car.wrench #service button{font-size:11px;padding:7px 4px}
+ #car.wrench #svcNote,#car.wrench #svcNote small{font-size:11px}
+}
+@media(orientation:portrait){
+ #car.wrench #service{flex-wrap:wrap}
+ #car.wrench #pocket{width:100%}
+ #car.wrench #scene #minis{bottom:155px}
+}
+#scene #photo .piece.well{background:linear-gradient(160deg,#888789,#cbc9c6 40%,#aaa8a5 63%,#797679);border-radius:19%;box-shadow:0 2px 3px #1119,inset 0 1px 2px #fff;height:8.6%!important;transform:translateY(-8%);z-index:2}
+.piece.well.filled:before{display:none}
+#scene:has(#box:not([hidden])):has(#meter:not([hidden])) #dash{visibility:hidden}
+#scene .piece svg{position:absolute;height:100%;width:100%;left:0;top:0;min-width:0;pointer-events:none}
+#scene #box{position:absolute;inset:0;max-width:none;pointer-events:none;padding:0;z-index:5}
+#scene #box :is(.baygrid,#inspect,#info,#actions){display:contents}
+#scene #box :is(#banks,#moreK,#boxState,#boxMeter,#sockets,#cords,#modeWrap,#actions button:nth-child(3),#aux,#askHelp){display:none}
+#scene #box :is(nav,#lid,#tray,.casebox,#take,#newPart,#landing){pointer-events:auto}
+#scene #box nav{position:absolute;top:3px;left:50%;transform:translateX(-50%);margin:0;z-index:4}
+#scene #box button{position:static;color:white;font:600 12px Arial;padding:7px;background:linear-gradient(#333941,#13161a);border:1px solid #6c747b}
+#scene #box button.on,#scene #box #take{background:#62e8bd;color:#0b211a}
+#scene #box .casebox{position:absolute;aspect-ratio:auto;background:linear-gradient(125deg,#323336,#080808 45%,#202225);border:3px ridge #54565a;border-radius:6%;box-shadow:0 6px 12px #000b;overflow:visible}
+#scene #box #fuselane{inset:7% 44% 7% 3%;grid-auto-flow:column;grid-template-columns:repeat(3,1fr);gap:3% 2%}
+#scene #box #relaylane{inset:7% 3% 7% 58%;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:5% 4%}
+#scene #box [data-seat]{position:relative;padding:0;border:0;background:#090a0d;border-radius:4%;box-shadow:0 2px 3px #000a}
+#scene #box [data-seat] i{font-size:2.35cqw;width:31%}
+#scene #box .blade{width:68%;height:84%}
+#scene #box .blade em{font-size:2.6cqw}
+#scene #box #relaylane em{font-size:5.2cqw}
+#scene #box .picked{outline-offset:0}
+#scene #box #lid{position:absolute;inset:44px 5% auto;max-height:calc(100% - 55px);overflow:auto;touch-action:pan-y;z-index:20;columns:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px}
+#scene #box #lid button{white-space:normal;text-align:left;background:#e6e5dc;color:#172330;box-shadow:none}
+#scene #box #lid button b{color:#14536d}
+#scene #box #tray{position:absolute;inset:auto 0 0;margin:0;padding:4px max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));height:76px;gap:6px;z-index:3}
+#scene #box #items{flex:1;min-width:60px;font-size:12px}
+#scene #box #items button{position:relative;padding:0}
+#scene #box #count{font-size:11px}
+#scene #box #card65{width:30%;font-size:12px;line-height:1.28}
+#scene #box #labelPart{font-size:14px}
+#scene #box #purpose{font:12px Arial;color:#e0e5e9}
+#scene #box #notice{position:static;display:block;font:11px Arial;background:none;text-align:left;margin:0;padding:0}
+#scene #box #notice:empty{display:none}
+#scene #box #ghost{position:fixed;pointer-events:none}
+#scene #box #landing{position:fixed}
+#scene #box #lid[hidden]{display:none}
+#car:has(#scene #box:not([hidden])) #minis{bottom:82px}
+@media(orientation:portrait){
+ #scene #box nav{top:calc(56.28cqw + 3px)}
+ #scene #box #tray{flex-wrap:wrap;height:136px}
+ #scene #box #card65{width:auto;flex:1}
+ #scene #box #items{order:6;flex-basis:100%}
+ #scene #box #count{display:none}
+ #car:has(#scene #box:not([hidden])) #minis{bottom:140px}
+}
+#car #scene:has(#box:not([hidden])) #leads{z-index:6}
+#scene #box #info>.row,#scene #box #info #actions{display:none}
+#box:not(#scene #box) #card65{display:none}
+#box #lid button{display:block;width:100%;text-align:left;color:#141c25;white-space:normal;background:#ecebe2}
+#scene #box #tray button{flex-shrink:0}
+#scene #box #tray #items button{width:63px;height:46px}
+#car #svcNote #inspectWell{display:block;min-height:0;padding:1px 0;background:none;color:#80ebce;border:none;font-size:12px;text-decoration:underline}
+#car.wrench #photo .piece.well.focused{outline:none}
+#car #scene #meterView{background:none;aspect-ratio:1/2;overflow:visible}
+#mDialog{background:#172330;color:#eef6fa;border:1px solid #536474;border-radius:20px;max-width:96vw;max-height:96dvh;padding:12px;margin:auto}
+#mDialog[open]{display:flex;gap:14px;align-items:center}
+#mDialog::backdrop{background:#050a11bc}
+#mBig{width:min(45dvh,43vw);flex:none;aspect-ratio:1/2}
+#mTools{width:min(285px,42vw);font:14px/1.35 Arial}
+#mTools button{padding:7px}#mHelp{color:#77e4c4}
+#probe66{position:fixed;z-index:99999;pointer-events:none;width:9px;height:60px;transform-origin:top;transform:rotate(30deg);border-radius:5px;border-top:13px solid silver}
+@media(orientation:portrait){#mDialog[open]{flex-direction:column}#mBig{width:min(29dvh,65vw)}#mTools{width:80vw}#mTools p{margin:5px 0}}
+@media(max-height:330px){#mTools{font-size:12px}#mTools p{margin:4px 0}#mBig{width:41dvh}}
+#gd{position:absolute;inset:0;width:100%!important;height:100%!important;pointer-events:none}
+.running #photo>img,.running #photo .wire,.running #photo .piece{opacity:0}
+.running #photo .piece.unlocked,.running #photo .piece.dest{opacity:.55}
+#boot{position:fixed;inset:0;background:#101820;z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+#boot[hidden]{display:none}#boot a,#rack a{color:#7edbc2;font-size:13px}
+</style>
+<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.6.6_godot</small></header>
+<div id=car>
+<div id=serviceNav><button onclick="leaveEngine()" aria-label="Скрыть лоток">×</button><button id=svcKey onclick="setKey(ign?0:1)"></button></div>
+<div id=scene>
+<div id=world><canvas width="1672" height="941" id=gd></canvas><button id=coilZoom aria-label="Катушки зажигания" onclick="enterEngine()"></button>
+<div id=photo><img src="bay.png" alt="Моторный отсек 1.6 MPI"><div class=mask style="left:0;top:0;width:17.5%;height:8%">AutoLab</div><div class=mask style="left:95%;top:3%;width:5%;height:16%">MPI</div><div class=mask style="left:0;bottom:0;width:21.6%;height:19.5%"><b>AutoLab</b><small>1.6 MPI　 /　 12 V</small></div></div>
+</div><svg id=leads></svg><div id=minis><button hidden id=minidash onclick="fold('dash')">↗ Панель</button><button hidden id=minimeter onclick="fold('meter')">↗ V ⎓</button></div>
+<button id=picker aria-expanded=false aria-controls=rack onclick="drawer(true)"><span>☰</span>Инструменты</button>
+<div id=rack hidden role=dialog aria-label="Инструменты">
+<div class=top><strong>Auto<span>Lab</span></strong><button aria-label="Закрыть меню" onclick="drawer(false)">×</button></div>
+<small>Разработано в GrebenLabs · 0.6.6_godot</small><a href="./index.html">Классическая версия</a> <a href="godot-license.txt">Godot MIT</a> <a href="godot-copyright.txt">Лицензии</a>
+<h4>Приборы</h4><div class=pairs>
+<button id=menuDash onclick="instrument('dash')">Приборная панель</button>
+<button id=menuMeter onclick="instrument('meter')">Мультиметр</button>
+</div><h4>Автомобиль</h4><div class=pairs>
+<button onclick="enterEngine()">Катушки и свечи</button>
+<button onclick="inlineBox()">Блок реле и предохранителей</button>
+<button onclick="focusPart(1)">Аккумулятор</button>
+<button onclick="focusPart(2)">ЭБУ</button>
+<button id=menuSpots onclick="spots=!spots;view()">Показать узлы</button>
+</div><h4>Схемы</h4><div class=pairs>
+<button onclick="bench()">Диагностика насоса</button>
+<button onclick="page('work');tab(true)">Конструктор схем</button>
+</div><p id=desc>Коснись катушек или блока реле на автомобиле. Размер прибора меняется двумя пальцами. Двойное касание корпуса возвращает исходный размер.</p>
+</div>
+<button class=z style="top:0" onclick="zoom(.5)">＋</button>
+<button class=z style="top:max(10%,30px)" onclick="zoom(-.5)">−</button>
+<button class=z style="top:max(20%,60px)" onclick="scale=1;view()">1×</button>
+<div id=dash class=device>
+<div class=grip>⠿　Зажигание <button class=fold aria-label="Свернуть панель" onclick="fold('dash')">−</button><button aria-label="Скрыть панель" onclick="instrument('dash')">×</button></div>
+<div id=cluster>
+<svg viewBox="0 0 537 391"><path d="M66 189L161 172L165 185L66 194Z" style="fill:#1e1e20;stroke:#1e1e20"/><path id=needle stroke="#ff3926" d="M174 180V61" style="stroke-width:9"/><circle cx="174" cy="180" r="20" fill="#242427" stroke="#151516" stroke-width="2"/><text x="174" y="252" id=rpm style="font: bold 27px monospace"></text></svg>
+<div id=lampShade></div><button id=turnKey aria-label="Повернуть ключ" onclick="setKey(!ign?1:engine?0:2)"></button>
+<input aria-label="Газ" id=gas type=range min=0 max=100 value=0 oninput="dashboard(model().I)"><span id=pedal></span>
+</div>
+<div id=keyRow><button id=offKey onclick="setKey(0)">0</button><button id=key onclick="setKey(1)">I</button><button id=crank onclick="setKey(2)">Пуск</button></div><div id=motorState></div></div>
+<div id=meter class=device hidden>
+<div class=grip>⠿ M66  <button class=fold aria-label="Свернуть мультиметр" onclick="fold('meter')">−</button><button aria-label="Скрыть мультиметр" onclick="instrument('meter')">×</button></div>
+<div id=meterView><div id=lcd></div></div>
+<label><button id=vlead class=lead onclick="probe=0;jumper()">V</button><select id=hot aria-label="Красный щуп" onchange="pinSelect(0,this.selectedIndex)"></select></label>
+<label><button id=clead class=lead onclick="probe=1;jumper()">COM</button><select id=cold aria-label="Чёрный щуп" onchange="pinSelect(1,this.selectedIndex)"></select></label>
+<small>Выбери щуп и коснись точки</small>
+</div>
+</div><div id=mobile></div>
+<div id=service><div id=svcNote role=status></div><button id=svcAction onclick="actEngine(cyl,task,cylinders[cyl][task]?'remove':'return')"></button><button id=svcNew onclick="actEngine(cyl,task,'new')">Заменить</button><div id=pocket></div></div><div id=engineGhost hidden></div>
+<div id=launch role=status></div><div id=readouts><b id=carState></b><span id=carRelay></span><span id=bar></span><span id=carRpm></span></div>
+</div>
+<div id=box hidden>
+<nav><button id=back65 onclick="closeBox()">‹ Под капот</button><button onclick="lidOpen=!lidOpen;renderBox()">Крышка</button><button id=boxIgn onclick="setKey(ign?0:1)"></button><div id=modeWrap><span id=modeText></span><select id=boxMode aria-label="Режим блока" onchange="$('mode').selectedIndex=this.selectedIndex;start()"></select></div></nav>
+<div id=lid hidden></div>
+<div class=baygrid>
+<div class=casebox>
+<div id=banks><button onclick="bank(0)">F1–6</button><button onclick="bank(1)">F7–12</button><button onclick="bank(2)">F13–18</button><button onclick="bank(3)" id=moreK></button></div>
+<div id=fuselane></div><div id=relaylane></div>
+<div id=notice role=status></div>
+</div>
+<div id=inspect>
+<div id=info>
+<div class=row><b id=labelPart></b><button id=askHelp onclick="asked=true;renderBox()">Назначение</button></div>
+<div id=purpose></div>
+<div id=sockets></div>
+<div id=actions><button id=take onclick="swapPart(false)"></button><button id=newPart onclick="swapPart(true)">Заменить</button><button onclick="bench()">Схема насоса</button><button id=aux onclick="switchAux()"></button></div>
+</div>
+<div id=boxMeter>
+<div id=dmm><div id=boxLCD></div></div>
+<button id=probeV onclick="probe=0;renderBox()"></button><button id=probeC onclick="probe=1;renderBox()"></button>
+<div class=row><button onclick="testPin(5)">Масса</button><button onclick="testPin(0)">АКБ +</button></div>
+</div>
+</div>
+<svg id=cords></svg>
+</div>
+<div id=tray><div id=card65></div><b id=count></b><div id=items></div></div>
+<div id=ghost hidden></div><div id=landing hidden>Отпусти в лоток</div>
+<small id=boxState></small>
+</div>
+<main id=work hidden><nav><button id=bBtn onclick="tab(false)">Диагностика</button><button id=cBtn onclick="tab(true)">Конструктор</button></nav>
+<div id=build hidden>
+<div class=row><h3>Сборка цепи</h3><select id=loadType onchange="renderKit()"><option>Бензонасос</option><option>Вентилятор</option><option>Лампа</option></select><b class=right id=count></b></div>
+<nav><button id=supply onclick="feed=!feed;renderKit()">Зажигание</button><button id=signal onclick="signalOn=!signalOn;renderKit()">Команда ЭБУ</button><button onclick="hintWire()">Подсказка</button></nav>
+<div id=panel>
+<section><div class=row><b id=running></b><span class=right id=contact></span></div>
+<svg id=kit viewBox="0 0 520 340"></svg>
+<div id=hint role=status></div>
+<div class=row><button onclick="changeWires([0,1,2,3,4,5])">Собрать по образцу</button><button onclick="changeWires(wires.slice(0,-1))">Отменить провод</button><button onclick="changeWires([])">Очистить</button></div></section>
+<section id=metrics><h3>Измерения</h3><div>На нагрузке<br><b id=volts></b></div><div>Ток нагрузки<br><b id=amps></b></div><div>Падение на K2<br><b id=drop></b></div><div>Мощность<br><b id=watts></b></div>
+<label>Контакты K2<select id=res onchange="renderKit()"><option value="0">Исправны</option><option value="0.5">Потери · 0,5 Ом</option><option value="2">Потери · 2 Ом</option></select></label>
+<label>Предохранитель<select id=linkF onchange="renderKit()"><option>Исправен</option><option>Перегорел</option></select></label>
+<small>Учебная модель постоянного тока. Нагрузки заменены сопротивлениями. Для анализа сними провод повторным выбором той же пары точек. Сборка не меняет задание автомобиля.</small></section></div></div>
+<div id=diagnosis>
+<div class=row><h3>Цепь бензонасоса</h3><select class=right id=mode onchange="start()"><option>Песочница</option><option>Практика · одна неисправность</option><option>Практика · две неисправности</option><option>Задание · низкое давление</option><option>Обучение</option><option>Профессионал</option><option>Экзамен</option></select><button onclick="start()">↻ Заново</button></div>
+<nav><button onclick="openBox()">Блок реле</button><button id=power onclick="setKey(ign?0:1)">Зажигание</button><button id=run onclick="test=!test;$('msg').textContent='';draw()">Команда ЭБУ</button><button id=live class=right onclick="lit=!lit;draw()">Подсветка</button></nav>
+<article><section><div class=row><b id=status></b><span id=relay></span><span id=pressure class=right></span></div><svg id=board viewBox="0 0 780 328"></svg><small id=legend></small></section>
+<aside><b>V ⎓</b>　Мультиметр<output id=display></output><button id=red onclick="probe=0;draw()">🔴 V</button> <button id=black onclick="probe=1;draw()">⚫ COM</button><p><small>Выбери щуп и нажми на точку схемы или выбери её в списке.</small></p><select id=pos onchange="draw()"></select><select id=neg onchange="draw()"></select></aside></article>
+<section id=tools><h3 id=head></h3><div id=faults></div><footer><select id=part></select><button onclick="fix()">Выполнить</button><button id=check class=on onclick="verify()">Проверить ремонт</button></footer><div id=msg role=status></div></section>
+<details><summary style="padding:16px;cursor:pointer">Как проверить цепь</summary><p>В практике подсветка переключается. В профессиональном режиме и на экзамене доступна только документация. Реле может замкнуться даже при перегоревшем F5. Включи зажигание и команду ЭБУ. Это непрерывный тест насоса. Проверь напряжение между X1/1 и X1/2, затем каждый контакт относительно минуса АКБ. Сними K2 при выключенном зажигании. Для проверки колодки сравни 86 и 85, затем 30 и 87. Для ремонта выключи зажигание. При КЗ сначала восстанови провод, затем замени F5. В практике найди причину отсутствия или снижения давления.</p><small>Условная учебная схема. АКБ 12,6 В, мотор 2 Ом, плохой контакт 2 Ом. Упрощённое давление без остатка. Прочерк означает изолированную точку. Схема не предназначена для ремонта реального авто.</small></details></div></main>
+<div id=probe66 hidden></div>
+<dialog id=mDialog><div id=mBig></div><div id=mTools><b>AutoLab · M66</b><p id=mHelp></p><p>Поверните ручку или коснитесь режима. Нажмите на гнездо для подключения провода.</p><p>RANGE — следующий предел. Удерживайте для AUTO.</p>
+<button onclick="range66(true)">AUTO</button> <button id=mSample onclick="mm.freeze=null;mm.sample=(mm.sample+1)%(mm.k===5?3:2);draw()"></button> <button id=mFix onclick="mm.fuses.fill(false);choose66(0)">Заменить защиту</button> <button onclick="$('mDialog').close()">Готово</button></div></dialog>
+<div id=boot><strong>Auto<span>Lab</span></strong><div id=bootText>Загрузка Godot · 0.6.6</div><a href="./index.html">Открыть классическую 0.6.6</a></div>
+<script src="lab.js"></script><script>
+const $=id=>document.getElementById(id)
+const names=['АКБ +','K2 30','K2 87','X1/1 плюс насоса','X1/2 масса насоса','АКБ − / G1','K2 86','K2 85','F5 вход','F5 выход']
+const points=[[60,107],[233,107],[367,107],[496,107],[658,107],[727,210],[233,245],[367,245]]
+const faults=['F5 перегорел','Обрыв обмотки K2','Подгорели контакты K2','Обрыв плюса X1','Обрыв массы G1','КЗ X1/1 на массу','Обрыв мотора','Обрыв управления K2/85']
+// A short to ground also trips F5. Count both repairs.
+const repairs=[[0],[1,2],[3,5],[4],[6],[7]]
+const singles=[0,1,2,3,4,6,7]
+const pairs=[[0,5]]
+for(const i of singles)for(const j of singles)
+ if(i<j && !repairs.some(group=>group.includes(i)&&group.includes(j)))pairs.push([i,j])
+const sample=items=>items[Math.floor(Math.random()*items.length)]
+let f,ign,test,lit,probe
+;['Заменить F5','Заменить K2','Восстановить провод X1/1','Восстановить массу G1','Заменить насос','Восстановить провод K2/85'].forEach(n=>$('part').add(new Option(n)))
+const parts={}
+const assignments=[
+ ['Питание ЭБУ',10,'30'],['Зажигание ЭБУ',5,'15'],['Форсунки',15,'K1'],['Катушки зажигания',20,'K1'],
+ ['Бензонасос',15,'K2'],['Нагрев лямбда-зонда 1',10,'K1'],['Нагрев лямбда-зонда 2',10,'K1'],
+ ['Вентилятор',30,'K3'],['Разъём OBD',10,'30'],['Приборная панель',10,'15'],
+ ['Цепь стартера',20,'K4'],['Клапан адсорбера',5,'K1'],['Звуковой сигнал',15,'K5'],
+ ['Обогрев стекла',30,'K6'],['Розетка',15,'30'],['Стеклоочиститель',20,'15'],['Ближний свет слева',10,'15'],['Ближний свет справа',10,'15']
+]
+assignments.forEach(([title,amp,via],i)=>parts['F'+(i+1)]={title,amp,via})
+;['Главное реле ЭБУ','Бензонасос','Вентилятор','Стартер','Звуковой сигнал','Обогрев стекла'].forEach((title,i)=>parts['K'+(i+1)]={title})
+const ids=Object.keys(parts),removed=new Set(),ink={5:'#ae6a38',10:'#c7252a',15:'#1165ca',20:'#db9a03',30:'#178657'}
+let sel='K2',asked=false,lidOpen=false
+const installed=id=>!removed.has(id)
+const kind=()=> $('mode').selectedIndex
+const strict=()=>kind()>=5
+const hintVisible=()=>[0,4].includes(kind())||(!strict()&&asked)
+// All six training relays share the same four-pin type.
+const sound=id=>installed(id)&&!otherFaults.has(id)
+const keyFeed=()=>ign&&sound('F2')
+const ecuOn=()=>keyFeed()&&sound('F1')&&sound('K1')
+const canCrank=()=>sound('F11')&&sound('K4')
+const cylinders=Array.from({length:4},()=>({connected:true,coil:true,plug:true,dx:19,dy:26}))
+let cyl=0,task='connector',lifted=null
+const servicing=()=>$('car').classList.contains('wrench')
+function showTrayOnCar(){
+ if(inline){restoreBox();view()}
+ if(servicing())return
+ $('car').classList.add('wrench')
+ layoutDevices()
+}
+const firing=()=>cylinders.filter(c=>c.connected&&c.coil&&c.plug).length
+function enterEngine(){
+ $('rack').hidden=true
+ showTrayOnCar()
+ scale=2.35;tx=.5-.449*scale;ty=.41-.402*scale;view()
+ renderEngine();window.scrollTo(0,0)
+}
+function leaveEngine(){
+ cancelLift();$('car').classList.remove('wrench');view()
+}
+let sendScene,sendAction,reply,renderPending=false
+const cablePose=[]
+function updateScene(){
+ if(!sendScene||renderPending)return
+ renderPending=true
+ requestAnimationFrame(()=>{
+  renderPending=false
+  sendScene(JSON.stringify([tx,ty,scale,cylinders.map((c,i)=>{
+   const [x,y]=cablePose[i]||[0,0]
+   return [c.connected&&!x&&!y,c.coil,c.plug,x,y,!!(lifted?.active&&!lifted.back&&lifted.i===i)]
+  })]))
+ })
+}
+window.replyLab=data=>{reply=JSON.parse(data)}
+window.attachLab=(sync,command)=>{
+ sendScene=sync;sendAction=command;updateScene()
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+ document.body.classList.add('running');$('boot').hidden=true
+ }))
+}
+function actEngine(i,type,action){
+ if(!sendAction)return
+ const c=cylinders[i]
+ cyl=i;task=type;reply=null
+ sendAction(JSON.stringify({...c,part:type,action:action||'toggle',ign}))
+ if(!reply)throw Error('Godot: нет ответа')
+ if(reply.reason){renderEngine();$('svcNote').textContent=reply.reason;return}
+ for(const key of ['connected','coil','plug'])c[key]=reply[key]
+ task=reply.task;draw()
+ if(action==='new')$('svcNote').textContent='Цилиндр '+(i+1)+' · '+(type==='coil'?'Установлена новая катушка':'Установлена новая свеча')
+}
+function bootError(e){
+ console.error(e);$('boot').hidden=false;$('bootText').textContent='Не удалось запустить Godot. Попробуйте обновить страницу.'
+}
+function renderEngine(){
+ const c=cylinders[cyl]
+ $('svcKey').textContent=ign?'Ключ I':'Ключ 0'
+ $('svcKey').classList.toggle('on',ign)
+ $('pocket').innerHTML=''
+ cylinders.forEach((v,i)=>{
+  const top=$('top'+i),conn=$('conn'+i)
+  const state=v.coil?'coil':v.plug?'plug':'empty'
+  if(top.dataset.art!==state){top.dataset.art=state;top.innerHTML=v.coil?'':wellArt(i,v.plug)}
+  top.dataset.type=v.coil?'coil':'plug'
+  top.className='piece'+(v.coil?'':' well'+(v.plug?' filled':''))+(i===cyl&&task!=='connector'?' focused':'')
+  harness(i)
+  conn.className='piece'+(v.connected?'':' detached')+(i===cyl&&task==='connector'?' focused':'')
+  top.setAttribute('aria-label',(v.coil?'Катушка ':v.plug?'Свеча ':'Колодец ')+(i+1))
+  for(const type of ['plug','coil'])if(!v[type]){
+   const btn=document.createElement('button')
+   btn.dataset.type=type;btn.dataset.cyl=i;btn.dataset.return='yes'
+   btn.innerHTML=engineIcon(type,i)
+   btn.onclick=()=>{task=type;cyl=i;renderEngine()}
+   $('pocket').append(btn)
+  }
+ })
+ if(!$('pocket').children.length)$('pocket').textContent='Перетащи снятые детали сюда'
+ const name=task==='connector'?'Разъём':task==='coil'?'Катушка':'Свеча'
+ $('svcNote').innerHTML='Цилиндр '+(cyl+1)+' · '+name+'<small>'+(c.coil&&!c.plug?'Свеча не установлена':c.connected?'Разъём подключён':!c.coil?c.plug?'Катушка снята':'Колодец пуст':'Разъём отключён')+'</small>'
+ if(!c.coil)$('svcNote').innerHTML+='<button id="inspectWell" onclick="inspectWell()">Приблизить</button>'
+ $('svcNew').hidden=task==='connector'||c[task]||task==='plug'&&c.coil
+ $('svcAction').textContent=task==='connector'?c.connected?'Отсоединить':'Подключить':c[task]?'Снять':'Вернуть'
+}
+function engineIcon(type,i){return '<span class="'+type+'Icon"></span>'+(type==='coil'?'Катушка ':'Свеча ')+(i+1)}
+function cancelLift(){
+ if(!lifted)return
+ clearTimeout(lifted.timer);lifted=null;updateScene()
+ $('engineGhost').hidden=true
+ document.querySelectorAll('.dest,#pocket.dropOver').forEach(el=>el.classList.remove('dest','dropOver'))
+}
+const socketsX=[612,704,797,890]
+function harness(i,x,y){
+ const c=cylinders[i],el=$('conn'+i),X=socketsX[i]
+ if(x==null){x=c.connected?0:c.dx;y=c.connected?0:c.dy}
+ el.style.transform='translate('+x*2.5+'%,'+y*2.5+'%)'
+ cablePose[i]=[x,y];updateScene()
+ const layer=$('wire'+i)
+ layer.hidden=c.connected&&x===0&&y===0
+ if(layer.hidden)return
+ const colors=['#ffcb32','#ef3725','#41af5e','#3285db']
+ let s='<svg x="0" y="0" width="50" height="70" viewBox="728 391 43 66" preserveAspectRatio="none"><image href="bay.png" width="1672" height="941"/></svg>'
+ if(c.coil)s+='<rect x="4" width="42" height="16" rx="4" fill="#141517" stroke="#525259"/>'+[12,21,30,39].map(a=>'<path stroke="#e6bb65" d="M'+a+' 5v7"/>').join('')
+ for(const n of [-1,0,1]){
+  const d='M'+(25+x+n*6)+' '+(34+y)+' C'+(25+x+n*7)+' '+(53+y)+' '+(25+n*12)+' 47 '+(25+n*4)+' 73'
+  s+='<path stroke="#141414" style="stroke-width:6" d="'+d+'"/><path stroke="'+(n===0?colors[i]:n<0?'#33343a':'#aa9985')+'" d="'+d+'"/>'
+ }
+ layer.querySelector('g').innerHTML=s
+}
+function cableEvents(el,i){
+ let active=null,block=false
+ const stop=()=>{
+  if(!active)return
+  active=null;el.classList.remove('unlocked');harness(i);if(servicing())renderEngine()
+ }
+ el.onpointerdown=e=>{
+  block=false
+  if(!e.isPrimary||e.button!==0||lifted)return
+  showTrayOnCar();if(ign)return
+  const c=cylinders[i]
+  active={id:e.pointerId,x:e.clientX,y:e.clientY,dx:c.connected?0:c.dx,dy:c.connected?0:c.dy}
+  el.setPointerCapture(e.pointerId)
+  el.classList.add('unlocked')
+  $('svcNote').textContent=c.connected?'Фиксатор нажат · потяни вниз':'Подведи разъём к своей катушке'
+ }
+ el.onpointermove=e=>{
+  const a=active
+  if(!a||e.pointerId!==a.id)return
+  const dx=e.clientX-a.x,dy=e.clientY-a.y
+  if(!block&&Math.hypot(dx,dy)<5)return
+  block=true
+  const k=1672/$('photo').getBoundingClientRect().width
+  a.u=a.dx+dx*k;a.v=a.dy+dy*k
+  a.ok=Math.abs(a.u)<=28&&a.v>=-15&&a.v<=80
+  a.x1=Math.max(-21,Math.min(21,a.u))
+  a.y1=Math.max(0,Math.min(32,a.v))
+  harness(i,a.x1,a.y1)
+ }
+ el.onpointerup=e=>{
+  const a=active
+  if(!a||a.id!==e.pointerId)return
+  stop()
+  if(!block)return
+  const c=cylinders[i]
+  if(ign||!a.ok){renderEngine();return}
+  if(a.v>=18){
+   c.dx=a.x1;c.dy=Math.max(23,a.y1)
+   if(c.connected)actEngine(i,'connector')
+   else renderEngine()
+  }else if(!c.connected&&Math.abs(a.u)<14)actEngine(i,'connector')
+  else renderEngine()
+ }
+ el.addEventListener('click',e=>{if(block&&e.detail){e.stopImmediatePropagation();block=false}},true)
+ for(const event of ['pointercancel','lostpointercapture'])el.addEventListener(event,stop)
+ for(const event of ['resize','blur','pagehide'])window.addEventListener(event,stop)
+ document.addEventListener('visibilitychange',stop)
+ document.addEventListener('cancelcable',stop)
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active){block=true;stop();renderEngine()}})
+}
+function initEngine(){
+ for(const [i,x] of socketsX.entries()){
+  for(const conn of [false,true]){
+   const el=document.createElement('button')
+   el.id=(conn?'conn':'top')+i
+   el.dataset.cyl=i;el.dataset.type=conn?'connector':'coil'
+   el.setAttribute('aria-label','Разъём '+(i+1))
+   el.style.cssText='left:'+100*(x-(conn?20:47))/1672+'%;top:'+(conn?41.12:35.55)+'%;width:'+(conn?2.40:4.84)+'%;height:'+(conn?4.25:5.54)+'%;--x:'+100*(x-20)/1632+'%'
+   el.onclick=()=>{showTrayOnCar();cyl=i;task=el.dataset.type;if(conn)actEngine(i,task);else renderEngine()}
+   if(conn){
+    const layer=document.createElement('div')
+    layer.id='wire'+i;layer.className='wire'
+    layer.style.left=100*(x-25)/1672+'%'
+    layer.innerHTML='<svg viewBox="0 0 50 80"><defs><linearGradient id="metal'+i+'" x2="0" y2="1"><stop stop-color="#87878b"/><stop offset=".47" stop-color="#bfbec0"/><stop offset=".7" stop-color="#d0cbca"/><stop offset="1" stop-color="#969595"/></linearGradient></defs><g/></svg>'
+    $('photo').append(layer)
+    cableEvents(el,i)
+   }
+   $('photo').append(el)
+  }
+ }
+ let suppress=false
+ const wrap=$('car')
+ wrap.addEventListener('click',e=>{if(suppress&&e.detail){e.stopPropagation();suppress=false}},true)
+ wrap.addEventListener('pointerdown',e=>{
+  suppress=false
+  if(lifted){cancelLift();return}
+  const el=e.target.closest('[data-cyl]')
+  if(!el||!e.isPrimary||e.button!==0||el.dataset.type==='connector')return
+  const i=+el.dataset.cyl,type=el.dataset.type,back=!!el.dataset.return
+  showTrayOnCar()
+  if(!back&&!cylinders[i][type])return
+  el.setPointerCapture(e.pointerId)
+  const h=lifted={el,i,type,back,pid:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY}
+  h.begin=()=>{
+   if(lifted!==h)return
+   suppress=true
+   if(ign||!back&&cylinders[i].connected){
+    $('svcNote').textContent=ign?'Сначала выключи зажигание.':'Отсоедини разъём катушки.'
+    cancelLift();return
+   }
+   h.active=true;updateScene()
+   const g=$('engineGhost')
+   g.hidden=false;g.innerHTML=engineIcon(type,i);g.style.left=h.x-28+'px';g.style.top=h.y-60+'px'
+   if(back)$('top'+i).classList.add('dest')
+   else $('pocket').classList.add('dropOver')
+  };h.timer=setTimeout(h.begin,260)
+ })
+ wrap.addEventListener('pointermove',e=>{
+  const h=lifted
+  if(!h||h.pid!==e.pointerId)return
+  h.x=e.clientX;h.y=e.clientY
+  if(!h.active&&Math.hypot(h.x-h.sx,h.y-h.sy)>12){clearTimeout(h.timer);h.begin()}
+  $('engineGhost').style.left=h.x-28+'px';$('engineGhost').style.top=h.y-60+'px'
+ })
+ wrap.addEventListener('pointerup',e=>{
+  const h=lifted
+  if(!h||h.pid!==e.pointerId)return
+  cancelLift()
+  if(!h.active)return
+  const t=document.elementFromPoint(e.clientX,e.clientY)
+  if(h.back?t===$('top'+h.i):t?.closest('#pocket'))actEngine(h.i,h.type,h.back?'return':'remove')
+  else $('svcNote').textContent='Перемещение отменено.'
+ })
+ for(const name of ['pointercancel','lostpointercapture'])wrap.addEventListener(name,e=>{if(e.pointerId===lifted?.pid)cancelLift()})
+ for(const name of ['blur','resize','pagehide'])window.addEventListener(name,cancelLift)
+ document.addEventListener('visibilitychange',cancelLift)
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')cancelLift()})
+}
+const canRun=I=>firing()>=3&&I>=5&&sound('F3')&&sound('F4')&&ecuOn()
+const pumps=['F5','K2']
+function related(id){
+ const p=parts[id]
+ if(p.amp)return p.via
+ return ids.filter(n=>parts[n].via===id).join(', ')
+}
+function partLabel(id){
+ const p=parts[id]
+ return id+(p.amp?' · '+p.amp+' А':'')
+}
+const commands=new Set()
+const relayPins={},fusePins={},pinOwner={}
+for(const id of ids){
+ const relay=id.startsWith('K')
+ const labels=relay?['30','85','86','87']:['вход','выход']
+ const pins=id==='K2'?[1,7,6,2]:id==='F5'?[8,9]:labels.map(label=>names.push(id+' '+label)-1)
+ pins.forEach(i=>pinOwner[i]=id)
+ ;(relay?relayPins:fusePins)[id]=pins
+}
+for(const el of [$('pos'),$('neg')])names.forEach(n=>el.add(new Option(n)))
+$('pos').selectedIndex=3;$('neg').selectedIndex=5
+function extraRails(V){
+ // Auxiliary loads use ideal switches and a return to ground.
+ const power=12.6
+ const request=id=>id==='K1'?ign&&sound('F1'):id==='K4'?engine===1||commands.has(id):commands.has(id)
+ const hot=id=>sound(id)&&keyFeed()&&request(id)
+ for(const [id,pins] of Object.entries(fusePins)){
+  if(id==='F5')continue
+  const via=parts[id].via
+  const input=(via==='30'||via==='15'&&ign||via==='K1'&&hot('K1')||via.startsWith('K')&&via!=='K1')?power:0
+  V[pins[0]]=input
+  V[pins[1]]=sound(id)?input:via.startsWith('K')&&via!=='K1'&&!hot(via)?null:0
+ }
+ for(const [id,pins] of Object.entries(relayPins)){
+  if(id==='K2')continue
+  const source=id==='K1'?power:V[fusePins[related(id)][1]]
+  const drive=keyFeed()&&request(id)
+  V[pins[0]]=source
+  V[pins[1]]=drive?0:installed(id)&&!defects(id).includes(1)&&keyFeed()?power:null
+  V[pins[2]]=keyFeed()?power:null
+  V[pins[3]]=hot(id)?source??0:0
+ }
+ return V
+}
+function switchAux(){
+ const id=parts[sel].amp?parts[sel].via:sel
+ if(commands.has(id))commands.delete(id);else commands.add(id)
+ draw()
+}
+// A loose item stays paired with a vacant seat until the next installation.
+// Exchanging the pairs keeps the inventory bijective, even after several swaps.
+const origin={},otherFaults=new Map()
+const internal=id=>id==='F5'?[0]:id==='K2'?[1,2]:[]
+function defects(id){
+ return pumps.includes(id)?internal(id).filter(k=>f.has(k)):otherFaults.get(id)||[]
+}
+function assignFaults(id,values){
+ if(!pumps.includes(id)){
+  if(values.length)otherFaults.set(id,values)
+  else otherFaults.delete(id)
+ }else for(const k of internal(id))values.includes(k)?f.add(k):f.delete(k)
+}
+function fits(from,to){
+ return removed.has(from)&&removed.has(to)&&parts[from].amp===parts[to].amp
+}
+function installFrom(from,to){
+ if(ign||!fits(from,to))return false
+ const a=defects(from),b=defects(to)
+ assignFaults(from,b);assignFaults(to,a)
+ ;[origin[from],origin[to]]=[origin[to],origin[from]]
+ sel=to;asked=false;swapPart(false)
+ return true
+}
+let hold=null,frame=0,muted=null
+function endMove(){
+ if(!hold)return
+ clearTimeout(hold.timer)
+ cancelAnimationFrame(frame)
+ const h=hold;hold=null
+ if(h.moving||h.pan)muted=h.el
+ h.el.classList.remove('lift')
+ $('ghost').hidden=$('landing').hidden=true
+ document.querySelectorAll('.dropOK,.dropOver').forEach(el=>el.classList.remove('dropOK','dropOver'))
+ if(h.el.hasPointerCapture(h.pid))h.el.releasePointerCapture(h.pid)
+}
+function targetAt(h){
+ const el=document.elementFromPoint(h.x,h.y)
+ return h.loose?el?.closest('[data-seat]'):el?.closest('#tray,#landing')
+}
+function moveFrame(){
+ const h=hold
+ if(!h?.moving)return
+ const g=$('ghost')
+ g.style.left=Math.max(0,Math.min(innerWidth-g.offsetWidth,h.x-g.offsetWidth/2))+'px'
+ g.style.top=Math.max(0,h.y-70)+'px'
+ if(h.loose&&(h.y<32||h.y>innerHeight-32))window.scrollBy(0,h.y<32?-7:7)
+ const r=$('tray').getBoundingClientRect()
+ $('landing').hidden=h.loose||r.top<innerHeight-45&&r.bottom>45
+ const t=targetAt(h)
+ if(t!==h.over){
+  h.over?.classList.remove('dropOver')
+  if(t&&(!h.loose||fits(h.id,t.dataset.seat)))t.classList.add('dropOver')
+  h.over=t
+ }
+ frame=requestAnimationFrame(moveFrame)
+}
+function beginMove(h){
+ if(hold!==h||h.pan)return
+ h.moving=true
+ if(ign){
+  $('notice').textContent='Сначала выключи зажигание.'
+  endMove();$('boxIgn').scrollIntoView({block:'nearest'});$('boxIgn').focus({preventScroll:true});return
+ }
+ h.el.classList.add('lift')
+ if(h.loose)for(const id of removed)if(fits(h.id,id))$('cell'+id).classList.add('dropOK')
+ $('ghost').innerHTML=loose(origin[h.id])
+ $('ghost').style.background=ink[parts[h.id].amp]||'#39424c'
+ $('ghost').hidden=false
+ moveFrame()
+}
+function setupHandling(){
+ const box=$('box')
+ const part=e=>e.target.closest('[data-seat],[data-loose]')
+ box.addEventListener('contextmenu',e=>{if(part(e))e.preventDefault()})
+ document.addEventListener('pointerdown',e=>{
+  muted=null
+  if(hold){endMove();return}
+  const el=part(e)
+  if(!el||!e.isPrimary||e.button!==0)return
+  const loose=!!el.dataset.loose,id=el.dataset.loose||el.dataset.seat
+  const h=hold={el,id,loose,pid:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,top:scrollY,left:$('items').scrollLeft}
+  el.setPointerCapture(e.pointerId)
+  if(loose||installed(id))h.timer=setTimeout(()=>beginMove(h),330)
+ },true)
+ box.addEventListener('pointermove',e=>{
+  const h=hold
+  if(!h||h.pid!==e.pointerId)return
+  h.x=e.clientX;h.y=e.clientY
+  if(h.moving)return
+  const dx=h.x-h.sx,dy=h.y-h.sy
+  if(!h.pan&&Math.hypot(dx,dy)>9){
+   if(h.timer&&(e.pointerType==='mouse'||(!h.loose&&dy>0)||h.loose&&dy<0&&Math.abs(dy)>Math.abs(dx)))return beginMove(h)
+   clearTimeout(h.timer);h.pan=h.loose&&Math.abs(dx)>Math.abs(dy)?'x':'y'
+  }
+  if(h.pan==='y')window.scrollTo(0,h.top-dy)
+  if(h.pan==='x')$('items').scrollLeft=h.left-dx
+ })
+ box.addEventListener('pointerup',e=>{
+  const h=hold
+  if(!h||h.pid!==e.pointerId)return
+  h.x=e.clientX;h.y=e.clientY
+  const target=targetAt(h)
+  endMove()
+  if(!h.moving)return
+  if(h.loose&&target){
+   if(!installFrom(h.id,target.dataset.seat))$('notice').textContent='Нужно свободное гнездо того же типа и номинала.'
+  }else if(target&&!ign&&installed(h.id)){
+   sel=h.id;asked=false;swapPart(false)
+  }else $('notice').textContent='Перемещение отменено.'
+ })
+ box.addEventListener('click',e=>{
+  if(muted&&part(e)===muted&&e.detail){e.stopPropagation();e.preventDefault();muted=null}
+ },true)
+ for(const name of ['pointercancel','lostpointercapture'])box.addEventListener(name,e=>{if(e.pointerId===hold?.pid)endMove()})
+ for(const name of ['blur','resize','pagehide'])window.addEventListener(name,endMove)
+ document.addEventListener('visibilitychange',endMove)
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')endMove()})
+}
+let fuseBank=0,more=false
+function bank(n){
+ if(n===3)more=!more
+ else fuseBank=n
+ renderBox()
+}
+function art(x,y,w,h,style=''){
+ return '<svg class="art" style="'+style+'" viewBox="'+[x,y,w,h].join(' ')+'" preserveAspectRatio="none"><image href="bench.webp" width="1920" height="1024"/></svg>'
+}
+function blade(a){
+ const alt=a===5||a===30
+ return art(950,a===15?650:a===20?580:510,186,60,alt?'filter:hue-rotate('+(a===5?30:140)+'deg)':'')+(alt?'<em style="--c:'+ink[a]+'">'+a+'</em>':'')
+}
+function loose(id){
+ return parts[id].amp?'<span class="blade" style="width:100%;height:50%;font-size:15px">'+blade(parts[id].amp)+'</span>':art(950,390,154,112)+'<em>'+id+'</em>'
+}
+function wireBox(cursor){
+ if(inline)return
+ const root=$('cords'),r=root.getBoundingClientRect()
+ const point=(el,u,v)=>{let b=el.getBoundingClientRect();return [b.left-r.left+b.width*u,b.top-r.top+b.height*v]}
+ root.innerHTML=['pos','neg'].map((key,j)=>{
+  let n=$(key).selectedIndex,id=pinOwner[n],cell=$('cell'+id)
+  const moving=cursor&&cursor.j===j
+  if(!moving&&(!cell||!cell.offsetWidth||blockedPin(n)))return ''
+  const [x,y]=moving?[cursor.x-r.left,cursor.y-r.top]:point(cell,...(parts[id].amp?[[.4,.5],[.9,.5]][fusePins[id].indexOf(n)]:[[.5,.27],[.30,.5],[.70,.5],[.5,.74]][relayPins[id].indexOf(n)]))
+  const [a,b]=point($('dmm'),j?.62:.80,.88),color=j?'#191c22':'#d92820',dx=j?-11:14
+  const flat=innerWidth>740||innerWidth>innerHeight
+  const d='M'+a+' '+b+' C '+a+' '+(b+46)+' '+(flat?x+45:a-87)+' '+(flat?r.height+38:b+60)+' '+(flat?x+dx*3:a-75)+' '+(flat?y+76:b)+(flat?'':' Q '+(a-90)+' '+(y+80)+' '+(x+dx*3)+' '+(y+76))
+  return '<path d="'+d+'" stroke="#888" style="stroke-width:6"/><path d="'+d+'" stroke="'+color+'" style="stroke-width:4"/><g transform="translate('+x+' '+y+') rotate('+(j?23:-29)+')"><path d="M0 0V25" stroke="#dedede"/><rect x="-5" y="21" width="10" height="70" rx="4" fill="'+color+'"/><rect x="-10" y="32" width="20" height="4" rx="2" fill="'+color+'"/></g>'
+ }).join('')
+}
+function socketAt(id,x,y){
+ const b=$('cell'+id).getBoundingClientRect(),u=x-b.left,v=y-b.top
+ if(parts[id].amp)return fusePins[id][+(u>b.width*.65)]
+ if(installed(id))return
+ const dx=u/b.width-.5,dy=v/b.height-.5
+ if(Math.hypot(dx,dy)<.10)return
+ return relayPins[id][Math.abs(dx)>Math.abs(dy)?(dx<0?1:2):(dy<0?0:3)]
+}
+function probes(){
+ for(const [j,key] of ['probeV','probeC'].entries()){
+  const el=$(key)
+  el.onpointerdown=e=>{if(e.isPrimary)el.setPointerCapture(e.pointerId)}
+  el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))wireBox({j,x:e.clientX,y:e.clientY})}
+  el.onpointerup=e=>{
+   if(!el.hasPointerCapture(e.pointerId))return
+   const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-seat],[data-pin]')
+   if(t){
+    const n=t.dataset.pin?+t.dataset.pin:socketAt(t.dataset.seat,e.clientX,e.clientY)
+    if(n!=null){if(t.dataset.seat)selectPart(t.dataset.seat);probe=j;pick(n)}
+   }
+   wireBox()
+  }
+  el.onpointercancel=()=>wireBox()
+ }
+ new ResizeObserver(()=>{if(!$('box').hidden)wireBox()}).observe($('inspect'))
+}
+function showTray(){
+ const items=$('items')
+ $('count').textContent='Лоток · '+removed.size
+ const key=[...removed].map(id=>id+origin[id]).join(',')
+ if(items.dataset.key!==key){
+  items.dataset.key=key
+  items.innerHTML=''
+  for(const id of removed){
+   const el=document.createElement('button')
+   el.dataset.loose=id
+   el.innerHTML=loose(origin[id]);el.title=partLabel(origin[id]);el.setAttribute('aria-label',el.title)
+   el.style.borderBottom='4px solid '+(ink[parts[id].amp]||'#929fae')
+   el.onclick=()=>selectPart(id)
+   items.append(el)
+  }
+  if(!removed.size)items.textContent='Перетащи деталь сюда'
+ }
+ for(const el of items.children){
+  el.classList.toggle('chosenItem',el.dataset.loose===sel)
+  if(el.dataset.loose===sel)items.scrollLeft=el.offsetLeft
+ }
+}
+function wellArt(i,filled){
+ const grad=(id,colors)=>'<linearGradient id="spark'+i+id+'">'+colors.split(' ').map((c,j,a)=>'<stop offset="'+j/(a.length-1)+'" stop-color="#'+c+'"/>').join('')+'</linearGradient>'
+ const paint=id=>'url(#spark'+i+id+')'
+ const steel=paint('s'),white=paint('w'),wall=paint('b')
+ const ring=(x,y,r,f,s='none',t=.5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+t+'"/>'
+ let art='<svg viewBox="0 0 100 100" aria-hidden="true"><defs>'+
+ grad('s','333236 9d9a95 fdfbf2 85817e 444144 696865 e1dfd7 fffffb 69676a 212023')+
+ grad('w','605b50 b9b5a8 fffef9 f2efe4 dedace 989487 45443f')+
+ grad('b','232226 555455 232226 09090c 08080b 131317 35343a 151518')+
+ '</defs>'+ring(50,50,48,'#29292b')+ring(50,49,47,steel,'#656568')+ring(50,49,44,wall,'#ddd9cf')+ring(50,50,42,'none','#0c0b10',1.3)+ring(50,55,35,'#09090c','#28282b')+ring(50,56,31,'#151519','#040405',2)
+ if(filled){
+ art+='<g transform="rotate('+(i*13-20)+' 50 56)"><path d="M25 56L37.5 34.35H62.5L75 56 62.5 77.65H37.5Z" fill="'+steel+'" stroke="#08080a" stroke-width="2"/><path d="M27 56L38.5 36H61.5L73 56 61.5 76H38.5Z" fill="#464446" stroke="#afa99c"/></g>'+ring(50,56,19,steel,'#19191a')+ring(50,56,16,'#292725','#c9c4b8')+ring(50,55,14,white)
+ for(let j=0;j<5;j++)art+=ring(50,53-j*2.7,13-j*.35,white,'#928e80',.55)
+ art+=ring(50,40,10.6,'#eeeadd','#bbb9af')+ring(50,40,7.8,'#565352')+'<rect x="43" y="33" width="14" height="8" fill="'+steel+'"/>'+ring(50,33,7.5,steel,'#393634')+ring(50,33,6,'#97958e','#e7e5df')+'<ellipse cx="48" cy="31" rx="3.3" ry="1.7" fill="#fff" opacity=".8"/>'
+ }else{
+ art+=ring(50,56,18,steel)+ring(50,56,16,'#030304')
+ for(let j=0;j<4;j++)art+=ring(50,56+j,15-j,'none','#535051',.65)
+ }
+ return art+'</svg>'
+}
+function inspectWell(){
+ const w=$('photo'),r=$('top'+cyl).getBoundingClientRect(),b=w.getBoundingClientRect()
+ const x=(r.left+r.width/2-b.left)/b.width,y=(r.top+r.height/2-b.top)/b.height
+ scale=5;tx=.5-x*scale;ty=.4-y*scale;view()
+}
+let inline=false
+function blockPosition(){
+ if(!inline)return
+ const b=$('photo').getBoundingClientRect(),s=$('scene').getBoundingClientRect()
+ Object.assign(document.querySelector('.casebox').style,{left:b.left-s.left+.732*b.width+'px',top:b.top-s.top+.216*b.height+'px',width:.166*b.width+'px',height:.167*b.height+'px'})
+}
+function focusBlock(){
+ const s=$('scene'),w=$('world')
+ const height=s.clientHeight-124
+ scale=Math.max(1,Math.min(5,s.clientWidth*.68/(w.clientWidth*.166),height/(w.clientHeight*.167)))
+ tx=.56-.815*scale
+ ty=.5-18/w.clientHeight-.2995*scale
+ view()
+}
+function inlineBox(){
+ if($('car').hidden)page('car')
+ if(servicing())leaveEngine()
+ endMove()
+ inline=true
+ $('scene').append($('box'))
+ $('box').hidden=false
+ $('rack').hidden=true
+ $('info').style.display=''
+ $('tray').prepend($('card65'))
+ $('card65').append($('labelPart'),$('purpose'),$('notice'))
+ $('tray').append($('take'),$('newPart'))
+ $('back65').textContent='× Блок'
+ $('spot0').hidden=true
+ asked=false;lidOpen=false;$('notice').textContent=''
+ renderBox();focusBlock()
+}
+function restoreBox(){
+ if(!inline)return
+ endMove();inline=false
+ $('box').hidden=true
+ $('work').before($('box'))
+ const area=document.querySelector('.casebox')
+ area.removeAttribute('style');area.append($('notice'))
+ $('info').querySelector('.row').prepend($('labelPart'))
+ $('actions').before($('purpose'))
+ $('actions').prepend($('take'),$('newPart'))
+ $('back65').textContent='‹ Под капот'
+}
+function openBox(){
+ silent()
+ restoreBox()
+ $('rack').hidden=true
+ $('car').hidden=$('work').hidden=true;$('box').hidden=false
+ asked=false;lidOpen=false;$('notice').textContent=''
+ renderBox();window.scrollTo(0,0)
+}
+function closeBox(){if(inline){restoreBox();scale=1;tx=ty=0;view()}else page("car")}
+function selectPart(id){
+ sel=id;asked=false;lidOpen=false;if(parts[id].amp)fuseBank=Math.floor((+id.slice(1)-1)/6);else if(+id.slice(1)>4)more=true;else if(+id.slice(1)<3)more=false;$('notice').textContent='';renderBox()
+
+}
+function swapPart(fresh){
+ endMove()
+ if(ign){$('notice').textContent='Сначала выключи зажигание.';if(document.createElement)$('notice').scrollIntoView({block:'nearest'});return}
+ const out=removed.has(sel)
+ if(!fresh&&!out)removed.add(sel)
+ else removed.delete(sel)
+ if(fresh){
+  // Replacement inherits the inventory tag, never another part’s tag.
+  assignFaults(sel,[])
+ }
+ {
+  for(const [which,idx] of [['pos',3],['neg',5]]){
+   const el=$(which)
+   if(pinOwner[el.selectedIndex]===sel)el.selectedIndex=idx
+  }
+  probe=0
+ }
+ $('msg').textContent=''
+ $('notice').textContent=sel+' · '+(fresh?'установлена новая деталь':out?'деталь установлена':'деталь в лотке')
+ draw()
+}
+function testPin(n){pick(n)}
+function renderBox(){
+ if(!ready||$('box').hidden)return
+ const p=parts[sel],out=removed.has(sel),show=hintVisible()
+ $('boxMode').selectedIndex=kind()
+ $('modeText').textContent=['Песочница','Практика 1','Практика 2','Давление','Обучение','Профи','Экзамен'][kind()]
+ $('newPart').hidden=!out
+ $('moreK').textContent=more?'К K1–4':'К K3–6'
+ Array.from($('banks').children).forEach((el,i)=>el.classList.toggle('on',i===fuseBank))
+ $('boxIgn').classList.toggle('on',ign);$('boxIgn').textContent=ign?'Зажигание · I':'Зажигание · 0'
+ $('lid').hidden=!lidOpen
+ $('labelPart').textContent=partLabel(sel)+(sel!==origin[sel]?' ← '+origin[sel]:'')
+ $('askHelp').hidden=show||strict()
+ $('purpose').textContent=show?p.title+' · '+related(sel):'Назначение указано на крышке блока.'
+ $('take').textContent=out?(sel===origin[sel]?'Вернуть '+sel:'Установить '+origin[sel]+' → '+sel):'Снять '+sel
+ showTray()
+ for(const id of ids){
+  const el=$('cell'+id)
+  el.className=[sel===id?'picked':'',removed.has(id)?'empty':'',show&&related(sel).split(', ').includes(id)?'related':''].join(' ')
+  el.setAttribute('aria-pressed',String(sel===id))
+  const amp=parts[id].amp,k=+id.slice(1)
+  el.hidden=!inline&&(amp?Math.floor((k-1)/6)!==fuseBank:more?k<3:k>4)
+  const empty=removed.has(id)
+  if(el.dataset.state!==String(empty)){
+   el.dataset.state=String(empty)
+   el.innerHTML=amp?'<i>'+id+'</i><span class="blade">'+(empty?'':blade(amp))+'</span>':empty?art(950,0,374,374):art(950,720,204,218)+'<em>'+id+'</em>'
+  }
+  el.title=partLabel(id)+(removed.has(id)?' · снято':'')
+ }
+ const a=$('pos').selectedIndex,b=$('neg').selectedIndex
+ const pin=(n,text)=>'<button data-pin="'+n+'" class="'+(a===n?'positive ':'')+(b===n?'negative':'')+'" onclick="testPin('+n+')">'+text+'</button>'
+ const via=p.amp?p.via:sel
+ $('aux').hidden=!['K3','K4','K5','K6'].includes(via)||strict()
+ $('aux').textContent='Команда '+via+' · '+(commands.has(via)?'вкл':'выкл')
+ $('aux').classList.toggle('on',commands.has(via))
+ $('sockets').classList.toggle('socket',!p.amp&&out)
+ let socket=''
+ if(p.amp)socket=pin(fusePins[sel][0],'Вход')+pin(fusePins[sel][1],'Выход')
+ else if(out)socket=relayPins[sel].map((n,i)=>pin(n,['30','85','86','87'][i])).join('')
+ else socket='Сними '+sel+' для доступа к колодке'
+ $('sockets').innerHTML=socket
+ $('boxLCD').textContent=$('display').textContent
+ $('probeV').textContent='V · '+names[a];$('probeC').textContent='COM · '+names[b]
+ $('probeV').classList.toggle('chosen',probe===0);$('probeC').classList.toggle('chosen',probe===1)
+ if(inline)jumper();else wireBox();$('boxState').textContent=$('status').textContent+' · '+$('pressure').textContent
+}
+function initBox(){
+ probes();setupHandling()
+ $('boxMode').innerHTML=$('mode').innerHTML
+ for(const id of ids){
+  const p=parts[id],el=document.createElement('button')
+  el.id='cell'+id;el.setAttribute('aria-label',partLabel(id))
+  el.innerHTML=p.amp?'<i>'+id+'</i><span class="blade" style="--c:'+ink[p.amp]+'">'+p.amp+'</span>':id
+  el.dataset.seat=id;el.onclick=e=>{
+   const n=e.detail&&(sel===id||inline&&!$('meter').hidden)?socketAt(id,e.clientX,e.clientY):null
+   selectPart(id)
+   if(n!=null)pick(n)
+  }
+  $(p.amp?'fuselane':'relaylane').append(el)
+  const row=document.createElement('button')
+  row.onclick=()=>{selectPart(id);if(inline)focusBlock()}
+  row.innerHTML='<b>'+partLabel(id)+'</b> '+p.title+' · '+related(id)
+  $('lid').append(row)
+ }
+}
+
+function start(){
+ Object.assign(mm,meterDefaults())
+ cancelLift();for(const c of cylinders){c.connected=c.coil=c.plug=true;c.dx=19;c.dy=26};cyl=0;task='connector'
+ endMove();otherFaults.clear();sel="K2";for(const id of ids)origin[id]=id
+ fuseBank=0;more=false;removed.clear();commands.clear();asked=lidOpen=false
+ $('notice').textContent=''
+ $('pos').selectedIndex=3;$('neg').selectedIndex=5
+
+ stopMotor()
+ let m=$('mode').selectedIndex
+ f=new Set();ign=test=true;lit=!strict();probe=0
+ if(m===3)f.add(2)
+ else if(m===1||m===4||m===5)f.add(sample(singles))
+ else if(m===2||m===6)f=new Set(sample(pairs))
+ $('head').textContent=m?'Заказ-наряд · нарушение подачи топлива':'Песочница · выбери неисправности'
+ $('faults').innerHTML=m?'':faults.map((n,i)=>'<label><input type=checkbox onchange="toggle('+i+')">'+n+'</label>').join('')
+ $('msg').textContent='';draw()
+}
+function toggle(i){f.has(i)?f.delete(i):f.add(i);$('msg').textContent='';draw()}
+function fix(){
+ if(ign)return $('msg').textContent='Сначала выключи зажигание.'
+ let i=$('part').selectedIndex
+ if(i<2){sel=pumps[i];swapPart(true);return}
+ for(let k of repairs[i])f.delete(k)
+ $('msg').textContent='Готово. Включи зажигание и проверь результат.';draw()
+}
+function verify(){
+ if(firing()<4){$('msg').textContent=kind()===6?'Не сдал':'Установи свечи, катушки и разъёмы.';return}
+ if(kind()===6){$('msg').textContent=ign&&test&&!removed.size&&!otherFaults.size&&!f.size?'Сдал':'Не сдал';return}
+ $('msg').textContent=!ign||!test?'Включи зажигание и команду ЭБУ.':removed.size?'Верни снятые детали в блок.':otherFaults.size?'Проверь переставленные детали.':f.size?'Цепь неисправна. Продолжи диагностику.':'Проверка пройдена. Подача топлива восстановлена.'
+}
+const meterHTML=`<style>
+*{box-sizing:border-box}#unit{position:relative;width:100%;aspect-ratio:1/2;container-type:inline-size;filter:drop-shadow(0 10px 12px #0009)}
+.shell,.face,.glass,.dial,.knob,button,.port,.legend,.brand,.line{position:absolute}
+.shell{inset:0;border-radius:17% / 9%;background:linear-gradient(100deg,#a84f06,#ffb437 5%,#f5900c 12%,#ffc044 50%,#e37a04 90%,#ffb334 96%,#944005);box-shadow:inset 0 1.6cqw 1cqw #ffe2a688,inset 0 -2cqw 1cqw #843600}
+.face{inset:4% 6%;border-radius:13% / 7%;background:linear-gradient(120deg,#44454a,#25262b 60%,#191a1e);box-shadow:0 0 0 1cqw #743604,inset 0 0 0 1cqw #111,inset 0 1.6cqw 1cqw #777}
+.brand{top:6%;left:13%;font:italic 900 5cqw Arial}.brand b{color:#74e5cb}.brand span{margin-left:23cqw;font:700 3.6cqw Arial;color:#c2c6cd}
+.glass{top:11%;left:11%;width:78%;height:17%;background:linear-gradient(150deg,#d9e3ce,#b9c9ad);border:1.6cqw solid #141517;border-radius:3cqw;color:#1b281d;box-shadow:inset 0 1cqw 2cqw #0007,0 .5cqw #777;padding:2cqw 3cqw;font:700 4cqw Arial}
+#value{font:italic 700 18cqw monospace;letter-spacing:-1cqw;display:block;text-align:right}#value small{font:700 7cqw Arial;letter-spacing:0;margin-left:2cqw}#h{float:right}
+button{color:white;cursor:pointer;background:linear-gradient(#505157,#191a1e);border:.6cqw solid #121316;box-shadow:0 1cqw 1cqw #0009,inset 0 .4cqw #777;border-radius:2cqw;top:30%;height:6%;width:22%;font:bold 3.7cqw Arial;padding:0}
+button:active{filter:brightness(1.6)}
+.dial{width:55%;aspect-ratio:1;left:22.5%;top:46%;border-radius:50%;background:repeating-conic-gradient(#faa22b 0deg 5deg,#28292d 5deg 7deg);box-shadow:0 1cqw 1cqw #000}
+.knob{inset:4%;border-radius:50%;background:radial-gradient(circle at 30% 20%,#55565a,#18191e 70%);box-shadow:inset 0 0 0 1cqw #151618,inset 0 0 0 2cqw #404147;transition:transform .18s}
+.knob:before{content:'';position:absolute;inset:3% 30%;background:linear-gradient(90deg,#141519,#636469 16%,#37383e 30%,#222328 85%,#090a0d);border-radius:32%;box-shadow:1cqw 2cqw 2cqw #000}
+.knob:after{content:'';position:absolute;top:7%;left:46%;width:8%;height:26%;background:#ffb12b;border-radius:1cqw}
+.legend{transform:translate(-50%,-50%);font:bold 5.2cqw Arial;cursor:pointer;white-space:nowrap;padding:1cqw}
+.port{top:82%;width:15%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#050608 23%,#929397 25%,#151619 32%,#0a0a0b 54%,#444 58%,#070709 67%);box-shadow:0 1cqw 1cqw #000}
+.port span{position:absolute;bottom:110%;width:130%;left:-15%;text-align:center;font:bold 4.3cqw Arial}
+.port.in:after{content:'';position:absolute;inset:7%;border-radius:50%;background:var(--wire);box-shadow:inset 1cqw 1cqw 2cqw #ffffff55,0 1cqw 2cqw black}
+.port.in:before{content:'';position:absolute;top:44%;left:25%;width:50%;height:140%;z-index:2;background:linear-gradient(90deg,#0007,#fff3,#0003),var(--wire);border-radius:2cqw}
+.line{width:1.9%;height:6%;top:94%;background:var(--wire)}
+button,.port,.dial,.glass{touch-action:none;cursor:pointer}#unit{font-family:Arial;line-height:normal;text-align:left;user-select:none;-webkit-user-select:none}#value{letter-spacing:-.7cqw;white-space:nowrap;margin-top:1cqw}.glass{white-space:nowrap;font-size:3.8cqw}</style>
+<div id=unit><div class=shell></div><div class=face></div><div class=brand>Auto<b>Lab</b><span>M66</span></div>
+<div class=glass><span id=mode></span><span id=h></span><span id=value></span></div>
+<button style="left:12%">HOLD</button><button style="left:39%;color:#ffcb54;font-size:7cqw">☀</button><button style="left:66%">RANGE</button><div class=dial><div class=knob></div></div><div class=line style="left:59.05%;--wire:#151619"></div><div class="line redline" style="--wire:#cd2026"></div></div>`
+const meterDefaults=()=>({k:2,j:3,n:-1,auto:0,freeze:null,light:false,fuses:[false,false],sample:0})
+const mm=meterDefaults(), faces=[]
+const limits=[[],[.2,2,20,200,600],[.2,2,20,200,600],[200,2000,20000,200000,2000000,20000000],[],[],[2,20,200],[10],[]]
+const ports=['10A','mA','COM','VΩ']
+const acrossF5=()=>removed.has('F5')&&[8,9].every(x=>[$('pos').selectedIndex,$('neg').selectedIndex].includes(x))
+function series(){
+ return mm.k===7&&mm.j===0&&!mm.fuses[0]&&acrossF5()&&!(f.has(5)&&!f.has(3)&&!removed.has('K2')&&!f.has(1)&&ecuOn()&&test&&!f.has(7))
+}
+function ohms(a,b,closed){
+ const edges=[[0,8,0],[9,1,0]]
+ for(const [id,[x,y]] of Object.entries(fusePins))if(sound(id)&&!(id==='F5'&&f.has(0)))edges.push([x,y,0])
+ if(closed)edges.push([1,2,f.has(2)?2:0])
+ if(!f.has(3))edges.push([2,3,0])
+ if(!f.has(4))edges.push([4,5,0])
+ if(!f.has(6))edges.push([3,4,2])
+ if(f.has(5))edges.push([3,5,0])
+ const d=names.map(()=>Infinity);d[a]=0
+ for(let i=0;i<edges.length;i++)for(const [x,y,r] of edges){d[x]=Math.min(d[x],d[y]+r);d[y]=Math.min(d[y],d[x]+r)}
+ return d[b]
+}
+function measure66(){
+ const {k,j,n,sample}=mm,a=$('pos').selectedIndex,b=$('neg').selectedIndex
+ const {V,I,closed}=model(),v=a===b?0:V[a]==null||V[b]==null?null:V[a]-V[b]
+ const out=(val,msg='',label='',tone=false)=>({val,msg,label,tone})
+ if(!k||k===8)return out('')
+ if(mm.fuses[j])return out('FUSE','Замените предохранитель прибора')
+ const port=k===7?0:k===6?1:3
+ if(j!==port)return out('LEAd','Подключите красный провод к '+ports[port])
+ let x=v,msg=''
+ if(sample&&k===5)return out(sample===1?'0.640 V':'OL','Учебный диод · '+(sample===1?'прямое включение':'обратное включение'))
+ if(sample&&k===6){x=12.6;msg='Учебная цепь · 12,6 В / 1 кΩ'}
+ else if(k>=6){
+  if(acrossF5()){
+   if(closed&&!f.has(3)&&(f.has(5)||k===6&&!f.has(4)&&!f.has(6)))mm.fuses[j]=true
+   x=(a===8?1:-1)*I
+  }else if(v&&[0,8,9,1].includes(v>0?a:b)&&[4,5].includes(v>0?b:a))mm.fuses[j]=true
+  else return out('OPEN','Для тока выберите оба контакта снятого F5')
+  if(mm.fuses[j])return out('FUSE','Перегрузка · разрыв цепи')
+ }else if(k>=3){
+  if(V[a]>0||V[b]>0)return out('LIVE','На цепи есть напряжение')
+  x=ohms(a,b,closed)
+  if(!isFinite(x))return out('OL','Обрыв или путь не задан')
+  if(k===4)return out(x.toFixed(1)+' Ω',x<30?'Контакт':'','',x<30)
+  if(k===5)return out((x*.001).toFixed(3)+' V','Тестовый ток 1 мА')
+ }else if(v==null)return out('—','Нет опорного потенциала')
+ else if(k===1){x=0;msg='В модели постоянное питание'}
+ const list=limits[k]
+ mm.auto=list.findIndex(r=>Math.abs(x)<r)
+ if(mm.auto<0)mm.auto=list.length-1
+ const r=list[n<0?mm.auto:n],mult=r<1?1000:k!==3?1:r>=1e6?1e-6:r>=1000?.001:1
+ const unit=(mult===1000?'m':mult===.001?'k':mult===1e-6?'M':'')+['','V','V','Ω','','','mA','A'][k]
+ const limit=r*mult,prec=limit<10?3:limit<100?2:limit<500?1:0
+ const over=Math.abs(x)>r||Math.abs(x)===r&&r!==list.at(-1)
+ return out(over?'OL':(x*mult).toFixed(prec)+' '+unit,msg,(n<0?'AUTO ':'MAN ')+limit+' '+unit)
+}
+let ac66,buzz
+function silent(){if(buzz){buzz.stop();buzz=null}}
+function paint66(){
+ const m=measure66(),r=mm.freeze&&!['LIVE','FUSE','LEAd'].includes(m.val)?mm.freeze:m
+ $('lcd').textContent=r.val
+ if(!m.tone||$('car').hidden||$('meter').hidden||document.hidden)silent()
+ else if(ac66&&!buzz){buzz=ac66.createOscillator();const gain=ac66.createGain();gain.gain.value=.03;buzz.frequency.value=1800;buzz.connect(gain);gain.connect(ac66.destination);buzz.start()}
+ for(const root of faces){
+  const q=s=>root.querySelector(s)
+  q('.knob').style.transform='rotate('+((mm.k-4)*32)+'deg)'
+  q('.glass').style.filter=mm.light?'brightness(1.3)':''
+  q('#value').textContent=r.val;q('#value').style.fontSize=r.val.length>7?'12cqw':'15cqw'
+  q('#mode').textContent=(mm.freeze?'HOLD ':mm.k===2?'DC ':mm.k===1?'AC ':'')+r.label
+  root.querySelectorAll('.legend').forEach((el,i)=>el.style.color=i===mm.k?'#ffbf43':'white')
+  root.querySelectorAll('.port').forEach((el,i)=>el.classList.toggle('in',i===2||i===mm.j))
+  q('.redline').style.left=(19.05+mm.j*20)+'%'
+ }
+ $('mHelp').textContent=r.msg||names[$('pos').selectedIndex]+' / '+names[$('neg').selectedIndex]
+ $('mFix').hidden=!mm.fuses.some(Boolean)
+ $('mSample').hidden=![5,6].includes(mm.k)
+ $('mSample').textContent=mm.k===6?mm.sample?'К авто':'Тест 1 кΩ':['Тест диода','Сменить полярность','К авто'][mm.sample]
+ $('vlead').textContent=ports[mm.j]
+}
+function choose66(k){
+ if(k===4)try{ac66??=new (window.AudioContext||window.webkitAudioContext)();ac66.resume()}catch{}
+ Object.assign(mm,{k,n:-1,freeze:null,sample:0});draw()
+}
+function range66(auto){
+ if(!limits[mm.k].length)return
+ mm.freeze=null;mm.n=auto?-1:((mm.n<0?mm.auto:mm.n)+1)%limits[mm.k].length;paint66()
+}
+function buildMeter(){
+ $('mDialog').onclose=()=>{if(mm.sample){mm.sample=0;mm.freeze=null;draw()}}
+ document.addEventListener('visibilitychange',paint66)
+ for(const host of [$('meterView'),$('mBig')]){
+  const root=host.attachShadow({mode:'open'});faces.push(root);root.innerHTML=meterHTML
+  const get=s=>root.querySelector(s),unit=get('#unit'),big=host.id==='mBig'
+  get('.glass').onclick=()=>big?$('mDialog').close():$('mDialog').showModal()
+  const [hold,light,range]=root.querySelectorAll('button')
+  hold.onclick=()=>{mm.freeze=mm.freeze?null:measure66();paint66()}
+  light.onclick=()=>{mm.light=!mm.light;paint66()}
+  let timer,long=false
+  range.onpointerdown=e=>{range.setPointerCapture(e.pointerId);long=false;timer=setTimeout(()=>{long=true;range66(true)},550)}
+  range.onpointerup=range.onpointercancel=()=>clearTimeout(timer)
+  range.onclick=()=>{if(!long)range66(false);long=false}
+  range.oncontextmenu=e=>e.preventDefault()
+  ;['OFF','V~','V⎓','Ω','•)))','▷|','mA','A','OFF'].forEach((s,i)=>{
+   const a=(i-4)*Math.PI*32/180,el=document.createElement('div')
+   el.className='legend';el.textContent=s;el.style.left=50+35*Math.sin(a)+'%';el.style.top=59.75-17.5*Math.cos(a)+'%'
+   el.onclick=()=>choose66(i);unit.append(el)
+  })
+  const dial=get('.dial')
+  if(big){
+   const rotate=e=>{const b=dial.getBoundingClientRect(),a=Math.atan2(e.clientX-b.x-b.width/2,b.y+b.height/2-e.clientY)
+    choose66(Math.min(8,Math.max(0,4+Math.round(a*180/Math.PI/32))))}
+   dial.onpointerdown=e=>{dial.setPointerCapture(e.pointerId);rotate(e)}
+   dial.onpointermove=e=>{if(dial.hasPointerCapture(e.pointerId))rotate(e)}
+  }
+  ports.forEach((s,i)=>{
+   const el=document.createElement('div');el.className='port';el.style.left=12.5+i*20+'%';el.style.setProperty('--wire',i===2?'#151619':'#cd2026')
+   el.innerHTML='<span>'+s+'</span>';unit.append(el)
+   let dragged=false
+   el.onclick=()=>{if(dragged)return;probe=+(i===2);if(!probe){mm.j=i;mm.freeze=null}draw()}
+   if(big)return
+   el.onpointerdown=e=>{
+    dragged=false
+    if(i!==2&&i!==mm.j)return
+    el.setPointerCapture(e.pointerId)
+    const ghost=$('probe66')
+    el.onpointermove=p=>{ghost.hidden=false;ghost.style.cssText='left:'+p.clientX+'px;top:'+p.clientY+'px;background:'+(i===2?'#19191a':'#d52929')}
+    el.onpointercancel=el.onlostpointercapture=()=>{ghost.hidden=true;el.onpointermove=null}
+    el.onpointerup=p=>{
+     ghost.hidden=true
+     const t=document.elementFromPoint(p.clientX,p.clientY)?.closest('.point,[data-seat]')
+     if(!t)return
+     const n=t.dataset.seat?socketAt(t.dataset.seat,p.clientX,p.clientY):Number(t.id.slice(2))
+     if(n!=null){dragged=true;pinSelect(+(i===2),n)}
+    }
+   }
+  })
+  root.addEventListener('pointerdown',e=>{if(e.target.closest('button,.port,.glass')||big)e.stopPropagation()})
+ }
+}
+
+function model(){
+ const bridged=series()
+ const bad=i=>i===0?!bridged&&(f.has(0)||removed.has('F5')):f.has(i)||i===1&&removed.has('K2')
+ const cmd=ecuOn()&&test&&!bad(7),closed=cmd&&!bad(1)
+ if(closed&&!bad(3)&&bad(5)&&!bad(0)){f.add(0);$('msg').textContent='Сработала защита F5. Проверь цепь перед заменой.'}
+ const supply=!bad(0)&&closed&&!bad(3),ground=!bad(4),motor=!bad(6)
+ const I=supply&&ground&&motor?12.6/(bad(2)?4:2):0
+ const plus=bad(5)?0:supply?12.6-I*(bad(2)?2:0):ground&&motor?0:null
+ const out=closed&&!bad(0)?12.6-I*(bad(2)?2:0):bad(3)?null:plus
+ return {closed,I,V:extraRails([12.6,bad(0)?closed?out:null:12.6,out,plus,ground?0:motor?plus:null,0,keyFeed()?12.6:null,cmd?0:keyFeed()&&!bad(1)?12.6:null,12.6,bad(0)?closed?out:null:12.6])}
+}
+const blockedPin=i=>pinOwner[i]?.startsWith('K')&&installed(pinOwner[i])
+function pick(i){if(blockedPin(i)){ $('msg').textContent='Сначала сними реле K2 в блоке.';return }
+$(probe?'neg':'pos').selectedIndex=i;probe=1-probe;draw()}
+function draw(){
+ const {closed,I,V}=model(),a=$('pos').selectedIndex,b=$('neg').selectedIndex
+ for(let [id,on] of Object.entries({power:ign,run:test,live:lit,red:!probe,black:probe}))$(id).classList.toggle('on',on)
+ $('live').disabled=strict()
+ if(ready)for(const id of ['hot','cold','pos','neg'])for(let i=0;i<names.length;i++)$(id).options[i].disabled=blockedPin(i)
+ $('live').textContent=lit?'Подсветка включена':'Подсветка выключена'
+ $('relay').textContent=removed.has('K2')?'K2 · снято':closed?'K2 · замкнуто':'K2 · разомкнуто'
+ $('faults').querySelectorAll('input').forEach((el,i)=>el.checked=f.has(i))
+ $('display').textContent=(a===b?'0.00':V[a]==null||V[b]==null?'—':(V[a]-V[b]).toFixed(2))+' V'
+ $('status').textContent=I===3.15?'◐ Насос работает с потерями':I?'● Насос работает':'○ Насос остановлен'
+ $('pressure').textContent='Давление   '+(I/6.3*3.5).toFixed(1)+' бар'
+ $('legend').textContent=lit?'Жёлтый — плюс   ·   голубой — масса   ·   серый — потенциал не определён   ·   пунктир — механическая связь':'Без подсветки • положение K2 показано в реальном времени'
+ const color=i=>!lit?'#b8ccdc':V[i]==null?'#627180':V[i]===0?'#62baff':'#ffce60'
+ const line=(i,d)=>'<path stroke="'+color(i)+'" d="'+d+'"/>'
+ const txt=(x,y,s)=>'<text x="'+x+'" y="'+y+'">'+s+'</text>'
+ let s=txt(60,55,'АКБ +')+txt(147,55,'F5 · 15 A')+txt(300,42,'K2')+txt(577,42,'Бензонасос')+txt(727,259,'G1')+txt(122,221,'Кл. 15')+txt(480,222,'ЭБУ')+txt(300,308,'Обмотка K2')
+ s+=line(0,'M60 107H119v-12h56v24h-56v-12')+line(1,'M175 107H233')+line(1,closed?'M233 107H367':'M233 107L351 72')+line(2,'M367 107H427')+line(3,'M427 107H543')+line(4,'M611 107H727V161')+line(5,'M727 161V230m-18 0h36m-29 7h22m-15 7h8')+line(6,'M122 245H257v-18h86v36h-86v-18')+line(7,'M343 245H480')
+ s+='<circle cx="577" cy="107" r="34" fill="#192d3d" stroke="#adbfcc" stroke-width="3"/><path stroke="#7891a5" stroke-dasharray="6 6" d="M300 110V225"/>'+txt(577,113,'М')
+ if(lit&&I)s+='<circle cx="577" cy="107" r="34" fill="none" stroke="#54e4bf" stroke-width="4"/>'
+ if(removed.has('K2')||lit&&f.has(1))s+='<path stroke="#111c28" d="M288 227H312M288 263H312" style="stroke-width:6"/>'
+ if(lit&&f.has(7))s+='<path stroke="#111c28" d="M410 245H432" style="stroke-width:6"/>'
+ if(lit&&f.has(3))s+='<path stroke="#111c28" d="M415 107H439" style="stroke-width:6"/>';if(lit&&f.has(4))s+='<path stroke="#111c28" d="M727 150V172" style="stroke-width:6"/>';if(lit&&!f.has(0)&&installed('F5'))s+=line(0,'M119 107H175')
+ if(!lit&&installed('F5'))s+=line(0,'M119 107H175')
+ points.forEach(([x,y],i)=>{s+='<g onclick="pick('+i+')"><circle cx="'+x+'" cy="'+y+'" r="23" fill="transparent"/><circle cx="'+x+'" cy="'+y+'" r="10" stroke="'+color(i)+'" stroke-width="3" fill="'+(i===a?'#ff5252':i===b?'#000':'#182434')+'"/>'+txt(x,y+(i===5?-23:36),['+','30','87','X1/1','X1/2','−','86','85'][i])+'</g>'})
+ $('board').innerHTML=s
+ $('carState').textContent=$('status').textContent
+ $('carRelay').textContent=$('relay').textContent
+ $('bar').textContent=$('pressure').textContent.replace('Давление','').trim()
+ dashboard(I);renderBox()
+}
+let scale=1,tx=0,ty=0,spots=false
+const units=[
+ [.81,.30,.15,.20,'Блок','F5 защищает силовую цепь. K2 соединяет 30 и 87 по команде ЭБУ. Измерения доступны на вкладке «Схемы».'],
+ [.82,.49,.16,.18,'АКБ','Источник 12,6 В. Для проверки напряжения относительно кузова выбери COM → АКБ − / G1.'],
+ [.166,.5,.13,.19,'ЭБУ','ЭБУ замыкает цепь обмотки K2 на массу через вывод 85. Команду можно переключать на стенде.']
+]
+function page(id){
+ silent()
+ restoreBox()
+ cancelLift()
+ endMove()
+ $('box').hidden=true
+ $('rack').hidden=true
+ for(const el of ['car','work']){
+  $(el).hidden=el!==id;$(el+'Btn').classList.toggle('on',el===id)
+ }
+ if(id==='car')view();window.scrollTo(0,0)
+}
+function tab(build){
+ $('diagnosis').hidden=build;$('build').hidden=!build
+ $('bBtn').classList.toggle('on',!build);$('cBtn').classList.toggle('on',build)
+}
+function bench(){page('work');tab(false)}
+function view(){
+ updateScene()
+ const world=$('world'),scene=$('scene')
+ const bx=Math.max(0,(1-scene.clientWidth/world.clientWidth)/2),by=Math.max(0,(1-scene.clientHeight/world.clientHeight)/2)
+ tx=Math.min(bx,Math.max(1-scale-bx,tx));ty=Math.min(by,Math.max(1-scale-by,ty))
+ Object.assign($('coilZoom').style,{left:100*(tx+.34*scale)+'%',top:100*(ty+.33*scale)+'%',width:22*scale+'%',height:13*scale+'%'})
+ $('photo').style.transform='translate('+100*tx+'%,'+100*ty+'%) scale('+scale+')'
+ units.forEach(([x,y,w,h],i)=>{
+  let el=$('spot'+i);el.hidden=inline||i!==0&&!spots;el.classList.toggle('plain',!spots)
+  Object.assign(el.style,{left:100*(tx+(x-w/2)*scale)+'%',top:100*(ty+(y-h/2)*scale)+'%',width:100*w*scale+'%',height:100*h*scale+'%'})
+ })
+ blockPosition();layoutDevices()
+}
+function focusPart(i){
+ if(i===0)return inlineBox()
+ let [x,y,,,label,info]=units[i]
+ scale=3;tx=.5-x*scale;ty=.5-y*scale;spots=$('meter').hidden;view()
+ $('desc').textContent=label+' · '+info
+}
+function zoom(step){
+ let next=Math.min(5,Math.max(1,scale+step))
+ tx=.5-(.5-tx)*next/scale;ty=.5-(.5-ty)*next/scale;scale=next;view()
+}
+function drawer(open){
+ $('rack').hidden=!open
+ $('picker').setAttribute('aria-expanded',String(open))
+ if(open){
+  $('car').append($('rack'))
+  $('menuDash').setAttribute('aria-pressed',String(!$('dash').hidden))
+  $('menuMeter').setAttribute('aria-pressed',String(!$('meter').hidden))
+  $('menuSpots').textContent=spots?'Скрыть узлы':'Показать узлы'
+  $('rack').scrollTop=0
+  $('rack').querySelector('button').focus({preventScroll:true})
+ }else $('picker').focus({preventScroll:true})
+}
+function camera(scene){
+ const fingers=new Map()
+ let base=null,skip=false,part=false,wasOpen=false
+ function sample(){
+  const [a,b=a]=fingers.values(),r=$('world').getBoundingClientRect()
+  return {x:((a.x+b.x)/2-r.left)/r.width,y:((a.y+b.y)/2-r.top)/r.height,d:Math.hypot(a.x-b.x,a.y-b.y)}
+ }
+ function anchor(){base=fingers.size?{...sample(),scale,tx,ty}:null}
+ function reset(){fingers.clear();base=null;skip=false}
+ scene.addEventListener('pointerdown',e=>{
+  if(!fingers.size){skip=false;part=!!e.target.closest('[data-cyl]');wasOpen=servicing()}
+  if($('scene').querySelector('.carrying')||!$('rack').hidden||e.button!==0||e.target.closest('.device,#picker,.z,#rack,#minis,#box')||fingers.size>=2)return
+  fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+  if(fingers.size===2){
+   skip=true;part=false;cancelLift()
+   document.dispatchEvent(new Event('cancelcable'))
+   if(!wasOpen&&servicing())leaveEngine()
+   e.stopPropagation()
+  }
+  anchor()
+  e.target.setPointerCapture(e.pointerId)
+ },true)
+ scene.addEventListener('pointermove',e=>{
+  if(part||!fingers.has(e.pointerId)||scene.querySelector('.carrying'))return
+  fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+  const p=sample(),r=$('world').getBoundingClientRect()
+  if(!skip&&Math.hypot((p.x-base.x)*r.width,(p.y-base.y)*r.height)<6)return
+  skip=true
+  scale=Math.max(1,Math.min(5,base.scale*(base.d?p.d/base.d:1)))
+  tx=p.x-(base.x-base.tx)*scale/base.scale
+  ty=p.y-(base.y-base.ty)*scale/base.scale
+  view()
+ })
+ function end(e){
+  if(!fingers.delete(e.pointerId))return
+  anchor()
+
+ }
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])scene.addEventListener(event,end)
+ scene.addEventListener('click',e=>{
+  if(skip&&e.detail&&!e.target.closest('.device,#picker,.z,#minis,#box')){e.preventDefault();e.stopPropagation()}
+ },true)
+ window.addEventListener('blur',reset)
+ window.addEventListener('resize',reset)
+ document.addEventListener('visibilitychange',reset)
+}
+function mount(){
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rack').hidden)drawer(false)})
+ document.addEventListener('click',e=>{
+  if($('rack').hidden||e.target.closest('#picker'))return
+  if(!e.target.closest('#rack')){e.stopPropagation();e.preventDefault();drawer(false)}
+  else if(e.target.closest('button'))drawer(false)
+ },true)
+
+ initEngine()
+ initBox()
+ $('service').prepend($('serviceNav'))
+ const scene=$('scene')
+ scene.addEventListener('scroll',()=>{scene.scrollTop=0;scene.scrollLeft=0})
+ units.forEach((unit,i)=>{
+ let el=document.createElement('button');el.className='spot';el.id='spot'+i
+ el.innerHTML='<span>'+unit[4]+'</span>';el.onclick=()=>focusPart(i);$('world').append(el)
+ })
+ camera(scene)
+ view();tab(false);renderKit();setupCabin()
+}
+const pins=[[40,75,'АКБ +'],[120,75,'Вход'],[202,75,'Выход'],[282,75,'30'],[375,75,'87'],[465,144,'X1/1'],[465,230,'X1/2'],[465,306,'G1'],[40,240,'Кл. 15'],[282,240,'86'],[375,240,'85'],[375,306,'ЭБУ']]
+let wires=[],first=-1,feed=true,signalOn=true
+function changeWires(list){wires=list;first=-1;renderKit()}
+function joinPin(k){
+ if(first<0||first===k){first=first===k?-1:k;renderKit();return}
+ if((first^1)!==k){first=-1;renderKit('Эти выводы не образуют участок учебной схемы. Попробуй другую пару.');return}
+ let n=k>>1
+ changeWires(wires.includes(n)?wires.filter(w=>w!==n):[...wires,n])
+}
+function hintWire(){
+ let i=[0,1,2,3,4,5].find(n=>!wires.includes(n))
+ if(i===undefined)return renderKit('Цепь собрана. Сравни напряжение при разных сопротивлениях K2.')
+ first=i*2;renderKit('Соедини '+pins[first][2]+' и '+pins[first+1][2])
+}
+function solveKit(list,key,ecu,ok,r,R){
+ const has=i=>list.includes(i)
+ const closed=key&&ecu&&has(4)&&has(5)
+ const path=ok&&closed&&has(0)&&has(1)&&has(2)&&has(3)
+ const current=path?12.6/(R+r):0
+ return {closed,current,voltage:current*R,loss:closed?current*r:ok&&has(0)&&has(1)&&has(2)&&has(3)?12.6:null}
+}
+function renderKit(note){
+ const select=$('loadType'),R=[2,1.4,6][select.selectedIndex],ok=!$('linkF').selectedIndex
+ const {closed,current,voltage,loss}=solveKit(wires,feed,signalOn,ok,+$('res').value,R)
+ const fmt=v=>v==null?'—':v.toFixed(2).replace('.',',')
+ $('supply').classList.toggle('on',feed);$('signal').classList.toggle('on',signalOn)
+ $('count').textContent=wires.length+' / 6 проводов'
+ $('volts').textContent=fmt(voltage)+' В';$('amps').textContent=fmt(current)+' А'
+ $('drop').textContent=fmt(loss)+' В';$('watts').textContent=fmt(current*voltage)+' Вт'
+ $('running').textContent=current?'● Есть ток':'○ Нет тока'
+ $('contact').textContent=closed?'K2 · замкнуто':'K2 · разомкнуто'
+ $('hint').textContent=note||(first>=0?'Выбран '+pins[first][2]+'. Нажми вторую клемму.':wires.length<6?'Соедини две клеммы касаниями. Выбери начало и конец провода.':!ok?'F5 разомкнул силовую цепь.':!closed?'Проверь зажигание и команду ЭБУ.':'Цепь собрана. Измени сопротивление контактов K2.')
+ const path=(d,c='#98adbf')=>'<path d="'+d+'" stroke="'+c+'"/>'
+ const text=(x,y,t)=>'<text x="'+x+'" y="'+y+'">'+t+'</text>'
+ let s=path('M120 75H139v-11h44v22h-44V75M183 75H202')+(ok?path('M139 75H183'):'')+text(161,116,'F5 · 15 A')
+ s+=path(closed?'M282 75H375':'M282 75L365 44')+text(330,116,'K2')
+ s+=path('M282 240H302v-14h53v28h-53v-14M355 240H375M465 144V163M465 211V230M465 306V320m-15 0h30m-25 7h20')
+ s+='<circle cx="465" cy="187" r="24" fill="'+(current?'#187960':'#162330')+'" stroke="#b2c9dc" stroke-width="3"/>'+text(465,193,select.selectedIndex===2?'×':'M')+text(330,189,select.options[select.selectedIndex].text+' · '+R+' Ω')+text(145,275,'Управление K2')
+ const lines=['M40 75H120','M202 75H282','M375 75H465V144','M465 230V306','M40 240H282','M375 240V306']
+ wires.forEach(i=>s+=path(lines[i],(i<4?current:closed)?i===3||i===5?'#5fbaff':'#ffd064':'#8496ae'))
+ pins.forEach(([x,y,label],i)=>{
+ let col=first===i?'#ffbf52':wires.includes(i>>1)?'#54e4bf':'#eef7ff'
+ s+='<g class="terminal" onclick="joinPin('+i+')"><circle cx="'+x+'" cy="'+y+'" r="26" fill="transparent"/><circle cx="'+x+'" cy="'+y+'" r="11" fill="#152230" stroke="'+col+'" stroke-width="4"/>'+text(i>=5&&i<=7?410:i===11?325:x,i<=4||i===8||i===9||i===10?y-27:y+6,label)+'</g>'
+ })
+ $('kit').innerHTML=s
+}
+
+let engine=0,starterTimer=0,ready=false,frontZ=8
+const contacts=[
+ [.888,.427,'+'],null,null,null,null,[.766,.435,'−'],null,null,null,null
+]
+function stopMotor(){
+ clearTimeout(starterTimer);engine=0;$('launch').textContent=''
+ if(ready)$('gas').value=0
+}
+function setKey(n){
+ cancelLift()
+ endMove()
+ if(n===0)commands.clear()
+ if(n===2&&engine||n===1&&engine===2)return
+ stopMotor();ign=n!==0
+ $('msg').textContent=''
+ $('notice').textContent=''
+ if(n===2&&!canCrank()){draw();$('launch').textContent='Стартер не вращается. Проверь цепь запуска.';return}
+ if(n===2){
+  engine=1
+  starterTimer=setTimeout(()=>{
+   engine=ign&&canRun(model().I)?2:0
+   draw()
+   if(!engine)$('launch').textContent='Запуск не удался. Проверь подачу топлива и зажигание.'
+  },1100)
+ }
+ draw()
+}
+function speed(stage,gas){return stage===1?240:stage===2?820+Math.round(gas*51.8):0}
+function dashboard(I){
+ if(!ready)return
+ renderEngine()
+ if(!ign||engine===2&&!canRun(I))stopMotor()
+ if(canRun(I)&&canCrank())$('launch').textContent=''
+ const r=speed(engine,+$('gas').value)
+ $('turnKey').className=!ign?'off':engine===1?'starting':''
+ $('lampShade').hidden=ign&&engine!==2
+ $('needle').style.transform='rotate('+(-110+r/8000*220)+'deg)'
+ $('rpm').textContent=r;$('carRpm').textContent=r+' об/мин'
+ $('motorState').textContent=['Двигатель заглушён','Стартер…',firing()<4?'Пропуски зажигания':'Двигатель запущен'][engine]
+ $('pedal').textContent=$('gas').value+' %';$('gas').disabled=engine!==2
+ ;['offKey','key','crank'].forEach((el,i)=>$(el).classList.toggle('active',i===(engine===1?2:+ign)))
+ $('hot').selectedIndex=$('pos').selectedIndex;$('cold').selectedIndex=$('neg').selectedIndex
+ paint66()
+ layoutDevices()
+}
+function instrument(id){
+ let el=$(id);$('mini'+id).hidden=true;el.hidden=!el.hidden
+ $('rack').hidden=true
+ el.style.zIndex=++frontZ
+ paint66();layoutDevices()
+ if(id==='meter'&&!el.hidden){
+  spots=false;view()
+  $('desc').textContent='На АКБ доступны + и −. Открой блок реле для доступа к контрольным точкам. Контакты насоса X1 доступны в списке щупов.'
+ }
+}
+function pinSelect(which,k){probe=which;pick(k)}
+function jumper(){
+ if(!ready||$('car').hidden)return
+ const scene=$('scene'),meter=$('meter'),w=scene.clientWidth,h=scene.clientHeight
+ $('vlead').classList.toggle('chosen',probe===0);$('clead').classList.toggle('chosen',probe===1)
+ const wires=[]
+ const nodes=[$('pos').selectedIndex,$('neg').selectedIndex]
+ contacts.forEach((v,i)=>{
+  if(!v)return
+  const world=$('world'),el=$('pt'+i),x=world.getBoundingClientRect().left-scene.getBoundingClientRect().left+(tx+v[0]*scale)*world.clientWidth,y=world.getBoundingClientRect().top-scene.getBoundingClientRect().top+(ty+v[1]*scale)*world.clientHeight
+  el.hidden=meter.hidden||i!==0&&i!==5&&scale<2.5
+  if(el.hidden)return
+  const dx=el.offsetWidth/2+1,dy=el.offsetHeight/2+1
+  el.hidden=x<dx||x>w-dx||y<dy||y>h-dy||x-dx<$('picker').offsetWidth&&y-dy<$('picker').offsetHeight||x+dx>w-$('scene').querySelector('.z').offsetWidth&&y-dy<3*$('scene').querySelector('.z').offsetHeight
+  if(el.hidden)return
+  el.style.left=x+'px';el.style.top=y+'px'
+  el.style.background=nodes[0]===i?'#ce2921':nodes[1]===i?'#070a0e':'#254257'
+  nodes.forEach((node,j)=>{
+   if(node!==i||meter.parentNode!==scene)return
+   const rect=$('meterView').getBoundingClientRect(),root=scene.getBoundingClientRect()
+   const x0=rect.left-root.left+rect.width*(j?.60:.20+mm.j*.2),y0=rect.bottom-root.top-3
+   const bow=Math.min(h-6,Math.max(y0,y)+w*.09)
+   const d='M'+x0+' '+y0+' C '+x0+' '+bow+' '+(x-60)+' '+bow+' '+x+' '+y
+   wires.push('<path d="'+d+'" stroke="#8c96a0" style="stroke-width:6"/><path d="'+d+'" stroke="'+(j?'#101318':'#f13c35')+'"/>')
+  })
+ })
+ if(inline&&!meter.hidden)nodes.forEach((n,j)=>{
+  const id=pinOwner[n]
+  if(!id||blockedPin(n))return
+  const root=scene.getBoundingClientRect(),r=$('cell'+id).getBoundingClientRect(),m=$('meterView').getBoundingClientRect()
+  const [u,v]=parts[id].amp?[[.4,.5],[.9,.5]][fusePins[id].indexOf(n)]:[[.5,.27],[.30,.5],[.70,.5],[.5,.74]][relayPins[id].indexOf(n)]
+  const x=r.left-root.left+r.width*u,y=r.top-root.top+r.height*v,a=m.left-root.left+m.width*(j?.60:.20+mm.j*.2),b=m.bottom-root.top-3
+  const color=j?'#15171a':'#e32c22'
+  wires.push('<path d="M'+a+' '+b+' Q '+a+' '+(b+60)+' '+(x-28)+' '+(y+32)+'" stroke="'+color+'"/><path stroke="'+color+'" style="stroke-width:8" d="M'+(x-28)+' '+(y+32)+'l18 -20"/><path stroke="#eee" style="stroke-width:2" d="M'+x+' '+y+'l-10 12"/>')
+ })
+ $('leads').innerHTML=wires.join('')
+}
+const positions=new Map()
+function bound(n){return Math.min(1,Math.max(0,n))}
+function freeHeight(){return $('scene').clientHeight-(inline?$('tray').offsetHeight+4:0)-(servicing()?$('service').offsetHeight+4:0)}
+function panelRoom(el){
+ const s=$('scene'),r=el.getBoundingClientRect()
+ return [Math.max(0,s.clientWidth-r.width),Math.max(0,freeHeight()-r.height)]
+}
+function locate(el,x,y){
+ const [w,h]=panelRoom(el)
+ const safeLeft=$('picker').offsetLeft,safeRight=parseFloat(getComputedStyle($('scene').querySelector('.z')).right)||0
+ el.style.left=Math.min(w,Math.max(safeLeft,Math.min(w-safeRight,bound(x)*w)))+'px'
+ const button=$('picker')
+ const minY=bound(x)*w<button.offsetLeft+button.offsetWidth?button.offsetTop+button.offsetHeight+2:0
+ el.style.top=Math.min(h,Math.max(minY,bound(y)*h))+'px'
+ el.style.bottom='auto'
+}
+function layoutDevices(){
+ if(!ready||$('car').hidden)return
+ const s=$('scene')
+ for(const el of [$('meter'),$('dash')]){
+  if(el.hidden)continue
+  const margin=$('picker').offsetTop+$('picker').offsetHeight+4
+  const factor=Math.min(sizes.get(el)||1,(freeHeight()-8-margin)/el.offsetHeight,(s.clientWidth-8)/el.offsetWidth)
+  el.style.transform='scale('+factor+')'
+  const portrait=s.clientHeight>s.clientWidth
+  const left=!portrait&&!$('meter').hidden?($('meter').getBoundingClientRect().width+14)/Math.max(1,panelRoom(el)[0]):.01
+  const pos=positions.get(el)|| (el.id==='dash'?[left,.99]:portrait?[.98,.98]:[.02,.99])
+  locate(el,...pos)
+ }
+ jumper()
+}
+const sizes=new Map()
+function savePanel(el){
+ try{localStorage.setItem('autolab.v1.'+el.id,JSON.stringify([sizes.get(el)||1,positions.get(el)]))}catch{}
+}
+function fold(id){
+ const el=$(id)
+ el.hidden=!el.hidden
+ $('mini'+id).hidden=!el.hidden
+ if(!el.hidden)el.style.zIndex=++frontZ
+ paint66();layoutDevices()
+}
+function dragPanel(el){
+ const pts=new Map()
+ let anchor,lastTap=null,multi=false
+ try{
+  const [size,pos]=JSON.parse(localStorage.getItem('autolab.v1.'+el.id))
+  if(Number.isFinite(size))sizes.set(el,Math.max(.8,Math.min(1.7,size)))
+  if(Array.isArray(pos)&&pos.length===2&&pos.every(Number.isFinite))positions.set(el,pos.map(bound))
+ }catch{}
+ function sample(){
+  const [a,b=a]=pts.values()
+  return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}
+ }
+ function begin(){
+  const p=sample(),r=el.getBoundingClientRect()
+  anchor={...p,rx:(p.x-r.left)/r.width,ry:(p.y-r.top)/r.height,size:sizes.get(el)||1,time:performance.now(),moved:false}
+ }
+ el.addEventListener('pointerdown',e=>{
+  if(e.button!==0||pts.size>=2)return
+  el.style.zIndex=++frontZ
+  if(e.target.closest('button,input,select,label,option'))return
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY})
+  if(pts.size===2){multi=true;lastTap=null}
+  begin();anchor.control=e.composedPath()[0].closest('.legend');el.setPointerCapture(e.pointerId);el.classList.add('carrying')
+ })
+ el.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId))return
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY})
+  const p=sample()
+  if(!anchor.moved&&pts.size===1&&Math.hypot(p.x-anchor.x,p.y-anchor.y)<4)return
+  anchor.moved=true
+  if(pts.size===2&&anchor.d){
+   sizes.set(el,Math.min(1.7,Math.max(.8,anchor.size*p.d/anchor.d)))
+   layoutDevices()
+  }
+  const r=$('scene').getBoundingClientRect(),box=el.getBoundingClientRect(),[w,h]=panelRoom(el)
+  const pos=[bound((p.x-r.left-anchor.rx*box.width)/(w||1)),bound((p.y-r.top-anchor.ry*box.height)/(h||1))]
+  positions.set(el,pos);locate(el,...pos);jumper()
+ })
+ function stop(){pts.clear();multi=false;el.classList.remove('carrying')}
+ function end(e){
+  if(!pts.delete(e.pointerId))return
+  if(pts.size){begin();return}
+  const now=performance.now()
+  if(!multi&&!anchor.moved&&e.type==='pointerup'&&now-anchor.time<300){
+   if(lastTap&&now-lastTap.time<380&&Math.hypot(anchor.x-lastTap.x,anchor.y-lastTap.y)<30){
+    sizes.delete(el);layoutDevices();lastTap=null
+   }else {lastTap={...anchor,time:now};anchor.control?.click()}
+  }else lastTap=null
+  stop();savePanel(el)
+ }
+ for(const event of ['lostpointercapture','pointerup','pointercancel'])el.addEventListener(event,end)
+ for(const event of ['resize','blur','pagehide'])window.addEventListener(event,stop)
+}
+function setupCabin(){
+ for(let [which,id] of ['hot','cold'].entries()){
+  names.forEach(n=>$(id).add(new Option(n)))
+ }
+ contacts.forEach((v,i)=>{
+  if(!v)return
+  let el=document.createElement('button');el.className='point';el.id='pt'+i;el.textContent=v[2];el.title=names[i]
+  el.onclick=()=>pick(i);$('scene').append(el)
+ })
+ for(const id of ['dash','meter']){
+  dragPanel($(id))
+ }
+ buildMeter();ready=true;layoutDevices();draw()
+ const refresh=()=>{if(!$('car').hidden){if(inline)focusBlock();else view()}}
+ addEventListener('resize',refresh)
+ if(window.ResizeObserver)new ResizeObserver(refresh).observe($('scene'))
+}
+
+start()
+if(document.createElement)mount()
+try{
+const gdEngine=new Engine({canvas:$('gd'),canvasResizePolicy:0,executable:'lab',focusCanvas:false,ensureCrossOriginIsolationHeaders:false,persistentPaths:[],onProgress:(a,b)=>{if(b)$('bootText').textContent='Godot · '+Math.round(100*a/b)+'%'}})
+gdEngine.startGame().catch(bootError)
+}catch(e){bootError(e)}
+</script></html>
