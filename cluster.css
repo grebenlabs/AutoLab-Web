@@ -36,3 +36,111 @@
 #liveState:before{content:"";display:inline-block;width:.63cqw;height:.63cqw;background:#888;border-radius:100%;margin-right:.5cqw}
 #livePanel[data-stage="1"] #liveState:before{background:#ffb236}
 #livePanel[data-stage="2"] #liveState:before{background:#65de9a}
+#car #scene #photo .piece,#car #scene #photo .piece.well{background:none;box-shadow:none}
+#car #scene #photo .wire,#car #scene #photo .piece:before{display:none}
+#car #scene #angle{position:absolute;right:8px;top:calc(45% - 46px);width:40px;height:40px;padding:0;border:1px solid #67686c;color:#ffbe43;font:bold 16px Arial;z-index:6;background:linear-gradient(#303136,#101115)}
+#pocket .coilIcon{width:24px;height:20px;clip-path:none;position:relative;margin:0 10px 20px;border:2px solid #636772;border-radius:4px;background:linear-gradient(125deg,#4e555e,#171b21);box-shadow:0 1px 3px #000}
+#pocket .coilIcon:after{content:"";position:absolute;top:100%;left:25%;width:50%;height:21px;border-radius:1px 1px 4px 4px;background:linear-gradient(90deg,#090b10,#747883,#1f2226 80%);border-top:3px solid #111}
+#pocket .coilIcon:before{content:"MPI";font:8px Arial;color:#ddd}
+/* Godot renders the installed components. DOM buttons handle probes and dragging. */
+#car #scene #box :is(.casebox,#fuselane,#relaylane,[data-seat]){
+ background:transparent;border:0;box-shadow:none
+}
+#car #scene #box [data-seat]>*{visibility:hidden}
+#car #scene #box [data-seat]:hover{outline:2px solid #fff9}
+#car #scene #box .picked{outline:3px solid #ffb539;border-radius:8%}
+#car #scene #box .related,#car #scene #box .empty.picked{outline:2px solid #5ae6c5}
+#car #scene:has(#box:not([hidden])) :is(#dash,#angle){visibility:hidden}
+#box .fuseView{width:100%;height:100%;max-width:none;min-width:0;display:block;pointer-events:none}
+#box #fusePreview{position:fixed;left:1.4vw;bottom:94px;z-index:11;width:clamp(146px,18vw,232px);background:linear-gradient(145deg,#282d34,#101318);border:1px solid #73777b;border-radius:14px;box-shadow:0 10px 24px #0009;text-align:center;padding:10px 12px 14px;pointer-events:auto;font:600 16px Arial;color:#fff}
+#box #fusePreview[hidden]{display:none}
+#box #fusePreview header{display:flex;justify-content:space-between;align-items:center;background:none;padding:0 0 6px;border-bottom:1px solid #ffffff30;color:#fff}
+#box #fusePreview header button{display:block;position:static;padding:0;width:26px;height:26px;font:20px Arial;border:0;background:#ffffff16;color:white}
+#box #fusePreview svg{height:min(19vh,154px);margin:8px 0}
+#box #fusePreview strong{font:700 18px Arial}
+#box #fusePreview small{display:block;font:12px Arial;color:#d0d5da;margin-top:3px}
+#box #ghost:has(.fuseView){width:112px;height:88px;background:transparent!important;filter:drop-shadow(3px 6px 6px #000b)}
+#box #items button:has(.fuseView){background:#111821}
+@media(orientation:portrait),(max-height:500px){
+ #box #fusePreview{bottom:82px;width:144px;font-size:13px;padding:6px}
+ #box #fusePreview svg{height:68px;margin:3px auto}
+ #box #fusePreview strong{font-size:14px}
+}
+@media(orientation:portrait){#box #fusePreview{bottom:144px}}
+/* The electrical workbench mirrors the physical block without paginating sockets. */
+body>#box .casebox{background:linear-gradient(140deg,#282c32,#08090b);aspect-ratio:1.55;border:4px ridge #555a62;border-radius:4%;box-shadow:inset 0 0 0 5px #0e1114}
+body>#box #fuselane{inset:7% 44% 15% 3%;grid-auto-flow:column;grid-template-columns:repeat(3,1fr);gap:3% 2%}
+body>#box #relaylane{inset:7% 3% 15% 58%;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);gap:5% 4%}
+body>#box [data-seat] i{font-size:2.35cqw;width:31%}
+body>#box .casebox .blade{width:68%;height:84%}
+body>#box .casebox .blade em{font-size:2.65cqw}
+body>#box .casebox #relaylane em{font-size:5.2cqw}
+body>#box .casebox #notice{font-size:clamp(10px,2.4cqw,14px);padding:3px}
+body>#box #fusePreview{position:relative;inset:auto;display:flex;align-items:center;width:100%;margin:6px auto;gap:12px;padding:4px 10px;justify-content:center;flex-wrap:wrap}
+body>#box #fusePreview svg{width:94px;height:76px;margin:0}
+body>#box #fusePreview header{gap:10px;border:none;padding:0}
+body>#box #fusePreview[hidden]{display:none}
+@media(orientation:portrait){
+ #car #scene:has(#box:not([hidden])) #picker{top:calc(56.28cqw + 46px);height:34px}
+ #car #scene #box #fusePreview{left:50%;transform:translateX(-50%);bottom:clamp(147px,21dvh,210px);width:min(54vw,208px)}
+ #car #scene #box #fusePreview svg{height:clamp(62px,calc(100dvh - 56.28vw - 407px),145px)}
+}
+@media(orientation:landscape) and (min-height:520px){
+ #car:not(.servicing) #scene #picker{left:max(8px,env(safe-area-inset-left));top:8px;width:clamp(148px,13.4%,195px);height:40px;border-radius:10px;font:600 clamp(13px,1.12cqw,17px) Arial;box-shadow:inset 0 1px 2px #ffffff42,0 3px 7px #0008}
+ #car #scene .z,#car #scene #angle{right:10px;color:#ddd;box-shadow:inset 0 1px 2px #ffffff42,0 2px 6px #0007}
+ #car #scene .z:nth-of-type(3){top:30%!important;font-size:23px}
+ #car #scene .z:nth-of-type(4){top:calc(30% + 40px)!important;font-size:23px}
+ #car #scene .z:nth-of-type(5){top:calc(30% + 86px)!important;font-size:15px}
+ #car #scene #angle{top:calc(30% + 132px);color:#ffc469}
+}
+/* All seats share the 254 × 184 coordinate system of the 3D assembly. */
+#box .casebox :is(#fuselane,#relaylane),#car #scene #box .casebox :is(#fuselane,#relaylane){
+ display:contents
+}
+#box .casebox #fuselane [data-seat],#box .casebox #relaylane [data-seat],#car #scene #box .casebox [data-seat]{
+ position:absolute;overflow:visible;justify-content:center;align-items:center;padding:0;border:none
+}
+#box .casebox [data-seat]>*{pointer-events:none}
+#box #wireBank{position:absolute;inset:61% 0 23%;pointer-events:none}
+#car #scene #box #wireBank .strand,#box #wireBank .strand{position:absolute;top:0;width:3.54%;height:100%;padding:0;pointer-events:auto;background:none;border:0;cursor:crosshair;box-shadow:none}
+#box #wireBank .strand:hover,#box #wireBank .strand.traced{outline:2px solid #fff;z-index:2;filter:brightness(1.4)}
+#box #wireBank .strand.traced:after{content:'';position:absolute;inset:-8% 18%;background:var(--wire);border-radius:8px;box-shadow:0 0 9px var(--wire)}
+body>#box .casebox{aspect-ratio:254/184;border-radius:4%;background:linear-gradient(150deg,#14161a,#090a0d 60%,#191b1f)}
+body>#box #wireBank{background:#050608;box-shadow:inset 0 5px 7px #000,inset 0 -7px 0 #35383c}
+body>#box #wireBank .strand:before{content:'';position:absolute;inset:0 20% 12%;background:linear-gradient(90deg,#0009,#fff4 38%,#0001 65%,#0009),var(--wire);border-radius:0 0 5px 5px;transform:skewX(-4deg)}
+body>#box .casebox [data-seat]:before{content:attr(data-seat);position:absolute;right:104%;font:500 3cqw Arial;color:#eee}
+body>#box .casebox #fuselane [data-seat]:nth-child(n+13):before{left:104%;right:auto}
+body>#box .casebox #relaylane [data-seat]:before{top:-29%;left:0;right:0;font:600 2.8cqw Arial}
+body>#box .casebox .resin{font:600 3.65cqw monospace;background:linear-gradient(#fff4,transparent 25%,#0002 70%,#0005),var(--resin);width:94%;height:80%;color:white;text-shadow:0 1px 3px #000;border-radius:3px}
+body>#box .resin:before,body>#box .resin:after{content:'';position:absolute;top:43%;width:9%;height:16%;background:#c9c5b7;box-shadow:0 1px 3px #000}
+body>#box .resin:before{left:11%}body>#box .resin:after{right:11%}
+body>#box .cube{display:grid;place-items:center;width:92%;height:94%;font:600 2.4cqw Arial;border-radius:6%;color:#545346;background:linear-gradient(145deg,#d9d6b9,#99967b);box-shadow:inset 0 2px 3px #fff4,inset 0 -4px 3px #0005}
+body>#box .casebox #notice{bottom:42%;max-width:90%;pointer-events:none;z-index:3}
+#box #wiring{color:#f3f5f7;background:linear-gradient(135deg,#252931,#111418);border:1px solid #676b71;border-radius:13px;font:14px Arial;padding:12px;box-shadow:0 8px 18px #0008;pointer-events:auto}
+#box #wiring[hidden]{display:none}
+#box #wiring .wireTitle{font-weight:bold;font-size:16px}
+#box #wiring small{font:12px Arial;color:#b5c2ce;display:block;margin:2px 0}
+#car #scene #box #wiring button,#box #wiring button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid #ffffff20;border-radius:0;box-shadow:none;padding:7px 0 4px;font:14px Arial;color:#eee}
+#box #wiring i{display:block;width:8px;height:26px;border-radius:4px;background:linear-gradient(90deg,#0004,#fff4,#0003),var(--wire)}
+#box #wiring button b{font:bold 14px monospace;color:#fff}
+#box #wiring button[aria-pressed=true] span{color:var(--wire);font-weight:bold}
+#scene #box #wiring{position:absolute;left:1.5%;bottom:16%;width:clamp(170px,18%,230px);z-index:2}
+body>#box #wiring{display:grid;grid-template-columns:repeat(4,1fr);margin:5px 0;gap:4px}
+body>#box #wiring>.wireTitle,body>#box #wiring>small{grid-column:span 2}
+@media(orientation:portrait){
+ #scene #box #wiring{top:calc(56.28cqw + 88px);bottom:auto;left:3%;width:79%;display:grid;grid-template-columns:1fr 1fr;padding:7px}
+ #scene #box #wiring[hidden]{display:none}
+ #scene #box #wiring>small{display:none}
+ #scene #box #wiring .wireTitle{grid-column:span 2;font-size:14px}
+ body>#box #wiring{grid-template-columns:1fr 1fr}
+}
+@media(orientation:landscape) and (max-height:530px){
+ #scene #box #wiring{bottom:80px;padding:7px;width:160px}
+ #car #scene #box #wiring button{font-size:12px;padding:3px;gap:6px}
+ #scene #box #wiring small{font-size:10px}
+}
+@media(orientation:landscape) and (min-height:520px){#car #scene #dash{width:min(22%,368px)}}
+#box #relaylane [data-mark]::after{
+ content:"";position:absolute;left:var(--pinleft);top:var(--pintop);transform:translate(-50%,-50%);
+ width:31%;height:34%;border-radius:50%;border:1px solid white;box-shadow:0 0 0 2px var(--lead),0 0 9px var(--lead);pointer-events:none
+}

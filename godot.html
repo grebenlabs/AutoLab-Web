@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><meta charset=utf-8><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>AutoLab • GrebenLabs</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0c141d;color:#eef6ff;font:15px system-ui;--mint:#54e4bf}header,nav,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:16px 3%;background:#16222e;border-bottom:1px solid #354556}strong{font:bold italic 28px Arial}b,strong span{color:var(--mint)}small{display:block;color:#a8bed0;font-size:12px}main{max-width:1320px;margin:auto;padding:2vw}button,select{font:inherit;background:#203243;border:1px solid #405367;color:inherit;padding:10px;border-radius:9px;cursor:pointer}button:hover,select:hover{border-color:var(--mint)}.on{background:var(--mint);color:#082923;font-weight:bold}nav{margin:14px 0}.right{margin-left:auto}article{display:grid;grid-template-columns:1fr 284px;gap:14px}section,aside{background:#152230;border:1px solid #314151;border-radius:14px;min-width:0;padding:16px}section{background:radial-gradient(#344657 1px,transparent 1px) 0 0/19px 19px,#111c28}svg{width:100%;display:block}svg text{text-anchor:middle;fill:#d7e5ef;font:16px system-ui}svg path{fill:none;stroke-width:3}g{cursor:pointer}g:hover circle{stroke:white;stroke-width:5}aside{background:linear-gradient(140deg,#334253,#17232f);border:4px solid #d88d38}output{display:block;background:#ccddc8;color:#152523;font:bold 37px monospace;text-align:right;padding:10px;border-radius:6px;margin:12px 0;box-shadow:inset 0 3px 6px #0005}aside select{width:100%;margin:5px 0 12px}footer{margin-top:14px}#tools{margin-top:14px;line-height:2}label{display:inline-block;margin-right:16px;cursor:pointer}input{accent-color:#42d7af}#msg{color:#ffd697;margin-top:12px}h3{margin:0 0 10px}p{line-height:1.55} @media(max-width:950px){article{grid-template-columns:1fr 211px}body{font-size:13px}aside,section{padding:9px}output{font-size:26px}button,select{padding:8px}header{padding:9px}}@media(max-width:670px){article{display:block}aside{margin-top:10px}section{overflow:auto}svg{min-width:575px}}
+*{box-sizing:border-box}body{margin:0;background:#0c141d;color:#eef6ff;font:15px system-ui;--mint:#54e4bf}header,nav,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:16px 3%;background:#16222e;border-bottom:1px solid #354556}strong{font:bold italic 28px Arial}b,strong span{color:var(--mint)}small{display:block;color:#a8bed0;font-size:12px}main{max-width:1320px;margin:auto;padding:2vw}button,select{font:inherit;background:#203243;border:1px solid #405367;color:inherit;padding:10px;border-radius:9px;cursor:pointer}button:hover,select:hover{border-color:var(--mint)}.on{background:var(--mint);color:#082923;font-weight:bold}nav{margin:14px 0}.right{margin-left:auto}article{display:grid;grid-template-columns:1fr 284px;gap:14px}section,aside{background:#152230;border:1px solid #314151;border-radius:14px;min-width:0;padding:16px}section{background:radial-gradient(#344657 1px,transparent 1px) 0 0/19px 19px,#111c28}svg{width:100%;display:block}svg text{text-anchor:middle;fill:#d7e5ef;font:16px system-ui}svg:not(.fuseView) path{fill:none;stroke-width:3}g{cursor:pointer}g:hover circle{stroke:white;stroke-width:5}aside{background:linear-gradient(140deg,#334253,#17232f);border:4px solid #d88d38}output{display:block;background:#ccddc8;color:#152523;font:bold 37px monospace;text-align:right;padding:10px;border-radius:6px;margin:12px 0;box-shadow:inset 0 3px 6px #0005}aside select{width:100%;margin:5px 0 12px}footer{margin-top:14px}#tools{margin-top:14px;line-height:2}label{display:inline-block;margin-right:16px;cursor:pointer}input{accent-color:#42d7af}#msg{color:#ffd697;margin-top:12px}h3{margin:0 0 10px}p{line-height:1.55} @media(max-width:950px){article{grid-template-columns:1fr 211px}body{font-size:13px}aside,section{padding:9px}output{font-size:26px}button,select{padding:8px}header{padding:9px}}@media(max-width:670px){article{display:block}aside{margin-top:10px}section{overflow:auto}svg{min-width:575px}}
 [hidden]{display:none!important}
 body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 header{padding:9px 3%;gap:8px}header strong{font-size:23px}
@@ -203,7 +203,7 @@ body:has(#box:not([hidden])) header{display:none}
 #box .empty.picked{box-shadow:inset 0 0 12px #00ffd5}
 #box .picked{outline-offset:0}
 #box .casebox #relaylane em{background:linear-gradient(130deg,#414247,#303138);box-shadow:0 0 8px 5px #36373c}
-#car.servicing :is(#coilZoom,.device,#picker,.z,.point,.spot,#leads,#mobile,#strip,#readouts,#launch,#desc){display:none!important}
+#car.servicing :is(#coilZoom,.device,#angle,#picker,.z,.point,.spot,#leads,#mobile,#strip,#readouts,#launch,#desc){display:none!important}
 #service,#serviceNav{display:none}
 #car.servicing :is(#service,#serviceNav){display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px auto;padding:0 8px;max-width:980px}
 #car.servicing #scene{margin:auto;width:min(100%,980px,133dvh);max-height:none;aspect-ratio:590/400}
@@ -217,7 +217,7 @@ body:has(#box:not([hidden])) header{display:none}
 .piece.well.filled:before{content:'';position:absolute;inset:25%;border-radius:50%;background:radial-gradient(#cbcbd0 10%,#343436 14%,#faf8eb 20% 39%,#86868e 44%,#19191e 55%,#b5b4b1 61%,#757372 68%)}
 #photo .wire{position:absolute;top:41.12%;width:2.99%;height:8.5%;pointer-events:none}
 #photo .wire svg{min-width:0;overflow:hidden}#photo .wire>svg{overflow:visible}
-#scene #photo .piece[data-type=connector]{background:url(bay.png) var(--x) 42.95%/4180% 2352%;border-radius:16%;z-index:2}
+#scene #photo .piece[data-type=connector]{background:none;border-radius:16%;z-index:2}
 #scene #photo .piece.detached{box-shadow:1px 3px 4px #000b}
 #scene #photo .piece.unlocked{outline:2px solid #50f6d3;z-index:3}
 #scene #photo .piece.unlocked:after{content:'';position:absolute;inset:23% 32% 40%;border-radius:2px;background:#ffe69d99}
@@ -226,7 +226,7 @@ body:has(#box:not([hidden])) header{display:none}
 #pocket{display:flex;align-items:center;gap:9px;overflow:auto;min-height:74px;width:100%;background:linear-gradient(#232a31,#101318);border:3px ridge #555e68;border-radius:13px;padding:5px 10px;color:#b1bfcb}
 #pocket button,#engineGhost{flex:none;padding:4px 9px;display:grid;place-items:center;gap:2px;font-size:12px;touch-action:none;user-select:none;-webkit-touch-callout:none}
 #engineGhost{position:fixed;pointer-events:none;z-index:20000;background:#111b;border-radius:8px}
-.coilIcon{width:42px;height:40px;background:url(bay.png) 36% 37.2%/2200% auto;clip-path:polygon(9% 22%,30% 20%,37% 3%,90% 3%,99% 26%,98% 90%,30% 90%,25% 79%,4% 72%)}
+.coilIcon{width:42px;height:40px;background:linear-gradient(90deg,#121419,#626976,#11141a);clip-path:polygon(9% 22%,30% 20%,37% 3%,90% 3%,99% 26%,98% 90%,30% 90%,25% 79%,4% 72%)}
 .plugIcon{height:40px;width:15px;clip-path:polygon(35% 0,65% 0,65% 10%,82% 10%,82% 50%,100% 50%,100% 64%,84% 64%,84% 96%,63% 100%,21% 96%,21% 64%,0 64%,0 50%,20% 50%,20% 10%,35% 10%);background:linear-gradient(90deg,#4446,transparent,#0007),linear-gradient(#888 10%,ivory 10% 50%,#888 50%,#fff 60%,transparent 65%),repeating-linear-gradient(#bebebe 0 2px,#666 2px 4px)}
 #svcNote{flex:1;min-width:125px;font-size:14px}
 #svcAction{background:var(--mint);color:#091a17;font-weight:bold}
@@ -291,7 +291,7 @@ body:has(#car.servicing:not([hidden])) header{display:none}
 #mobile #keyRow{display:grid;gap:8px;padding:8px}
 #mobile #dash #motorState{margin:4px}
 }
-/* 0.6.6.1_godot — рабочая область автомобиля */
+/* 0.6.6.5_godot — рабочая область автомобиля */
 body{font-family:Arial,sans-serif;background:#080b0f}
 body:has(#car:not([hidden])) header{display:none}
 #car{max-width:none}
@@ -384,7 +384,7 @@ body:has(#rack:not([hidden])){overflow:hidden}
  body:has(#car:not([hidden]):not(.servicing)){padding:0;overflow:hidden}
  #car:not(.servicing) #scene{height:100dvh;width:100%;aspect-ratio:auto}
  #car:not(.servicing) #world{inset:auto;left:50%;top:50%;width:max(100%,177.68dvh);height:auto;aspect-ratio:1672/941;transform:translate(-50%,-50%);overflow:hidden}
- #car:not(.servicing) #scene:before{content:'';position:absolute;inset:-8%;background:url(bay.png) center/cover;filter:blur(16px) brightness(.6);pointer-events:none}
+ #car:not(.servicing) #scene:before{content:'';position:absolute;inset:-8%;background:#10141a;filter:blur(16px) brightness(.6);pointer-events:none}
  #car #scene #picker{left:env(safe-area-inset-left);top:env(safe-area-inset-top)}
  #car #scene .z{right:env(safe-area-inset-right)}
 }
@@ -482,18 +482,18 @@ body:has(#rack:not([hidden])){overflow:hidden}
 .running #photo .piece.unlocked,.running #photo .piece.dest{opacity:.55}
 #boot{position:fixed;inset:0;background:#101820;z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 #boot[hidden]{display:none}#boot a,#rack a{color:#7edbc2;font-size:13px}
-</style><link rel="stylesheet" href="cluster.css?v=0.6.6.1_godot">
-<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.6.6.1_godot</small></header>
+</style><link rel="stylesheet" href="cluster.css?v=0.6.6.5_godot">
+<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.6.6.5_godot</small></header>
 <div id=car>
 <div id=serviceNav><button onclick="leaveEngine()" aria-label="Скрыть лоток">×</button><button id=svcKey onclick="setKey(ign?0:1)"></button></div>
 <div id=scene>
 <div id=world><canvas width="1672" height="941" id=gd></canvas><button id=coilZoom aria-label="Катушки зажигания" onclick="enterEngine()"></button>
-<div id=photo><img src="bay.png" alt="Моторный отсек 1.6 MPI"><div class=mask style="left:0;top:0;width:17.5%;height:8%">AutoLab</div><div class=mask style="left:95%;top:3%;width:5%;height:16%">MPI</div><div class=mask id=livePanel style="left:0;bottom:0;width:21.6%;height:19.5%"><b>AutoLab</b><small>1.6 MPI　 /　 12 V</small><span id=liveState></span></div></div>
+<div id=photo></div>
 </div><svg id=leads></svg><div id=minis><button hidden id=minidash onclick="fold('dash')">↗ Панель</button><button hidden id=minimeter onclick="fold('meter')">↗ V ⎓</button></div>
-<button id=picker aria-expanded=false aria-controls=rack onclick="drawer(true)"><span>☰</span>Инструменты</button>
+<button id=angle onclick="lookX=lookX===0 ? .85:lookX>0?-.85:0;this.textContent=lookX===0?'3D':lookX>0?'↗':'↖';updateScene()" title="Сменить ракурс" aria-label="Сменить ракурс">3D</button><button id=picker aria-expanded=false aria-controls=rack onclick="drawer(true)"><span>☰</span>Инструменты</button>
 <div id=rack hidden role=dialog aria-label="Инструменты">
 <div class=top><strong>Auto<span>Lab</span></strong><button aria-label="Закрыть меню" onclick="drawer(false)">×</button></div>
-<small>Разработано в GrebenLabs · 0.6.6.1_godot</small><a href="./index.html">Классическая версия</a> <a href="godot-license.txt">Godot MIT</a> <a href="godot-copyright.txt">Лицензии</a>
+<small>Разработано в GrebenLabs · 0.6.6.5_godot</small><a href="./index.html">Классическая версия</a> <a href="godot-license.txt">Godot MIT</a> <a href="godot-copyright.txt">Лицензии</a>
 <h4>Приборы</h4><div class=pairs>
 <button id=menuDash onclick="instrument('dash')">Приборная панель</button>
 <button id=menuMeter onclick="instrument('meter')">Мультиметр</button>
@@ -550,8 +550,7 @@ body:has(#rack:not([hidden])){overflow:hidden}
 <div id=lid hidden></div>
 <div class=baygrid>
 <div class=casebox>
-<div id=banks><button onclick="bank(0)">F1–6</button><button onclick="bank(1)">F7–12</button><button onclick="bank(2)">F13–18</button><button onclick="bank(3)" id=moreK></button></div>
-<div id=fuselane></div><div id=relaylane></div>
+<div id=wireBank></div><div id=fuselane></div><div id=relaylane></div>
 <div id=notice role=status></div>
 </div>
 <div id=inspect>
@@ -569,7 +568,7 @@ body:has(#rack:not([hidden])){overflow:hidden}
 </div>
 <svg id=cords></svg>
 </div>
-<div id=tray><div id=card65></div><b id=count></b><div id=items></div></div>
+<aside id=wiring hidden></aside><aside id=fusePreview hidden aria-live="polite"></aside><div id=tray><div id=card65></div><b id=count></b><div id=items></div></div>
 <div id=ghost hidden></div><div id=landing hidden>Отпусти в лоток</div>
 <small id=boxState></small>
 </div>
@@ -596,7 +595,7 @@ body:has(#rack:not([hidden])){overflow:hidden}
 <div id=probe66 hidden></div>
 <dialog id=mDialog><div id=mBig></div><div id=mTools><b>AutoLab · M66</b><p id=mHelp></p><p>Поверните ручку или коснитесь режима. Нажмите на гнездо для подключения провода.</p><p>RANGE — следующий предел. Удерживайте для AUTO.</p>
 <button onclick="range66(true)">AUTO</button> <button id=mSample onclick="mm.freeze=null;mm.sample=(mm.sample+1)%(mm.k===5?3:2);draw()"></button> <button id=mFix onclick="mm.fuses.fill(false);choose66(0)">Заменить защиту</button> <button onclick="$('mDialog').close()">Готово</button></div></dialog>
-<div id=boot><strong>Auto<span>Lab</span></strong><div id=bootText>Загрузка Godot · 0.6.6.1_godot</div><a href="./index.html">Открыть классическую 0.6.6</a></div>
+<div id=boot><strong>Auto<span>Lab</span></strong><div id=bootText>Загрузка Godot · 0.6.6.5_godot</div><a href="./index.html">Открыть классическую 0.6.6</a></div>
 <script src="lab.js"></script><script>
 const $=id=>document.getElementById(id)
 const names=['АКБ +','K2 30','K2 87','X1/1 плюс насоса','X1/2 масса насоса','АКБ − / G1','K2 86','K2 85','F5 вход','F5 выход']
@@ -652,13 +651,6 @@ function leaveEngine(){
  cancelLift();$('car').classList.remove('wrench');view()
 }
 let lookX=0,lookY=0,coolant=24
-$('world').addEventListener('pointermove',e=>{
- const rect=$('world').getBoundingClientRect()
- lookX=(e.clientX-rect.left)/rect.width-.5
- lookY=(e.clientY-rect.top)/rect.height-.5
- updateScene()
-})
-$('world').addEventListener('pointerleave',()=>{lookX=lookY=0;updateScene()})
 function temperature(){
  const value=ign?coolant:50
  $('heat').style.transform='rotate('+((Math.max(50,value)-90)*1.7)+'deg)'
@@ -676,14 +668,76 @@ function updateScene(){
  renderPending=true
  requestAnimationFrame(()=>{
   renderPending=false
+  const drag=lifted?.active?lifted:null
+  const rect=$('world').getBoundingClientRect()
   sendScene(JSON.stringify([tx,ty,scale,cylinders.map((c,i)=>{
    const [x,y]=cablePose[i]||[0,0]
-   return [c.connected&&!x&&!y,c.coil,c.plug,x,y,!!(lifted?.active&&!lifted.back&&lifted.i===i)]
-  }),lookX,lookY,speed(engine,+$("gas").value)]))
+   return [c.connected&&!x&&!y,c.coil,c.plug,x,y,drag?.i===i?[drag.type,(drag.x-rect.left)/rect.width,(drag.y-rect.top)/rect.height]:null]
+  }),lookX,lookY,speed(engine,+$("gas").value),inline,[...removed,...(hold?.moving?[hold.id]:[])],[ign&&sound("F17"),ign&&sound("F18")]]))
  })
 }
 window.replyLab=data=>{reply=JSON.parse(data)}
-window.attachLab=(sync,command)=>{
+const socketPoints=[[.5,.26],[.244,.5],[.756,.5],[.5,.74]]
+let harnessData=null, tracedTerminal=-1
+const functionsByPin=['Питание','Управление','Обмотка +','Выход']
+function buildHarness(){
+ if(!harnessData)return
+ const [pins,rows]=harnessData
+ $('wireBank').replaceChildren()
+ rows.forEach((row,i)=>{
+  const id='K'+(i+1)
+  row.forEach(([color,name],j)=>{
+   const w=document.createElement('button')
+   w.className='strand'
+   w.style.cssText='--wire:#'+color+';left:'+100*(22+42*i-13.5+9*j-4.5)/254+'%'
+   w.dataset.relay=id
+   w.dataset.index=j
+   w.title=id+' · '+pins[j]+' · '+name
+   w.setAttribute('aria-label',w.title)
+   w.onclick=()=>traceWire(id,j)
+   $('wireBank').append(w)
+  })
+ })
+}
+function traceWire(id,j){
+ const next=sel===id&&tracedTerminal===j?-1:j
+ selectPart(id)
+ tracedTerminal=next
+ renderHarness()
+}
+function renderHarness(){
+ if(!harnessData)return
+ const box=$('wiring'),id=parts[sel].amp?parts[sel].via:sel
+ const canShow=id.startsWith('K')&&!lidOpen&&!(removed.has(sel)&&parts[sel].amp)&&(!strict()||id===sel)
+ box.hidden=!canShow
+ for(const cell of $('relaylane').children)cell.removeAttribute('data-mark')
+ if(canShow&&removed.has(id)&&tracedTerminal>=0){
+  const cell=$('cell'+id),[x,y]=socketPoints[tracedTerminal]
+  cell.dataset.mark=harnessData[0][tracedTerminal]
+  cell.style.setProperty('--pinleft',100*x+'%')
+  cell.style.setProperty('--pintop',100*y+'%')
+  cell.style.setProperty('--lead','#'+harnessData[1][+id.slice(1)-1][tracedTerminal][0])
+ }
+ for(const w of $('wireBank').children){
+  w.classList.toggle('traced',canShow&&w.dataset.relay===id&&+w.dataset.index===tracedTerminal)
+ }
+ if(!canShow)return
+ const [pins,rows]=harnessData,row=rows[+id.slice(1)-1]
+ box.innerHTML='<div class="wireTitle">'+id+' · Колодка</div><small>Провода слева направо</small>'+row.map(([color,name],j)=>
+  '<button style="--wire:#'+color+'" aria-pressed="'+(j===tracedTerminal)+'" data-trace="'+j+'"><i></i><b>'+pins[j]+'</b><span>'+name+'<small>'+functionsByPin[j]+'</small></span></button>').join('')
+ box.querySelectorAll('button').forEach(el=>el.onclick=()=>traceWire(id,+el.dataset.trace))
+}
+function placeSeat(el,id){
+ const i=+id.slice(1)-1
+ const fuse=!!parts[id].amp
+ const bank=Math.floor(i/6)
+ const x=fuse?[53,137,201][bank]:22+42*i
+ const y=fuse?(bank?27:12)+15*(i%6):164
+ const w=fuse?52:39,h=fuse?14:33
+ el.style.cssText='left:'+100*(x-w/2)/254+'%;top:'+100*(y-h/2)/184+'%;width:'+100*w/254+'%;height:'+100*h/184+'%'
+}
+window.attachLab=(sync,command,palette)=>{
+ if(palette){harnessData=JSON.parse(palette);buildHarness();renderHarness()}
  sendScene=sync;sendAction=command;updateScene()
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
  document.body.classList.add('running');$('boot').hidden=true
@@ -711,7 +765,7 @@ function renderEngine(){
  cylinders.forEach((v,i)=>{
   const top=$('top'+i),conn=$('conn'+i)
   const state=v.coil?'coil':v.plug?'plug':'empty'
-  if(top.dataset.art!==state){top.dataset.art=state;top.innerHTML=v.coil?'':wellArt(i,v.plug)}
+  if(top.dataset.art!==state){top.dataset.art=state;top.innerHTML=''}
   top.dataset.type=v.coil?'coil':'plug'
   top.className='piece'+(v.coil?'':' well'+(v.plug?' filled':''))+(i===cyl&&task!=='connector'?' focused':'')
   harness(i)
@@ -745,17 +799,6 @@ function harness(i,x,y){
  if(x==null){x=c.connected?0:c.dx;y=c.connected?0:c.dy}
  el.style.transform='translate('+x*2.5+'%,'+y*2.5+'%)'
  cablePose[i]=[x,y];updateScene()
- const layer=$('wire'+i)
- layer.hidden=c.connected&&x===0&&y===0
- if(layer.hidden)return
- const colors=['#ffcb32','#ef3725','#41af5e','#3285db']
- let s='<svg x="0" y="0" width="50" height="70" viewBox="728 391 43 66" preserveAspectRatio="none"><image href="bay.png" width="1672" height="941"/></svg>'
- if(c.coil)s+='<rect x="4" width="42" height="16" rx="4" fill="#141517" stroke="#525259"/>'+[12,21,30,39].map(a=>'<path stroke="#e6bb65" d="M'+a+' 5v7"/>').join('')
- for(const n of [-1,0,1]){
-  const d='M'+(25+x+n*6)+' '+(34+y)+' C'+(25+x+n*7)+' '+(53+y)+' '+(25+n*12)+' 47 '+(25+n*4)+' 73'
-  s+='<path stroke="#141414" style="stroke-width:6" d="'+d+'"/><path stroke="'+(n===0?colors[i]:n<0?'#33343a':'#aa9985')+'" d="'+d+'"/>'
- }
- layer.querySelector('g').innerHTML=s
 }
 function cableEvents(el,i){
  let active=null,block=false
@@ -817,11 +860,6 @@ function initEngine(){
    el.style.cssText='left:'+100*(x-(conn?20:47))/1672+'%;top:'+(conn?41.12:35.55)+'%;width:'+(conn?2.40:4.84)+'%;height:'+(conn?4.25:5.54)+'%;--x:'+100*(x-20)/1632+'%'
    el.onclick=()=>{showTrayOnCar();cyl=i;task=el.dataset.type;if(conn)actEngine(i,task);else renderEngine()}
    if(conn){
-    const layer=document.createElement('div')
-    layer.id='wire'+i;layer.className='wire'
-    layer.style.left=100*(x-25)/1672+'%'
-    layer.innerHTML='<svg viewBox="0 0 50 80"><defs><linearGradient id="metal'+i+'" x2="0" y2="1"><stop stop-color="#87878b"/><stop offset=".47" stop-color="#bfbec0"/><stop offset=".7" stop-color="#d0cbca"/><stop offset="1" stop-color="#969595"/></linearGradient></defs><g/></svg>'
-    $('photo').append(layer)
     cableEvents(el,i)
    }
    $('photo').append(el)
@@ -843,13 +881,11 @@ function initEngine(){
   h.begin=()=>{
    if(lifted!==h)return
    suppress=true
-   if(ign||!back&&cylinders[i].connected){
-    $('svcNote').textContent=ign?'Сначала выключи зажигание.':'Отсоедини разъём катушки.'
+   if(ign||!back&&cylinders[i].connected||back&&type==='plug'&&cylinders[i].coil){
+    $('svcNote').textContent=ign?'Сначала выключи зажигание.':back?'Сначала сними катушку.':'Отсоедини разъём катушки.'
     cancelLift();return
    }
    h.active=true;updateScene()
-   const g=$('engineGhost')
-   g.hidden=false;g.innerHTML=engineIcon(type,i);g.style.left=h.x-28+'px';g.style.top=h.y-60+'px'
    if(back)$('top'+i).classList.add('dest')
    else $('pocket').classList.add('dropOver')
   };h.timer=setTimeout(h.begin,260)
@@ -859,7 +895,7 @@ function initEngine(){
   if(!h||h.pid!==e.pointerId)return
   h.x=e.clientX;h.y=e.clientY
   if(!h.active&&Math.hypot(h.x-h.sx,h.y-h.sy)>12){clearTimeout(h.timer);h.begin()}
-  $('engineGhost').style.left=h.x-28+'px';$('engineGhost').style.top=h.y-60+'px'
+  if(h.active)updateScene()
  })
  wrap.addEventListener('pointerup',e=>{
   const h=lifted
@@ -954,7 +990,7 @@ function endMove(){
  if(!hold)return
  clearTimeout(hold.timer)
  cancelAnimationFrame(frame)
- const h=hold;hold=null
+ const h=hold;hold=null;updateScene()
  if(h.moving||h.pan)muted=h.el
  h.el.classList.remove('lift')
  $('ghost').hidden=$('landing').hidden=true
@@ -984,14 +1020,14 @@ function moveFrame(){
 }
 function beginMove(h){
  if(hold!==h||h.pan)return
- h.moving=true
+ h.moving=true;updateScene()
  if(ign){
   $('notice').textContent='Сначала выключи зажигание.'
   endMove();$('boxIgn').scrollIntoView({block:'nearest'});$('boxIgn').focus({preventScroll:true});return
  }
  h.el.classList.add('lift')
  if(h.loose)for(const id of removed)if(fits(h.id,id))$('cell'+id).classList.add('dropOK')
- $('ghost').innerHTML=loose(origin[h.id])
+ $('ghost').innerHTML=loose(h.id)
  $('ghost').style.background=ink[parts[h.id].amp]||'#39424c'
  $('ghost').hidden=false
  moveFrame()
@@ -1044,21 +1080,40 @@ function setupHandling(){
  document.addEventListener('visibilitychange',endMove)
  document.addEventListener('keydown',e=>{if(e.key==='Escape')endMove()})
 }
-let fuseBank=0,more=false
-function bank(n){
- if(n===3)more=!more
- else fuseBank=n
- renderBox()
-}
 function art(x,y,w,h,style=''){
  return '<svg class="art" style="'+style+'" viewBox="'+[x,y,w,h].join(' ')+'" preserveAspectRatio="none"><image href="bench.webp" width="1920" height="1024"/></svg>'
 }
-function blade(a){
- const alt=a===5||a===30
- return art(950,a===15?650:a===20?580:510,186,60,alt?'filter:hue-rotate('+(a===5?30:140)+'deg)':'')+(alt?'<em style="--c:'+ink[a]+'">'+a+'</em>':'')
+// The seat owns the current defects; origin is just the movable inventory tag.
+function fuseView(id){
+ const broken=defects(id).includes(0),amp=parts[id].amp
+ const link=broken?'M50 72V52Q50 46 56 46H67L72 51M91 46H104Q110 46 110 52V72':'M50 72V52Q50 46 56 46H104Q110 46 110 52V72'
+ const state=broken?'Перегорел':'Цел'
+ return `<svg class="fuseView" viewBox="0 0 160 124" role="img" aria-label="${origin[id]} · ${amp} А · ${state}" xmlns="http://www.w3.org/2000/svg">
+ <g fill="#a5a9ac" stroke="#deded9" stroke-width="1.6">
+ <path d="M37 69H61V114L56 120H42L37 114Z M99 69H123V114L118 120H104L99 114Z"/>
+ </g>
+ <path d="M41 94V113M103 94V113" stroke="#fff" stroke-width="3"/>
+ <path d="M55 92V116M117 92V116" stroke="#767e87" stroke-width="5"/>
+ <path d="M15 12H145L139 80L129 91H31L21 80Z" fill="${ink[amp]}" fill-opacity=".92" stroke="#ffffff70" stroke-width="2"/>
+ <rect x="10" y="6" width="140" height="15" rx="4" fill="${ink[amp]}" stroke="#fff9" stroke-width="2"/>
+ <path d="M17 10H143M26 25L31 76M134 25L129 76" stroke="#ffffff80" stroke-width="3"/>
+ <rect x="35" y="29" width="90" height="52" rx="6" fill="#121921" fill-opacity=".85" stroke="#ffffff90" stroke-width="2"/>
+ <path d="M49 78V67 M111 78V67" stroke="#9cabb7" stroke-width="17"/>
+ ${broken?'<ellipse cx="81" cy="48" rx="20" ry="15" fill="#090807"/><path d="M68 45L72 51M90 46H94" stroke="#c97132" stroke-width="8"/>':''}
+ <path d="${link}" fill="none" stroke="#9c9b95" stroke-width="7" stroke-linejoin="round"/>
+ <path d="${link}" fill="none" stroke="#fff4d8" stroke-width="3.5"/>
+ </svg>`
+}
+function inspectFuse(){
+ const panel=$('fusePreview')
+ const show=removed.has(sel)&&parts[sel].amp&&!lidOpen&&panel.dataset.closed!==sel
+ panel.hidden=!show
+ if(!show){panel.replaceChildren();return}
+ const failed=defects(sel).includes(0)
+ panel.innerHTML='<header>'+origin[sel]+'　'+parts[sel].amp+' А<button aria-label="Закрыть осмотр" onclick="this.parentNode.parentNode.dataset.closed=sel;this.parentNode.parentNode.hidden=true">×</button></header>'+fuseView(sel)+'<strong style="color:'+(failed?'#ff9663':'#69dfbf')+'">'+(failed?'Перегорел':'Цел')+'</strong><small>'+(failed?'Перемычка разорвана':'Перемычка цела')+'</small>'
 }
 function loose(id){
- return parts[id].amp?'<span class="blade" style="width:100%;height:50%;font-size:15px">'+blade(parts[id].amp)+'</span>':art(950,390,154,112)+'<em>'+id+'</em>'
+ return parts[id].amp?fuseView(id):art(950,390,154,112)+'<em>'+origin[id]+'</em>'
 }
 function wireBox(cursor){
  if(inline)return
@@ -1068,7 +1123,7 @@ function wireBox(cursor){
   let n=$(key).selectedIndex,id=pinOwner[n],cell=$('cell'+id)
   const moving=cursor&&cursor.j===j
   if(!moving&&(!cell||!cell.offsetWidth||blockedPin(n)))return ''
-  const [x,y]=moving?[cursor.x-r.left,cursor.y-r.top]:point(cell,...(parts[id].amp?[[.4,.5],[.9,.5]][fusePins[id].indexOf(n)]:[[.5,.27],[.30,.5],[.70,.5],[.5,.74]][relayPins[id].indexOf(n)]))
+  const [x,y]=moving?[cursor.x-r.left,cursor.y-r.top]:point(cell,...(parts[id].amp?[[.154,.5],[.846,.5]][fusePins[id].indexOf(n)]:socketPoints[relayPins[id].indexOf(n)]))
   const [a,b]=point($('dmm'),j?.62:.80,.88),color=j?'#191c22':'#d92820',dx=j?-11:14
   const flat=innerWidth>740||innerWidth>innerHeight
   const d='M'+a+' '+b+' C '+a+' '+(b+46)+' '+(flat?x+45:a-87)+' '+(flat?r.height+38:b+60)+' '+(flat?x+dx*3:a-75)+' '+(flat?y+76:b)+(flat?'':' Q '+(a-90)+' '+(y+80)+' '+(x+dx*3)+' '+(y+76))
@@ -1077,7 +1132,7 @@ function wireBox(cursor){
 }
 function socketAt(id,x,y){
  const b=$('cell'+id).getBoundingClientRect(),u=x-b.left,v=y-b.top
- if(parts[id].amp)return fusePins[id][+(u>b.width*.65)]
+ if(parts[id].amp)return fusePins[id][+(u>b.width*.5)]
  if(installed(id))return
  const dx=u/b.width-.5,dy=v/b.height-.5
  if(Math.hypot(dx,dy)<.10)return
@@ -1104,14 +1159,14 @@ function probes(){
 function showTray(){
  const items=$('items')
  $('count').textContent='Лоток · '+removed.size
- const key=[...removed].map(id=>id+origin[id]).join(',')
+ const key=[...removed].map(id=>id+origin[id]+defects(id).join("-")).join(',')
  if(items.dataset.key!==key){
   items.dataset.key=key
   items.innerHTML=''
   for(const id of removed){
    const el=document.createElement('button')
    el.dataset.loose=id
-   el.innerHTML=loose(origin[id]);el.title=partLabel(origin[id]);el.setAttribute('aria-label',el.title)
+   el.innerHTML=loose(id);el.title=partLabel(origin[id])+(parts[id].amp?(defects(id).includes(0)?" · перегорел":" · цел"):"");el.setAttribute('aria-label',el.title)
    el.style.borderBottom='4px solid '+(ink[parts[id].amp]||'#929fae')
    el.onclick=()=>selectPart(id)
    items.append(el)
@@ -1123,26 +1178,6 @@ function showTray(){
   if(el.dataset.loose===sel)items.scrollLeft=el.offsetLeft
  }
 }
-function wellArt(i,filled){
- const grad=(id,colors)=>'<linearGradient id="spark'+i+id+'">'+colors.split(' ').map((c,j,a)=>'<stop offset="'+j/(a.length-1)+'" stop-color="#'+c+'"/>').join('')+'</linearGradient>'
- const paint=id=>'url(#spark'+i+id+')'
- const steel=paint('s'),white=paint('w'),wall=paint('b')
- const ring=(x,y,r,f,s='none',t=.5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+t+'"/>'
- let art='<svg viewBox="0 0 100 100" aria-hidden="true"><defs>'+
- grad('s','333236 9d9a95 fdfbf2 85817e 444144 696865 e1dfd7 fffffb 69676a 212023')+
- grad('w','605b50 b9b5a8 fffef9 f2efe4 dedace 989487 45443f')+
- grad('b','232226 555455 232226 09090c 08080b 131317 35343a 151518')+
- '</defs>'+ring(50,50,48,'#29292b')+ring(50,49,47,steel,'#656568')+ring(50,49,44,wall,'#ddd9cf')+ring(50,50,42,'none','#0c0b10',1.3)+ring(50,55,35,'#09090c','#28282b')+ring(50,56,31,'#151519','#040405',2)
- if(filled){
- art+='<g transform="rotate('+(i*13-20)+' 50 56)"><path d="M25 56L37.5 34.35H62.5L75 56 62.5 77.65H37.5Z" fill="'+steel+'" stroke="#08080a" stroke-width="2"/><path d="M27 56L38.5 36H61.5L73 56 61.5 76H38.5Z" fill="#464446" stroke="#afa99c"/></g>'+ring(50,56,19,steel,'#19191a')+ring(50,56,16,'#292725','#c9c4b8')+ring(50,55,14,white)
- for(let j=0;j<5;j++)art+=ring(50,53-j*2.7,13-j*.35,white,'#928e80',.55)
- art+=ring(50,40,10.6,'#eeeadd','#bbb9af')+ring(50,40,7.8,'#565352')+'<rect x="43" y="33" width="14" height="8" fill="'+steel+'"/>'+ring(50,33,7.5,steel,'#393634')+ring(50,33,6,'#97958e','#e7e5df')+'<ellipse cx="48" cy="31" rx="3.3" ry="1.7" fill="#fff" opacity=".8"/>'
- }else{
- art+=ring(50,56,18,steel)+ring(50,56,16,'#030304')
- for(let j=0;j<4;j++)art+=ring(50,56+j,15-j,'none','#535051',.65)
- }
- return art+'</svg>'
-}
 function inspectWell(){
  const w=$('photo'),r=$('top'+cyl).getBoundingClientRect(),b=w.getBoundingClientRect()
  const x=(r.left+r.width/2-b.left)/b.width,y=(r.top+r.height/2-b.top)/b.height
@@ -1152,14 +1187,14 @@ let inline=false
 function blockPosition(){
  if(!inline)return
  const b=$('photo').getBoundingClientRect(),s=$('scene').getBoundingClientRect()
- Object.assign(document.querySelector('.casebox').style,{left:b.left-s.left+.732*b.width+'px',top:b.top-s.top+.216*b.height+'px',width:.166*b.width+'px',height:.167*b.height+'px'})
+ Object.assign(document.querySelector('.casebox').style,{left:b.left-s.left+(1236/1672)*b.width+'px',top:b.top-s.top+(190/941)*b.height+'px',width:(254/1672)*b.width+'px',height:(184/941)*b.height+'px'})
 }
 function focusBlock(){
  const s=$('scene'),w=$('world')
- const height=s.clientHeight-124
- scale=Math.max(1,Math.min(5,s.clientWidth*.68/(w.clientWidth*.166),height/(w.clientHeight*.167)))
- tx=.56-.815*scale
- ty=.5-18/w.clientHeight-.2995*scale
+ const height=s.clientHeight-$('tray').offsetHeight-54
+ scale=Math.max(1,Math.min(5,s.clientWidth*(s.clientHeight>s.clientWidth ? .87:.68)/(w.clientWidth*254/1672),height/(w.clientHeight*184/941)))
+ tx=(s.clientHeight>s.clientWidth ? .5:.55)-(1363/1672)*scale
+ ty=.5+(s.clientHeight>s.clientWidth?0:44-$('tray').offsetHeight)/2/w.clientHeight-(282/941)*scale
  view()
 }
 function inlineBox(){
@@ -1201,10 +1236,13 @@ function openBox(){
 }
 function closeBox(){if(inline){restoreBox();scale=1;tx=ty=0;view()}else page("car")}
 function selectPart(id){
- sel=id;asked=false;lidOpen=false;if(parts[id].amp)fuseBank=Math.floor((+id.slice(1)-1)/6);else if(+id.slice(1)>4)more=true;else if(+id.slice(1)<3)more=false;$('notice').textContent='';renderBox()
+ tracedTerminal=-1
+ delete $('fusePreview').dataset.closed
+ sel=id;asked=false;lidOpen=false;$('notice').textContent='';renderBox()
 
 }
 function swapPart(fresh){
+ delete $('fusePreview').dataset.closed
  endMove()
  if(ign){$('notice').textContent='Сначала выключи зажигание.';if(document.createElement)$('notice').scrollIntoView({block:'nearest'});return}
  const out=removed.has(sel)
@@ -1227,13 +1265,12 @@ function swapPart(fresh){
 }
 function testPin(n){pick(n)}
 function renderBox(){
+ updateScene()
  if(!ready||$('box').hidden)return
  const p=parts[sel],out=removed.has(sel),show=hintVisible()
  $('boxMode').selectedIndex=kind()
  $('modeText').textContent=['Песочница','Практика 1','Практика 2','Давление','Обучение','Профи','Экзамен'][kind()]
  $('newPart').hidden=!out
- $('moreK').textContent=more?'К K1–4':'К K3–6'
- Array.from($('banks').children).forEach((el,i)=>el.classList.toggle('on',i===fuseBank))
  $('boxIgn').classList.toggle('on',ign);$('boxIgn').textContent=ign?'Зажигание · I':'Зажигание · 0'
  $('lid').hidden=!lidOpen
  $('labelPart').textContent=partLabel(sel)+(sel!==origin[sel]?' ← '+origin[sel]:'')
@@ -1241,16 +1278,17 @@ function renderBox(){
  $('purpose').textContent=show?p.title+' · '+related(sel):'Назначение указано на крышке блока.'
  $('take').textContent=out?(sel===origin[sel]?'Вернуть '+sel:'Установить '+origin[sel]+' → '+sel):'Снять '+sel
  showTray()
+ inspectFuse()
+ renderHarness()
  for(const id of ids){
   const el=$('cell'+id)
   el.className=[sel===id?'picked':'',removed.has(id)?'empty':'',show&&related(sel).split(', ').includes(id)?'related':''].join(' ')
   el.setAttribute('aria-pressed',String(sel===id))
-  const amp=parts[id].amp,k=+id.slice(1)
-  el.hidden=!inline&&(amp?Math.floor((k-1)/6)!==fuseBank:more?k<3:k>4)
+  const amp=parts[id].amp
   const empty=removed.has(id)
   if(el.dataset.state!==String(empty)){
    el.dataset.state=String(empty)
-   el.innerHTML=amp?'<i>'+id+'</i><span class="blade">'+(empty?'':blade(amp))+'</span>':empty?art(950,0,374,374):art(950,720,204,218)+'<em>'+id+'</em>'
+   el.innerHTML=amp?(empty?'':'<span class="resin" style="--resin:'+ink[amp]+'">'+amp+'</span>'):(empty?art(950,0,374,374):'<span class="cube">12 V</span>')
   }
   el.title=partLabel(id)+(removed.has(id)?' · снято':'')
  }
@@ -1278,6 +1316,7 @@ function initBox(){
   const p=parts[id],el=document.createElement('button')
   el.id='cell'+id;el.setAttribute('aria-label',partLabel(id))
   el.innerHTML=p.amp?'<i>'+id+'</i><span class="blade" style="--c:'+ink[p.amp]+'">'+p.amp+'</span>':id
+  placeSeat(el,id)
   el.dataset.seat=id;el.onclick=e=>{
    const n=e.detail&&(sel===id||inline&&!$('meter').hidden)?socketAt(id,e.clientX,e.clientY):null
    selectPart(id)
@@ -1292,10 +1331,11 @@ function initBox(){
 }
 
 function start(){
+ if(document.createElement)delete $('fusePreview').dataset.closed
  Object.assign(mm,meterDefaults())
  cancelLift();for(const c of cylinders){c.connected=c.coil=c.plug=true;c.dx=19;c.dy=26};cyl=0;task='connector'
  endMove();otherFaults.clear();sel="K2";for(const id of ids)origin[id]=id
- fuseBank=0;more=false;removed.clear();commands.clear();asked=lidOpen=false
+ removed.clear();commands.clear();asked=lidOpen=false
  $('notice').textContent=''
  $('pos').selectedIndex=3;$('neg').selectedIndex=5
 
@@ -1342,7 +1382,7 @@ button:active{filter:brightness(1.6)}
 .port.in:after{content:'';position:absolute;inset:7%;border-radius:50%;background:var(--wire);box-shadow:inset 1cqw 1cqw 2cqw #ffffff55,0 1cqw 2cqw black}
 .port.in:before{content:'';position:absolute;top:44%;left:25%;width:50%;height:140%;z-index:2;background:linear-gradient(90deg,#0007,#fff3,#0003),var(--wire);border-radius:2cqw}
 .line{width:1.9%;height:6%;top:94%;background:var(--wire)}
-button,.port,.dial,.glass{touch-action:none;cursor:pointer}#unit{font-family:Arial;line-height:normal;text-align:left;user-select:none;-webkit-user-select:none}#value{letter-spacing:-.7cqw;white-space:nowrap;margin-top:1cqw}.glass{white-space:nowrap;font-size:3.8cqw}</style><link rel="stylesheet" href="cluster.css?v=0.6.6.1_godot">
+button,.port,.dial,.glass{touch-action:none;cursor:pointer}#unit{font-family:Arial;line-height:normal;text-align:left;user-select:none;-webkit-user-select:none}#value{letter-spacing:-.7cqw;white-space:nowrap;margin-top:1cqw}.glass{white-space:nowrap;font-size:3.8cqw}</style><link rel="stylesheet" href="cluster.css?v=0.6.6.5_godot">
 <div id=unit><div class=shell></div><div class=face></div><div class=brand>Auto<b>Lab</b><span>M66</span></div>
 <div class=glass><span id=mode></span><span id=h></span><span id=value></span></div>
 <button style="left:12%">HOLD</button><button style="left:39%;color:#ffcb54;font-size:7cqw">☀</button><button style="left:66%">RANGE</button><div class=dial><div class=knob></div></div><div class=line style="left:59.05%;--wire:#151619"></div><div class="line redline" style="--wire:#cd2026"></div></div>`
@@ -1531,7 +1571,7 @@ function draw(){
 }
 let scale=1,tx=0,ty=0,spots=false
 const units=[
- [.81,.30,.15,.20,'Блок','F5 защищает силовую цепь. K2 соединяет 30 и 87 по команде ЭБУ. Измерения доступны на вкладке «Схемы».'],
+ [.815,.30,.152,.196,'Блок','F5 защищает силовую цепь. K2 соединяет 30 и 87 по команде ЭБУ. Измерения доступны на вкладке «Схемы».'],
  [.82,.49,.16,.18,'АКБ','Источник 12,6 В. Для проверки напряжения относительно кузова выбери COM → АКБ − / G1.'],
  [.166,.5,.13,.19,'ЭБУ','ЭБУ замыкает цепь обмотки K2 на массу через вывод 85. Команду можно переключать на стенде.']
 ]
@@ -1598,7 +1638,7 @@ function camera(scene){
  function reset(){fingers.clear();base=null;skip=false}
  scene.addEventListener('pointerdown',e=>{
   if(!fingers.size){skip=false;part=!!e.target.closest('[data-cyl]');wasOpen=servicing()}
-  if($('scene').querySelector('.carrying')||!$('rack').hidden||e.button!==0||e.target.closest('.device,#picker,.z,#rack,#minis,#box')||fingers.size>=2)return
+  if($('scene').querySelector('.carrying')||!$('rack').hidden||e.button!==0||e.target.closest('.device,#angle,#picker,.z,#rack,#minis,#box')||fingers.size>=2)return
   fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
   if(fingers.size===2){
    skip=true;part=false;cancelLift()
@@ -1627,7 +1667,7 @@ function camera(scene){
  }
  for(const event of ['pointerup','pointercancel','lostpointercapture'])scene.addEventListener(event,end)
  scene.addEventListener('click',e=>{
-  if(skip&&e.detail&&!e.target.closest('.device,#picker,.z,#minis,#box')){e.preventDefault();e.stopPropagation()}
+  if(skip&&e.detail&&!e.target.closest('.device,#angle,#picker,.z,#minis,#box')){e.preventDefault();e.stopPropagation()}
  },true)
  window.addEventListener('blur',reset)
  window.addEventListener('resize',reset)
@@ -1743,8 +1783,6 @@ function dashboard(I){
  updateScene()
  $('rpm').textContent=r;$('carRpm').textContent=r+' об/мин'
  $('motorState').textContent=['Двигатель заглушён','Стартер…',firing()<4?'Пропуски зажигания':'Двигатель запущен'][engine]
- $('liveState').textContent=engine?$('motorState').textContent:ign?'Зажигание включено':'Зажигание выключено'
- $('livePanel').dataset.stage=engine||+ign
  $('pedal').textContent=$('gas').value+' %';$('gas').disabled=engine!==2
  ;['offKey','key','crank'].forEach((el,i)=>$(el).classList.toggle('active',i===(engine===1?2:+ign)))
  $('hot').selectedIndex=$('pos').selectedIndex;$('cold').selectedIndex=$('neg').selectedIndex
@@ -1791,7 +1829,7 @@ function jumper(){
   const id=pinOwner[n]
   if(!id||blockedPin(n))return
   const root=scene.getBoundingClientRect(),r=$('cell'+id).getBoundingClientRect(),m=$('meterView').getBoundingClientRect()
-  const [u,v]=parts[id].amp?[[.4,.5],[.9,.5]][fusePins[id].indexOf(n)]:[[.5,.27],[.30,.5],[.70,.5],[.5,.74]][relayPins[id].indexOf(n)]
+  const [u,v]=parts[id].amp?[[.154,.5],[.846,.5]][fusePins[id].indexOf(n)]:socketPoints[relayPins[id].indexOf(n)]
   const x=r.left-root.left+r.width*u,y=r.top-root.top+r.height*v,a=m.left-root.left+m.width*(j?.60:.20+mm.j*.2),b=m.bottom-root.top-3
   const color=j?'#15171a':'#e32c22'
   wires.push('<path d="M'+a+' '+b+' Q '+a+' '+(b+60)+' '+(x-28)+' '+(y+32)+'" stroke="'+color+'"/><path stroke="'+color+'" style="stroke-width:8" d="M'+(x-28)+' '+(y+32)+'l18 -20"/><path stroke="#eee" style="stroke-width:2" d="M'+x+' '+y+'l-10 12"/>')
