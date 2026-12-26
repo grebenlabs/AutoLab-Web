@@ -1,0 +1,38 @@
+#car #scene #dash{
+ width:clamp(235px,26%,430px);padding:3px;border:2px solid #49494b;
+ background:linear-gradient(145deg,#39393b,#141417 55%,#29292d);
+ box-shadow:inset 0 0 0 2px #121213,0 6px 15px #000b;border-radius:16px
+}
+#car #cluster{aspect-ratio:400/186;background:none;border-radius:12px}
+#car #cluster svg *{vector-effect:none}
+#car #cluster svg text{font:14px Arial;fill:#eee;text-anchor:middle;stroke:none}
+#car #cluster svg .fine{font:11px Arial;fill:#cfd0d3}
+#car #cluster #needle{transform-origin:83px 82px;transition:transform .32s ease-out}
+#car #cluster #heat{transform-origin:205px 79px;transition:transform 1s linear}
+#car #cluster #turnKey{left:64%;top:20%;width:21%;height:62%;clip-path:ellipse(47% 49% at 50% 50%);transform-origin:50% 32%}
+#car #cluster #gas{left:26%;bottom:7%;width:55%;height:7%;border:1px solid #565659;background:linear-gradient(to right,#ffa52b var(--fill,0%),#111 var(--fill,0%));box-shadow:0 1px #555,inset 0 2px 3px #000a}
+#car #cluster #gas::-webkit-slider-thumb{width:5cqw;height:5cqw;border-radius:50%;background:linear-gradient(#eee,#777);border:1px solid #131316}
+#car #cluster #pedal{bottom:6%;right:4%;font:4cqw Arial}
+#car #scene #dash .grip{opacity:0}
+#car #scene #dash:is(:hover,:focus-within) .grip{opacity:1}
+#car #scene #dash #keyRow{position:absolute;left:42%;top:64%;width:21%;gap:2px}
+#car #scene #dash #keyRow button{font:11px Arial;padding:2px;background:#111;border:1px solid #464649;color:#ccc}
+#car #scene #dash #keyRow button.active{color:#ffb131;border-color:#ffb131}
+#car #scene #dash #crank{display:none}
+#car #scene .z{top:45%!important;right:8px;width:40px;height:40px;font-size:22px}
+#car #scene .z:nth-of-type(3){top:calc(45% + 40px)!important}
+#car #scene .z:nth-of-type(4){top:calc(45% + 80px)!important;font-size:16px}
+#scene #photo .mask:last-of-type{background:linear-gradient(125deg,#242529,#101012);display:flex;flex-direction:column;justify-content:center;align-items:center}
+#scene #photo .mask:last-of-type b{color:#ffb232}
+#car #cluster #lampShade{inset:auto;background:none}
+#lampShade[hidden]{display:none}
+#car #cluster #lamps{opacity:.13}
+#car #cluster.lit #lamps{opacity:1;filter:drop-shadow(0 0 3px #ef832376)}
+@media(max-width:700px){#car #scene #dash{width:min(54%,238px)}}
+#car #scene #photo #livePanel{display:flex;flex-direction:column;justify-content:center;gap:.45cqw;background:linear-gradient(130deg,#2c2d30,#101012);border:2px solid #47484a}
+#livePanel b{color:#ffb236}
+#livePanel small{color:#c1c3c6}
+#liveState{font:1.28cqw Arial;border-top:1px solid #555;padding-top:.7cqw;margin-top:.4cqw}
+#liveState:before{content:"";display:inline-block;width:.63cqw;height:.63cqw;background:#888;border-radius:100%;margin-right:.5cqw}
+#livePanel[data-stage="1"] #liveState:before{background:#ffb236}
+#livePanel[data-stage="2"] #liveState:before{background:#65de9a}

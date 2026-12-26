@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>AutoLab • GrebenLabs</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>AutoLab • GrebenLabs</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0c141d;color:#eef6ff;font:15px system-ui;--mint:#54e4bf}header,nav,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:16px 3%;background:#16222e;border-bottom:1px solid #354556}strong{font:bold italic 28px Arial}b,strong span{color:var(--mint)}small{display:block;color:#a8bed0;font-size:12px}main{max-width:1320px;margin:auto;padding:2vw}button,select{font:inherit;background:#203243;border:1px solid #405367;color:inherit;padding:10px;border-radius:9px;cursor:pointer}button:hover,select:hover{border-color:var(--mint)}.on{background:var(--mint);color:#082923;font-weight:bold}nav{margin:14px 0}.right{margin-left:auto}article{display:grid;grid-template-columns:1fr 284px;gap:14px}section,aside{background:#152230;border:1px solid #314151;border-radius:14px;min-width:0;padding:16px}section{background:radial-gradient(#344657 1px,transparent 1px) 0 0/19px 19px,#111c28}svg{width:100%;display:block}svg text{text-anchor:middle;fill:#d7e5ef;font:16px system-ui}svg path{fill:none;stroke-width:3}g{cursor:pointer}g:hover circle{stroke:white;stroke-width:5}aside{background:linear-gradient(140deg,#334253,#17232f);border:4px solid #d88d38}output{display:block;background:#ccddc8;color:#152523;font:bold 37px monospace;text-align:right;padding:10px;border-radius:6px;margin:12px 0;box-shadow:inset 0 3px 6px #0005}aside select{width:100%;margin:5px 0 12px}footer{margin-top:14px}#tools{margin-top:14px;line-height:2}label{display:inline-block;margin-right:16px;cursor:pointer}input{accent-color:#42d7af}#msg{color:#ffd697;margin-top:12px}h3{margin:0 0 10px}p{line-height:1.55} @media(max-width:950px){article{grid-template-columns:1fr 211px}body{font-size:13px}aside,section{padding:9px}output{font-size:26px}button,select{padding:8px}header{padding:9px}}@media(max-width:670px){article{display:block}aside{margin-top:10px}section{overflow:auto}svg{min-width:575px}}
 [hidden]{display:none!important}
@@ -291,7 +291,7 @@ body:has(#car.servicing:not([hidden])) header{display:none}
 #mobile #keyRow{display:grid;gap:8px;padding:8px}
 #mobile #dash #motorState{margin:4px}
 }
-/* 0.6.6_godot — рабочая область автомобиля */
+/* 0.6.6.1_godot — рабочая область автомобиля */
 body{font-family:Arial,sans-serif;background:#080b0f}
 body:has(#car:not([hidden])) header{display:none}
 #car{max-width:none}
@@ -478,22 +478,22 @@ body:has(#rack:not([hidden])){overflow:hidden}
 @media(orientation:portrait){#mDialog[open]{flex-direction:column}#mBig{width:min(29dvh,65vw)}#mTools{width:80vw}#mTools p{margin:5px 0}}
 @media(max-height:330px){#mTools{font-size:12px}#mTools p{margin:4px 0}#mBig{width:41dvh}}
 #gd{position:absolute;inset:0;width:100%!important;height:100%!important;pointer-events:none}
-.running #photo>img,.running #photo .wire,.running #photo .piece{opacity:0}
+.running #photo>img{opacity:0}
 .running #photo .piece.unlocked,.running #photo .piece.dest{opacity:.55}
 #boot{position:fixed;inset:0;background:#101820;z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 #boot[hidden]{display:none}#boot a,#rack a{color:#7edbc2;font-size:13px}
-</style>
-<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.6.6_godot</small></header>
+</style><link rel="stylesheet" href="cluster.css?v=0.6.6.1_godot">
+<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.6.6.1_godot</small></header>
 <div id=car>
 <div id=serviceNav><button onclick="leaveEngine()" aria-label="Скрыть лоток">×</button><button id=svcKey onclick="setKey(ign?0:1)"></button></div>
 <div id=scene>
 <div id=world><canvas width="1672" height="941" id=gd></canvas><button id=coilZoom aria-label="Катушки зажигания" onclick="enterEngine()"></button>
-<div id=photo><img src="bay.png" alt="Моторный отсек 1.6 MPI"><div class=mask style="left:0;top:0;width:17.5%;height:8%">AutoLab</div><div class=mask style="left:95%;top:3%;width:5%;height:16%">MPI</div><div class=mask style="left:0;bottom:0;width:21.6%;height:19.5%"><b>AutoLab</b><small>1.6 MPI　 /　 12 V</small></div></div>
+<div id=photo><img src="bay.png" alt="Моторный отсек 1.6 MPI"><div class=mask style="left:0;top:0;width:17.5%;height:8%">AutoLab</div><div class=mask style="left:95%;top:3%;width:5%;height:16%">MPI</div><div class=mask id=livePanel style="left:0;bottom:0;width:21.6%;height:19.5%"><b>AutoLab</b><small>1.6 MPI　 /　 12 V</small><span id=liveState></span></div></div>
 </div><svg id=leads></svg><div id=minis><button hidden id=minidash onclick="fold('dash')">↗ Панель</button><button hidden id=minimeter onclick="fold('meter')">↗ V ⎓</button></div>
 <button id=picker aria-expanded=false aria-controls=rack onclick="drawer(true)"><span>☰</span>Инструменты</button>
 <div id=rack hidden role=dialog aria-label="Инструменты">
 <div class=top><strong>Auto<span>Lab</span></strong><button aria-label="Закрыть меню" onclick="drawer(false)">×</button></div>
-<small>Разработано в GrebenLabs · 0.6.6_godot</small><a href="./index.html">Классическая версия</a> <a href="godot-license.txt">Godot MIT</a> <a href="godot-copyright.txt">Лицензии</a>
+<small>Разработано в GrebenLabs · 0.6.6.1_godot</small><a href="./index.html">Классическая версия</a> <a href="godot-license.txt">Godot MIT</a> <a href="godot-copyright.txt">Лицензии</a>
 <h4>Приборы</h4><div class=pairs>
 <button id=menuDash onclick="instrument('dash')">Приборная панель</button>
 <button id=menuMeter onclick="instrument('meter')">Мультиметр</button>
@@ -514,7 +514,22 @@ body:has(#rack:not([hidden])){overflow:hidden}
 <div id=dash class=device>
 <div class=grip>⠿　Зажигание <button class=fold aria-label="Свернуть панель" onclick="fold('dash')">−</button><button aria-label="Скрыть панель" onclick="instrument('dash')">×</button></div>
 <div id=cluster>
-<svg viewBox="0 0 537 391"><path d="M66 189L161 172L165 185L66 194Z" style="fill:#1e1e20;stroke:#1e1e20"/><path id=needle stroke="#ff3926" d="M174 180V61" style="stroke-width:9"/><circle cx="174" cy="180" r="20" fill="#242427" stroke="#151516" stroke-width="2"/><text x="174" y="252" id=rpm style="font: bold 27px monospace"></text></svg>
+<svg viewBox="0 0 400 186">
+<defs>
+<radialGradient id="dialFace"><stop stop-color="#29292a"/><stop offset=".85" stop-color="#141416"/><stop offset="1" stop-color="#040405"/></radialGradient>
+<linearGradient id="rim" x2="0" y2="1"><stop stop-color="#888"/><stop offset=".42" stop-color="#242427"/><stop offset="1" stop-color="#636365"/></linearGradient>
+</defs>
+<circle cx="83" cy="82" r="74" fill="url(#dialFace)" style="stroke:url(#rim);stroke-width:3"/><path d="M22.1 114.4L30.0 110.2" style="stroke:#eee;stroke-width:2"/><text x="39.7" y="109.0" style="font-size:15px">0</text><path d="M19.1 108.0L22.8 106.5" style="stroke:#eee;stroke-width:1"/><path d="M16.7 101.3L20.6 100.1" style="stroke:#eee;stroke-width:1"/><path d="M15.1 94.3L19.0 93.6" style="stroke:#eee;stroke-width:1"/><path d="M14.2 87.3L18.2 87.0" style="stroke:#eee;stroke-width:1"/><path d="M14.0 80.2L23.0 80.4" style="stroke:#eee;stroke-width:2"/><text x="34.0" y="84.7" style="font-size:15px">1</text><path d="M14.6 73.1L18.5 73.6" style="stroke:#eee;stroke-width:1"/><path d="M15.9 66.1L19.7 67.0" style="stroke:#eee;stroke-width:1"/><path d="M17.8 59.3L21.6 60.6" style="stroke:#eee;stroke-width:1"/><path d="M20.5 52.7L24.1 54.4" style="stroke:#eee;stroke-width:1"/><path d="M23.9 46.5L31.6 51.1" style="stroke:#eee;stroke-width:2"/><text x="41.0" y="60.8" style="font-size:15px">2</text><path d="M27.8 40.6L31.0 43.0" style="stroke:#eee;stroke-width:1"/><path d="M32.4 35.1L35.3 37.8" style="stroke:#eee;stroke-width:1"/><path d="M37.5 30.2L40.1 33.2" style="stroke:#eee;stroke-width:1"/><path d="M43.0 25.8L45.3 29.0" style="stroke:#eee;stroke-width:1"/><path d="M49.0 21.9L53.5 29.8" style="stroke:#eee;stroke-width:2"/><text x="58.9" y="43.4" style="font-size:15px">3</text><path d="M55.4 18.8L57.0 22.4" style="stroke:#eee;stroke-width:1"/><path d="M62.0 16.3L63.2 20.1" style="stroke:#eee;stroke-width:1"/><path d="M68.9 14.5L69.7 18.4" style="stroke:#eee;stroke-width:1"/><path d="M75.9 13.4L76.3 17.3" style="stroke:#eee;stroke-width:1"/><path d="M83.0 13.0L83.0 22.0" style="stroke:#eee;stroke-width:2"/><text x="83.0" y="37.0" style="font-size:15px">4</text><path d="M90.1 13.4L89.7 17.3" style="stroke:#eee;stroke-width:1"/><path d="M97.1 14.5L96.3 18.4" style="stroke:#eee;stroke-width:1"/><path d="M104.0 16.3L102.8 20.1" style="stroke:#eee;stroke-width:1"/><path d="M110.6 18.8L109.0 22.4" style="stroke:#eee;stroke-width:1"/><path d="M117.0 21.9L112.5 29.8" style="stroke:#eee;stroke-width:2"/><text x="107.1" y="43.4" style="font-size:15px">5</text><path d="M123.0 25.8L120.7 29.0" style="stroke:#eee;stroke-width:1"/><path d="M128.5 30.2L125.9 33.2" style="stroke:#eee;stroke-width:1"/><path d="M133.6 35.1L130.7 37.8" style="stroke:#eee;stroke-width:1"/><path d="M138.2 40.6L135.0 43.0" style="stroke:#eee;stroke-width:1"/><path d="M142.1 46.5L134.4 51.1" style="stroke:#eee;stroke-width:2"/><text x="125.0" y="60.8" style="font-size:15px">6</text><path d="M145.5 52.7L141.9 54.4" style="stroke:#eee;stroke-width:1"/><path d="M148.2 59.3L144.4 60.6" style="stroke:#eee;stroke-width:1"/><path d="M150.1 66.1L146.3 67.0" style="stroke:#ff4128;stroke-width:1"/><path d="M151.4 73.1L147.5 73.6" style="stroke:#ff4128;stroke-width:1"/><path d="M152.0 80.2L143.0 80.4" style="stroke:#ff4128;stroke-width:2"/><text x="132.0" y="84.7" style="font-size:15px">7</text><path d="M151.8 87.3L147.8 87.0" style="stroke:#ff4128;stroke-width:1"/><path d="M150.9 94.3L147.0 93.6" style="stroke:#ff4128;stroke-width:1"/><path d="M149.3 101.3L145.4 100.1" style="stroke:#ff4128;stroke-width:1"/><path d="M146.9 108.0L143.2 106.5" style="stroke:#ff4128;stroke-width:1"/><path d="M143.9 114.4L136.0 110.2" style="stroke:#ff4128;stroke-width:2"/><text x="126.3" y="109.0" style="font-size:15px">8</text><path id="needle" d="M80 91L83 13L86 91Z" style="fill:#ff4128;stroke:none"/><circle cx="83" cy="82" r="9.25" fill="#38383a" style="stroke:#111;stroke-width:2"/><circle cx="205" cy="79" r="43" fill="url(#dialFace)" style="stroke:url(#rim);stroke-width:3"/><path d="M169.8 64.8L178.1 68.1" style="stroke:#eee;stroke-width:2"/><text x="184.6" y="74.8" style="font-size:11px">50</text><path d="M172.3 59.7L175.7 61.7" style="stroke:#eee;stroke-width:1"/><path d="M175.5 55.1L178.6 57.6" style="stroke:#eee;stroke-width:1"/><path d="M179.3 51.0L182.0 53.9" style="stroke:#eee;stroke-width:1"/><path d="M183.8 47.5L186.0 50.8" style="stroke:#eee;stroke-width:1"/><path d="M188.6 44.7L190.4 48.3" style="stroke:#eee;stroke-width:1"/><path d="M193.9 42.7L195.1 46.5" style="stroke:#eee;stroke-width:1"/><path d="M199.4 41.4L200.0 45.4" style="stroke:#eee;stroke-width:1"/><path d="M205.0 41.0L205.0 50.0" style="stroke:#eee;stroke-width:2"/><text x="205.0" y="61.0" style="font-size:11px">90</text><path d="M210.6 41.4L210.0 45.4" style="stroke:#eee;stroke-width:1"/><path d="M216.1 42.7L214.9 46.5" style="stroke:#eee;stroke-width:1"/><path d="M221.4 44.7L219.6 48.3" style="stroke:#eee;stroke-width:1"/><path d="M226.2 47.5L224.0 50.8" style="stroke:#eee;stroke-width:1"/><path d="M230.7 51.0L228.0 53.9" style="stroke:#ff4128;stroke-width:1"/><path d="M234.5 55.1L231.4 57.6" style="stroke:#ff4128;stroke-width:1"/><path d="M237.7 59.7L234.3 61.7" style="stroke:#ff4128;stroke-width:1"/><path d="M240.2 64.8L231.9 68.1" style="stroke:#ff4128;stroke-width:2"/><text x="225.4" y="74.8" style="font-size:11px">130</text><path id="heat" d="M202 88L205 41L208 88Z" style="fill:#ff4128;stroke:none"/><circle cx="205" cy="79" r="5.375" fill="#38383a" style="stroke:#111;stroke-width:2"/>
+<text x="83" y="106" class="fine">×1000 об/мин</text>
+<text x="83" y="127" id="rpm" style="font:bold 16px monospace;fill:#ffbd55"/>
+<text x="205" y="105" id="degrees"></text>
+<text x="297" y="29" class="fine">0　 I　 II</text>
+<text x="54" y="171" style="font-size:16px">Дроссель</text>
+<g id="lamps" fill="none" style="stroke-width:2.6;stroke-linejoin:round">
+<path style="stroke:#ffb420" d="M358 40h6l4-4h10l4 4h3v13h-5l-3 3h-11l-4-5h-4zM354 42v9m12-19h12m-6 0v4m13 7 5-3v13l-5-3"/>
+<path style="stroke:#ff5736" d="M357 78h17l12-5-9 13h-14l-9-10h5m8 2v-5m-6 0h12m15 7-2 6h4z"/>
+<path style="stroke:#ffaf24" d="M359 110h26v17h-26zM363 106h5m8 0h5m-19 12h7m7 0h6m-3-3v6"/>
+</g></svg>
 <div id=lampShade></div><button id=turnKey aria-label="Повернуть ключ" onclick="setKey(!ign?1:engine?0:2)"></button>
 <input aria-label="Газ" id=gas type=range min=0 max=100 value=0 oninput="dashboard(model().I)"><span id=pedal></span>
 </div>
@@ -581,7 +596,7 @@ body:has(#rack:not([hidden])){overflow:hidden}
 <div id=probe66 hidden></div>
 <dialog id=mDialog><div id=mBig></div><div id=mTools><b>AutoLab · M66</b><p id=mHelp></p><p>Поверните ручку или коснитесь режима. Нажмите на гнездо для подключения провода.</p><p>RANGE — следующий предел. Удерживайте для AUTO.</p>
 <button onclick="range66(true)">AUTO</button> <button id=mSample onclick="mm.freeze=null;mm.sample=(mm.sample+1)%(mm.k===5?3:2);draw()"></button> <button id=mFix onclick="mm.fuses.fill(false);choose66(0)">Заменить защиту</button> <button onclick="$('mDialog').close()">Готово</button></div></dialog>
-<div id=boot><strong>Auto<span>Lab</span></strong><div id=bootText>Загрузка Godot · 0.6.6</div><a href="./index.html">Открыть классическую 0.6.6</a></div>
+<div id=boot><strong>Auto<span>Lab</span></strong><div id=bootText>Загрузка Godot · 0.6.6.1_godot</div><a href="./index.html">Открыть классическую 0.6.6</a></div>
 <script src="lab.js"></script><script>
 const $=id=>document.getElementById(id)
 const names=['АКБ +','K2 30','K2 87','X1/1 плюс насоса','X1/2 масса насоса','АКБ − / G1','K2 86','K2 85','F5 вход','F5 выход']
@@ -636,6 +651,24 @@ function enterEngine(){
 function leaveEngine(){
  cancelLift();$('car').classList.remove('wrench');view()
 }
+let lookX=0,lookY=0,coolant=24
+$('world').addEventListener('pointermove',e=>{
+ const rect=$('world').getBoundingClientRect()
+ lookX=(e.clientX-rect.left)/rect.width-.5
+ lookY=(e.clientY-rect.top)/rect.height-.5
+ updateScene()
+})
+$('world').addEventListener('pointerleave',()=>{lookX=lookY=0;updateScene()})
+function temperature(){
+ const value=ign?coolant:50
+ $('heat').style.transform='rotate('+((Math.max(50,value)-90)*1.7)+'deg)'
+ $('degrees').textContent=ign?Math.round(value)+'°C':'°C'
+}
+setInterval(()=>{
+ const target=engine===2?89+Number($('gas').value)*.06:24
+ coolant+=(target-coolant)*(engine===2?.013:.003)
+ temperature()
+},1000)
 let sendScene,sendAction,reply,renderPending=false
 const cablePose=[]
 function updateScene(){
@@ -646,7 +679,7 @@ function updateScene(){
   sendScene(JSON.stringify([tx,ty,scale,cylinders.map((c,i)=>{
    const [x,y]=cablePose[i]||[0,0]
    return [c.connected&&!x&&!y,c.coil,c.plug,x,y,!!(lifted?.active&&!lifted.back&&lifted.i===i)]
-  })]))
+  }),lookX,lookY,speed(engine,+$("gas").value)]))
  })
 }
 window.replyLab=data=>{reply=JSON.parse(data)}
@@ -1309,7 +1342,7 @@ button:active{filter:brightness(1.6)}
 .port.in:after{content:'';position:absolute;inset:7%;border-radius:50%;background:var(--wire);box-shadow:inset 1cqw 1cqw 2cqw #ffffff55,0 1cqw 2cqw black}
 .port.in:before{content:'';position:absolute;top:44%;left:25%;width:50%;height:140%;z-index:2;background:linear-gradient(90deg,#0007,#fff3,#0003),var(--wire);border-radius:2cqw}
 .line{width:1.9%;height:6%;top:94%;background:var(--wire)}
-button,.port,.dial,.glass{touch-action:none;cursor:pointer}#unit{font-family:Arial;line-height:normal;text-align:left;user-select:none;-webkit-user-select:none}#value{letter-spacing:-.7cqw;white-space:nowrap;margin-top:1cqw}.glass{white-space:nowrap;font-size:3.8cqw}</style>
+button,.port,.dial,.glass{touch-action:none;cursor:pointer}#unit{font-family:Arial;line-height:normal;text-align:left;user-select:none;-webkit-user-select:none}#value{letter-spacing:-.7cqw;white-space:nowrap;margin-top:1cqw}.glass{white-space:nowrap;font-size:3.8cqw}</style><link rel="stylesheet" href="cluster.css?v=0.6.6.1_godot">
 <div id=unit><div class=shell></div><div class=face></div><div class=brand>Auto<b>Lab</b><span>M66</span></div>
 <div class=glass><span id=mode></span><span id=h></span><span id=value></span></div>
 <button style="left:12%">HOLD</button><button style="left:39%;color:#ffcb54;font-size:7cqw">☀</button><button style="left:66%">RANGE</button><div class=dial><div class=knob></div></div><div class=line style="left:59.05%;--wire:#151619"></div><div class="line redline" style="--wire:#cd2026"></div></div>`
@@ -1703,9 +1736,15 @@ function dashboard(I){
  const r=speed(engine,+$('gas').value)
  $('turnKey').className=!ign?'off':engine===1?'starting':''
  $('lampShade').hidden=ign&&engine!==2
- $('needle').style.transform='rotate('+(-110+r/8000*220)+'deg)'
+ $('needle').style.transform='rotate('+(-118+r/8000*236)+'deg)'
+ $('cluster').classList.toggle('lit',ign&&engine!==2)
+ $('gas').style.setProperty('--fill',$('gas').value+'%')
+ temperature()
+ updateScene()
  $('rpm').textContent=r;$('carRpm').textContent=r+' об/мин'
  $('motorState').textContent=['Двигатель заглушён','Стартер…',firing()<4?'Пропуски зажигания':'Двигатель запущен'][engine]
+ $('liveState').textContent=engine?$('motorState').textContent:ign?'Зажигание включено':'Зажигание выключено'
+ $('livePanel').dataset.stage=engine||+ign
  $('pedal').textContent=$('gas').value+' %';$('gas').disabled=engine!==2
  ;['offKey','key','crank'].forEach((el,i)=>$(el).classList.toggle('active',i===(engine===1?2:+ign)))
  $('hot').selectedIndex=$('pos').selectedIndex;$('cold').selectedIndex=$('neg').selectedIndex
@@ -1785,7 +1824,7 @@ function layoutDevices(){
   el.style.transform='scale('+factor+')'
   const portrait=s.clientHeight>s.clientWidth
   const left=!portrait&&!$('meter').hidden?($('meter').getBoundingClientRect().width+14)/Math.max(1,panelRoom(el)[0]):.01
-  const pos=positions.get(el)|| (el.id==='dash'?[left,.99]:portrait?[.98,.98]:[.02,.99])
+  const pos=positions.get(el)|| (el.id==='dash'?[.99,.012]:portrait?[.98,.98]:[.02,.99])
   locate(el,...pos)
  }
  jumper()
