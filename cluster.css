@@ -144,3 +144,74 @@ body>#box #wiring>.wireTitle,body>#box #wiring>small{grid-column:span 2}
  content:"";position:absolute;left:var(--pinleft);top:var(--pintop);transform:translate(-50%,-50%);
  width:31%;height:34%;border-radius:50%;border:1px solid white;box-shadow:0 0 0 2px var(--lead),0 0 9px var(--lead);pointer-events:none
 }
+#garage{position:fixed;inset:0 auto 0 0;width:clamp(284px,26vw,375px);overflow:auto;background:linear-gradient(145deg,#202a36,#10161e 70%);padding:16px;border-right:1px solid #364153;color:#f5f8ff;z-index:50000;font:15px/1.45 Arial;text-align:left;touch-action:pan-y;box-sizing:border-box}
+#garage :is(button,select){background:#293541;color:white;border:1px solid #495563;border-radius:8px;padding:10px;font:inherit;max-width:100%;margin:0}
+#garage .gtop,#garage label,#gkey,#gcontrols>div{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#garage .gtop strong,#garage #unitSignal{color:#ffc361}
+#garage .gtabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:17px 0}
+#garage button.on,#garage button:hover{border-color:#ffbf54;background:#44382a}
+#garage #unitSignal{font:600 19px/1.45 monospace;margin:14px 0;white-space:pre-line}
+#garage h3{margin:12px 0 5px;font:bold 20px/1.2 Arial;color:white}
+#where{color:#b4c6d9}
+#garage #unplug,#garage #uSelect{width:100%}
+#garage #unplug{color:#69e8cf}
+#garage :disabled{opacity:.55}
+#garage label,#garage #gcontrols>div{margin:10px 0}
+#garage input{accent-color:#ffc361;width:76%}
+#gcontrols{margin-top:16px;border-top:1px solid #3c4653}
+#garage #gkey button{min-width:37px}
+#garage #gRpm{font:13px monospace}
+#garage [hidden]{display:none!important}
+body.explore #car #scene>:not(#world),body.explore #world>:not(canvas),body.explore #mobile{display:none!important}
+body.explore #car #scene{position:fixed!important;inset:0!important;height:100dvh!important;width:100%!important;background:#090d15!important;pointer-events:none}
+body.explore #car #scene #world{inset:50% auto auto calc(50% + clamp(142px,13vw,187.5px))!important;transform:translate(-50%,-50%)!important;width:min(calc(100vw - clamp(284px,26vw,375px)),177.68dvh)!important;height:auto!important;aspect-ratio:1672/941}
+@media(max-width:700px) and (orientation:portrait){
+ #garage{inset:min(56vw,40dvh) 0 0;width:100%;padding:12px}
+ body.explore #car #scene #world{inset:min(28vw,20dvh) auto auto 50%!important;width:min(100vw,71dvh)!important}
+ #garage .gtabs{display:flex;flex-wrap:wrap;margin:8px 0}
+ #garage .gtabs button{font-size:13px;padding:7px;flex:auto}
+}
+#garage #unitSignal{background:#121c27;border-left:3px solid #ffc361;border-radius:4px;padding:10px}
+#garage #unitSignal:empty{display:none}
+#garage #airLabel{font-size:13px;color:#b4c6d9}
+#world .mounted{position:absolute;z-index:6;transform:translate(-50%,-50%);border:1px solid #ffc361;color:#fff4d4;background:#15191ef2;font:bold clamp(9px,1cqw,14px) monospace;border-radius:4px;padding:4px;line-height:1.2}
+#world .mounted:hover{background:#8c5711}
+body:not(.explore) #car:not(.servicing) #scene{height:100dvh;width:100%;aspect-ratio:auto;touch-action:none;cursor:grab}
+body:not(.explore) #car:not(.servicing) #world{inset:auto;left:50%;top:50%;width:max(100%,177.68dvh);height:auto;aspect-ratio:1672/941;transform:translate(-50%,-50%);overflow:hidden}
+body:not(.explore) #scene:active{cursor:grabbing}
+#car #scene #pumpTarget{position:absolute;background:transparent;padding:0;transform:translate(-50%,-50%);border:0;box-shadow:none;z-index:3;cursor:zoom-in}
+#pumpBar{position:absolute;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:55;padding:12px;display:flex;align-items:center;gap:12px;background:#141a22f5;color:#fff;border:1px solid #53606e;border-radius:12px;white-space:nowrap;box-shadow:0 6px 24px #0005}
+#pumpBar[hidden]{display:none}
+#pumpBar button{padding:10px;font-size:14px}
+#pumpReading{font:14px monospace;color:#ffca73;margin-top:4px}
+#pumpPlug:disabled{opacity:.55}
+@media(orientation:portrait){
+ #pumpBar{bottom:66px;flex-wrap:wrap;justify-content:center;max-width:94%;width:275px;gap:6px;text-align:center}
+ #pumpBar>div{width:100%}
+ #car #scene .z{right:4px;width:32px}
+}
+#car #scene #pumpBar button{position:static;padding:9px 11px;font-size:14px;width:auto;height:auto}
+#pumpBar #pumpReading{color:#ffd08c;font:14px monospace}
+#car #scene .z:nth-of-type(2){top:40%!important}
+#car #scene .z:nth-of-type(3){top:calc(40% + 42px)!important}
+#car #scene .z:nth-of-type(4){top:calc(40% + 84px)!important}
+#car #scene:has(#box:not([hidden])) .z{display:none}
+#car #scene.far #photo .piece{pointer-events:none}
+#car #scene.far #coilZoom{pointer-events:auto}
+@media(orientation:portrait){
+ #car #scene #box #wiring{top:auto;bottom:calc(10px + var(--tray-height,145px));width:94%;box-sizing:border-box}
+ #car #scene #box #wiring button{padding:3px 0;font-size:12px}
+ #car #scene #box #wiring button small{font-size:10px}
+ #car #scene #box #wiring .wireTitle{font-size:13px}
+}
+@media(orientation:portrait){
+ #car #scene:has(#box:not([hidden])) #picker{top:48px}
+ #car #scene #box nav{top:4px}
+ #car #scene:has(#box:not([hidden])) #minis{visibility:hidden}
+}
+#garage #liftSensor{width:100%;margin:7px 0;color:#ffca76}
+#seatHint,#sensorTray{font-size:13px;color:#c1cedf}
+#garage #sensorTray button{margin:5px 3px 0 0;padding:5px 9px}
+#garage #spinRow input{width:67%}
+#garage #spinRow{margin:14px 0}
+#garage #sensorService{background:none;border:none;padding:0}

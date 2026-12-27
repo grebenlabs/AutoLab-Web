@@ -203,7 +203,7 @@ body:has(#box:not([hidden])) header{display:none}
 #box .empty.picked{box-shadow:inset 0 0 12px #00ffd5}
 #box .picked{outline-offset:0}
 #box .casebox #relaylane em{background:linear-gradient(130deg,#414247,#303138);box-shadow:0 0 8px 5px #36373c}
-#car.servicing :is(#coilZoom,.device,#angle,#picker,.z,.point,.spot,#leads,#mobile,#strip,#readouts,#launch,#desc){display:none!important}
+#car.servicing :is(#coilZoom,.device,#pumpBar,#picker,.z,.point,.spot,#leads,#mobile,#strip,#readouts,#launch,#desc){display:none!important}
 #service,#serviceNav{display:none}
 #car.servicing :is(#service,#serviceNav){display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px auto;padding:0 8px;max-width:980px}
 #car.servicing #scene{margin:auto;width:min(100%,980px,133dvh);max-height:none;aspect-ratio:590/400}
@@ -291,7 +291,7 @@ body:has(#car.servicing:not([hidden])) header{display:none}
 #mobile #keyRow{display:grid;gap:8px;padding:8px}
 #mobile #dash #motorState{margin:4px}
 }
-/* 0.6.6.5_godot — рабочая область автомобиля */
+/* 0.6.6.9_godot — рабочая область автомобиля */
 body{font-family:Arial,sans-serif;background:#080b0f}
 body:has(#car:not([hidden])) header{display:none}
 #car{max-width:none}
@@ -482,22 +482,51 @@ body:has(#rack:not([hidden])){overflow:hidden}
 .running #photo .piece.unlocked,.running #photo .piece.dest{opacity:.55}
 #boot{position:fixed;inset:0;background:#101820;z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 #boot[hidden]{display:none}#boot a,#rack a{color:#7edbc2;font-size:13px}
-</style><link rel="stylesheet" href="cluster.css?v=0.6.6.5_godot">
-<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.6.6.5_godot</small></header>
+</style><link rel="stylesheet" href="cluster.css?v=0.6.6.9_godot">
+<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.6.6.9_godot</small></header>
+<div id="garage" hidden>
+ <div class="gtop"><button onclick="inspectUnit('')">‹ К автомобилю</button><strong>1.6 MPI · 16V</strong></div>
+ <div class="gtabs">
+  <button onclick="inspectUnit('BODY')">Кузов</button><button onclick="inspectUnit('PUMP')">Насос</button>
+  <button onclick="inspectUnit('CKP')">Датчики</button><button onclick="inspectUnit('INJ1')">Механизмы</button>
+ </div>
+ <div id="gdetail">
+ <select id="uSelect" aria-label="Выбор узла" onchange="inspectUnit(this.value)"></select>
+ <h3 id="un"></h3><div id="where"></div>
+ <div id="unitSignal"></div>
+ <button id="unplug" onclick="toggleUnit()"></button>
+ <section id="sensorService" hidden>
+ <button id="liftSensor" onclick="liftSensor()"></button>
+ <div id="seatHint"></div>
+ <label id="spinRow">Осмотр <input type="range" min="-160" max="160" value="0" aria-label="Поворот снятой детали" id="sensorAngle" oninput="updateScene()"></label>
+ <div id="sensorTray"></div>
+ </section>
+ </div>
+ <div id="gcontrols">
+ <div><span id="airLabel">Впуск</span> <select id="airChoice" aria-label="Конфигурация впуска" onchange="changeAir(this.value)"><option value="MAF">ДМРВ · MAF</option><option value="MAP">ДАД · MAP</option></select></div>
+ <div id="gkey"><button onclick="setKey(0)">0</button><button onclick="setKey(1)">I</button><button onclick="setKey(2)">Пуск</button><output id="gRpm"></output></div>
+ <label>Газ <input id="gGas" type="range" min="0" max="100" oninput="$('gas').value=this.value;dashboard(model().I)"></label>
+ </div>
+</div>
 <div id=car>
 <div id=serviceNav><button onclick="leaveEngine()" aria-label="Скрыть лоток">×</button><button id=svcKey onclick="setKey(ign?0:1)"></button></div>
 <div id=scene>
 <div id=world><canvas width="1672" height="941" id=gd></canvas><button id=coilZoom aria-label="Катушки зажигания" onclick="enterEngine()"></button>
-<div id=photo></div>
+<button id="pumpTarget" aria-label="Бензонасос в багажнике" onclick="focusPump()"></button><div id=photo></div>
 </div><svg id=leads></svg><div id=minis><button hidden id=minidash onclick="fold('dash')">↗ Панель</button><button hidden id=minimeter onclick="fold('meter')">↗ V ⎓</button></div>
-<button id=angle onclick="lookX=lookX===0 ? .85:lookX>0?-.85:0;this.textContent=lookX===0?'3D':lookX>0?'↗':'↖';updateScene()" title="Сменить ракурс" aria-label="Сменить ракурс">3D</button><button id=picker aria-expanded=false aria-controls=rack onclick="drawer(true)"><span>☰</span>Инструменты</button>
+<button id=picker aria-expanded=false aria-controls=rack onclick="drawer(true)"><span>☰</span>Инструменты</button>
+<div id="pumpBar" hidden><div><b>Бензонасос · F5 / K2</b><div id="pumpReading"></div></div>
+<button id="pumpKey" onclick="setKey(ign?0:1)"></button>
+<button id="pumpPlug" onclick="pumpToggle()"></button></div>
 <div id=rack hidden role=dialog aria-label="Инструменты">
 <div class=top><strong>Auto<span>Lab</span></strong><button aria-label="Закрыть меню" onclick="drawer(false)">×</button></div>
-<small>Разработано в GrebenLabs · 0.6.6.5_godot</small><a href="./index.html">Классическая версия</a> <a href="godot-license.txt">Godot MIT</a> <a href="godot-copyright.txt">Лицензии</a>
+<small>Разработано в GrebenLabs · 0.6.6.9_godot</small><a href="./index.html">Классическая версия</a> <a href="godot-license.txt">Godot MIT</a> <a href="godot-copyright.txt">Лицензии</a>
 <h4>Приборы</h4><div class=pairs>
 <button id=menuDash onclick="instrument('dash')">Приборная панель</button>
 <button id=menuMeter onclick="instrument('meter')">Мультиметр</button>
 </div><h4>Автомобиль</h4><div class=pairs>
+<button onclick="inspectUnit('BODY')">Весь автомобиль</button><button onclick="inspectUnit('PUMP')">Бензонасос</button>
+<button onclick="inspectUnit('CKP')">Датчики</button><button onclick="inspectUnit('INJ1')">Механизмы</button>
 <button onclick="enterEngine()">Катушки и свечи</button>
 <button onclick="inlineBox()">Блок реле и предохранителей</button>
 <button onclick="focusPart(1)">Аккумулятор</button>
@@ -506,11 +535,11 @@ body:has(#rack:not([hidden])){overflow:hidden}
 </div><h4>Схемы</h4><div class=pairs>
 <button onclick="bench()">Диагностика насоса</button>
 <button onclick="page('work');tab(true)">Конструктор схем</button>
-</div><p id=desc>Коснись катушек или блока реле на автомобиле. Размер прибора меняется двумя пальцами. Двойное касание корпуса возвращает исходный размер.</p>
+</div><p id=desc>Масштаб меняется колесом или двумя пальцами. Перетащи автомобиль, чтобы перейти от капота к багажнику. Размер прибора меняется двумя пальцами. Двойное касание корпуса возвращает исходный размер.</p>
 </div>
 <button class=z style="top:0" onclick="zoom(.5)">＋</button>
 <button class=z style="top:max(10%,30px)" onclick="zoom(-.5)">−</button>
-<button class=z style="top:max(20%,60px)" onclick="scale=1;view()">1×</button>
+<button class=z style="top:max(20%,60px)" onclick="fitCar()" aria-label="Весь автомобиль">⛶</button>
 <div id=dash class=device>
 <div class=grip>⠿　Зажигание <button class=fold aria-label="Свернуть панель" onclick="fold('dash')">−</button><button aria-label="Скрыть панель" onclick="instrument('dash')">×</button></div>
 <div id=cluster>
@@ -595,7 +624,7 @@ body:has(#rack:not([hidden])){overflow:hidden}
 <div id=probe66 hidden></div>
 <dialog id=mDialog><div id=mBig></div><div id=mTools><b>AutoLab · M66</b><p id=mHelp></p><p>Поверните ручку или коснитесь режима. Нажмите на гнездо для подключения провода.</p><p>RANGE — следующий предел. Удерживайте для AUTO.</p>
 <button onclick="range66(true)">AUTO</button> <button id=mSample onclick="mm.freeze=null;mm.sample=(mm.sample+1)%(mm.k===5?3:2);draw()"></button> <button id=mFix onclick="mm.fuses.fill(false);choose66(0)">Заменить защиту</button> <button onclick="$('mDialog').close()">Готово</button></div></dialog>
-<div id=boot><strong>Auto<span>Lab</span></strong><div id=bootText>Загрузка Godot · 0.6.6.5_godot</div><a href="./index.html">Открыть классическую 0.6.6</a></div>
+<div id=boot><strong>Auto<span>Lab</span></strong><div id=bootText>Загрузка Godot · 0.6.6.9_godot</div><a href="./index.html">Открыть классическую 0.6.6</a></div>
 <script src="lab.js"></script><script>
 const $=id=>document.getElementById(id)
 const names=['АКБ +','K2 30','K2 87','X1/1 плюс насоса','X1/2 масса насоса','АКБ − / G1','K2 86','K2 85','F5 вход','F5 выход']
@@ -613,7 +642,7 @@ let f,ign,test,lit,probe
 const parts={}
 const assignments=[
  ['Питание ЭБУ',10,'30'],['Зажигание ЭБУ',5,'15'],['Форсунки',15,'K1'],['Катушки зажигания',20,'K1'],
- ['Бензонасос',15,'K2'],['Нагрев лямбда-зонда 1',10,'K1'],['Нагрев лямбда-зонда 2',10,'K1'],
+ ['Бензонасос',15,'K2'],['Нагрев лямбда-зонда 1',10,'K1'],['Резерв',10,'K1'],
  ['Вентилятор',30,'K3'],['Разъём OBD',10,'30'],['Приборная панель',10,'15'],
  ['Цепь стартера',20,'K4'],['Клапан адсорбера',5,'K1'],['Звуковой сигнал',15,'K5'],
  ['Обогрев стекла',30,'K6'],['Розетка',15,'30'],['Стеклоочиститель',20,'15'],['Ближний свет слева',10,'15'],['Ближний свет справа',10,'15']
@@ -630,7 +659,183 @@ const hintVisible=()=>[0,4].includes(kind())||(!strict()&&asked)
 const sound=id=>installed(id)&&!otherFaults.has(id)
 const keyFeed=()=>ign&&sound('F2')
 const ecuOn=()=>keyFeed()&&sound('F1')&&sound('K1')
-const canCrank=()=>sound('F11')&&sound('K4')
+let selectedUnit='',airMode='MAF'
+const disconnected=new Set()
+const looseSensors=new Set()
+const linked=id=>!disconnected.has(id)&&!looseSensors.has(id)
+const integrated={TPS:'дроссельный модуль',APP:'модуль педали'}
+function liftSensor(){
+ const id=selectedUnit
+ if(!sensors[id]||ign||!disconnected.has(id))return
+ if(looseSensors.has(id))looseSensors.delete(id)
+ else looseSensors.add(id)
+ $('sensorAngle').value=0
+ draw()
+}
+function showSensorService(id){
+ $('sensorService').hidden=!sensors[id]
+ if(!sensors[id])return
+ const out=looseSensors.has(id),plugged=linked(id)
+ const part=integrated[id]||'датчик'
+ $('liftSensor').textContent=(out?'Установить ':'Снять ')+part
+ $('liftSensor').disabled=ign||plugged
+ $('unplug').disabled=ign||out
+ $('unplug').textContent=plugged?'Отсоединить разъём':'Подключить разъём'
+ $('spinRow').hidden=!out
+ $('seatHint').textContent=ign?'Для работы с деталью выберите 0.':out?'Слева посадочное место, справа снятая деталь.':plugged?'Перед снятием отсоедините разъём.':'Разъём отсоединён. Можно снять деталь или подключить её обратно.'
+ const tray=$('sensorTray'),tag=[...looseSensors].join(' ')+':'+id
+ if(tray.dataset.tag!==tag){
+  tray.dataset.tag=tag
+  tray.replaceChildren()
+  if(looseSensors.size)tray.append('Лоток ')
+  for(const key of looseSensors){
+   const el=document.createElement('button')
+   el.textContent=key
+   el.title=sensors[key][0]
+   el.classList.toggle('on',key===id)
+   el.onclick=()=>inspectUnit(key)
+   tray.append(el)
+  }
+ }
+}
+const actualGas=()=>['APP','TPS','ETB'].every(linked)?+$('gas').value:0
+const runningCyl=(c,i)=>c.connected&&c.coil&&c.plug&&linked('INJ'+(i+1))
+const sensors={
+ CKP:['ДПКВ · CKP','Индуктивный датчик коленвала · у маховика, 60−2'],
+ CMP:['ДПРВ · CMP','Датчик Холла · головка блока, распределительный вал'],
+ MAF:['ДМРВ · MAF','Массовый расход воздуха · после фильтра'],
+ MAP:['ДАД · MAP','Абсолютное давление · впускной коллектор'],
+ IAT:['ДТВВ · IAT','Температура воздуха · впускной патрубок'],
+ ECT:['ДТОЖ · ECT','Температура ОЖ · выход из головки блока'],
+ APP:['Педаль · APP','Положение педали акселератора · салон'],
+ TPS:['Заслонка · TPS','Положение заслонки · встроен в дроссельный модуль'],
+ O2A:['Лямбда-зонд 1','Перед катализатором · с подогревом'],
+ O2B:['Лямбда-зонд 2','После катализатора'],
+ KS:['Детонация · KS','Пьезодатчик · блок между цилиндрами 2 и 3'],
+ OIL:['Давление масла','Аварийный выключатель · масляная магистраль'],
+ RAD:['Температура ОЖ','На выходе из радиатора'],
+ LEVEL:['Уровень топлива','Поплавок в баке · разъём модуля насоса'],
+ VSS:['Скорость · VSS','Выход коробки передач · автомобиль неподвижен']
+}
+const drives={PUMP:['Бензонасос','Вырез багажника · F5 / K2'],
+ ETB:['Электронный дроссель','Впуск · привод заслонки с датчиком TPS'],
+ FAN:['Вентилятор','Радиатор · F8 / K3'],
+ EVAP:['Продувка адсорбера','Электромагнитный клапан · F12 / K1'],
+ EGR:['Клапан EGR','Рециркуляция отработавших газов'],
+ HTR:['Нагреватель λ1','Встроен в первый лямбда-зонд · F6 / K1'],
+ START:['Стартер','Картер сцепления · F11 / K4'],
+ SOL:['Втягивающее реле','На стартере · управление от K4'],
+ ALT:['Генератор','Ременной привод · вывод B+']}
+for(let i=1;i<=4;i++){
+ drives['INJ'+i]=['Форсунка '+i,'Рампа MPI · цилиндр '+i+' · F3 / K1']
+ drives['COIL'+i]=['Катушка '+i,'Цилиндр '+i+' · F4 / K1']
+ drives['SPARK'+i]=['Свеча '+i,'Свечной колодец · цилиндр '+i]
+}
+function garageState(){
+ return [selectedUnit.replace(/(SPARK|COIL)\d/,'$1')||'PLAN',+$('sensorAngle').value,airMode,[...disconnected],[...looseSensors]]
+}
+function inspectUnit(id){
+ const nav=id==='BODY'||id==='PUMP'
+ $('sensorAngle').value=0
+ selectedUnit=nav?'':id
+ $('garage').hidden=!selectedUnit
+ document.body.classList.toggle('explore',!!selectedUnit)
+ if(nav){if(id==='BODY')fitCar();else focusPump();return}
+ if(!id){if(overview)fitCar();else view();return}
+ const group=sensors[id]?sensors:drives
+ const [title,place]=group[id]
+ $('un').textContent=title
+ $('where').textContent=place
+ $('uSelect').replaceChildren()
+ for(const [key,[name]] of Object.entries(group)){
+  if(['MAF','MAP'].includes(key)&&key!==airMode)continue
+  $('uSelect').add(new Option(name,key))
+ }
+ $('uSelect').value=id
+ document.querySelectorAll('#garage .gtabs button').forEach((el,i)=>el.classList.toggle('on',i===(sensors[id]?2:3)))
+ $('garage').scrollTop=0
+ refreshUnit()
+ updateScene()
+}
+function changeAir(value){
+ if(ign||looseSensors.has(airMode)){$('airChoice').value=airMode;return}
+ airMode=value
+ inspectUnit(['MAP','MAF'].includes(selectedUnit)?value:selectedUnit)
+}
+function toggleUnit(){
+ const id=selectedUnit
+ if(!id||looseSensors.has(id))return
+ if(/^(COIL|SPARK)/.test(id)){
+  inspectUnit('');enterEngine();cyl=+id.at(-1)-1;renderEngine();return
+ }
+ if(ign)return
+ linked(id)?disconnected.add(id):disconnected.delete(id)
+ draw()
+}
+function fanRequest(){return engine===2&&(coolant>=93||!linked('ECT')||!linked('RAD'))}
+function reading(id){
+ const r=speed(engine),t=actualGas(),run=engine===2
+ const on=x=>x?'Вкл':'Выкл'
+ const wave=Math.sin(performance.now()/400)
+ const c=cylinders[+id.at(-1)-1]
+ if(looseSensors.has(id))return 'Деталь снята'
+ if(id==='ETB'&&looseSensors.has('TPS')||id==='HTR'&&looseSensors.has('O2A'))return 'Модуль снят'
+ if(!linked(id)||id==='LEVEL'&&!linked('PUMP'))return 'Цепь отключена'
+ if(id==='PUMP'){
+  const {I,V}=model()
+  return (V[3]==null||V[4]==null?'—':(V[3]-V[4]).toFixed(1))+' В · '+I.toFixed(2)+' А\n'+(Math.min(1,I/6.3)*3.5).toFixed(1)+' бар'
+ }
+ if(id==='ALT')return run?'14,1 В · зарядка':'12,6 В · АКБ'
+ if(id.startsWith('COIL')&&(!c.coil||!c.connected)||id.startsWith('SPARK')&&!c.plug)return 'Цепь отключена'
+ if(!ign)return 'Зажигание выключено'
+ if(['START','SOL'].includes(id))return on(engine===1)
+ if(id==='FAN')return on(sound('K3')&&sound('F8')&&(commands.has('K3')||fanRequest()))
+ if(id==='OIL')return run?'Контакт разомкнут':'Замкнут на массу'
+ if(!ecuOn()&&id!=='CKP')return 'ЭБУ без питания'
+ if(id.startsWith('INJ'))return r&&linked('CKP')&&sound('F3')?(2.5+t*.06).toFixed(2)+' мс':'Нет импульсов'
+ if(c)return r&&linked('CKP')&&sound('F4')&&c.connected&&c.coil&&c.plug?(r/120).toFixed(1)+' Гц':'Нет искры'
+ const hot=run&&(coolant>60||linked('HTR')&&sound('F6')&&coolant>35)
+ return {
+ CKP:r+' об/мин · '+(r*58/60).toFixed(1)+' имп/с',
+ CMP:(r/120).toFixed(1)+' Гц · 0–5 В',
+ MAF:(r*(.0034+t*.000107)).toFixed(1)+' г/с',
+ MAP:(run?32+t*.66:r?77:101).toFixed(0)+' кПа',
+ IAT:Math.round(22+(coolant-24)*.17)+' °C',
+ ECT:Math.round(coolant)+' °C',
+ RAD:Math.round(24+Math.max(0,coolant-75)*3.1)+' °C',
+ APP:$('gas').value+' % · '+(.5+.04*$('gas').value).toFixed(2)+' В',
+ TPS:(linked('ETB')&&run?4+.90*t:4).toFixed(1)+' %',
+ O2A:hot?(.45+.36*wave).toFixed(2)+' В':'Нет сигнала · холодный',
+ O2B:run&&coolant>60?(.66+.03*wave).toFixed(2)+' В':'Нет сигнала · холодный',
+ KS:r?(30+r*.022+wave*6).toFixed(0)+' мВ':'0 мВ',
+ LEVEL:'62 % · 114 Ом',VSS:'0 км/ч · 0 Гц',
+ ETB:run&&linked('TPS')?(4+.9*t).toFixed(0)+' %':'Исходное положение',
+ HTR:on(sound('F6')&&linked('O2A')&&run&&coolant<70),
+ EVAP:on(run&&coolant>60&&sound('F12')&&t>4),
+ EGR:run&&coolant>65&&t>10&&t<65?'Открыт на 20 %':'Закрыт'
+ }[id]
+}
+function refreshUnit(){
+ if(!$('pumpBar').hidden)pumpReadout()
+ const id=selectedUnit
+ if(!id)return
+ const svc=/^(COIL|SPARK)/.test(id)
+ $('unplug').hidden=id==='BODY'
+ $('unplug').disabled=ign&&!svc
+ $('unplug').textContent=svc?'Перейти к разборке':ign?'Для работы с цепью выберите 0':linked(id)?'Отключить цепь':'Подключить цепь'
+ $('unitSignal').textContent=reading(id)
+ showSensorService(id)
+ $('airChoice').disabled=ign||looseSensors.has(airMode)
+ $('airLabel').textContent=looseSensors.has(airMode)?'Установите '+airMode:ign?'Впуск · смена при 0':'Впуск'
+ $('gRpm').textContent=speed(engine)+' об/мин'
+ $('gGas').value=$('gas').value
+ $('gGas').disabled=engine!==2
+ $('gkey').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===(engine===1?2:+ign)))
+}
+setInterval(refreshUnit,400)
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selectedUnit)inspectUnit('')})
+
+const canCrank=()=>linked('START')&&linked('SOL')&&sound('F11')&&sound('K4')
 const cylinders=Array.from({length:4},()=>({connected:true,coil:true,plug:true,dx:19,dy:26}))
 let cyl=0,task='connector',lifted=null
 const servicing=()=>$('car').classList.contains('wrench')
@@ -640,7 +845,7 @@ function showTrayOnCar(){
  $('car').classList.add('wrench')
  layoutDevices()
 }
-const firing=()=>cylinders.filter(c=>c.connected&&c.coil&&c.plug).length
+const firing=()=>cylinders.filter(runningCyl).length
 function enterEngine(){
  $('rack').hidden=true
  showTrayOnCar()
@@ -657,7 +862,7 @@ function temperature(){
  $('degrees').textContent=ign?Math.round(value)+'°C':'°C'
 }
 setInterval(()=>{
- const target=engine===2?89+Number($('gas').value)*.06:24
+ const target=engine===2?89+actualGas()*.06:24
  coolant+=(target-coolant)*(engine===2?.013:.003)
  temperature()
 },1000)
@@ -673,7 +878,7 @@ function updateScene(){
   sendScene(JSON.stringify([tx,ty,scale,cylinders.map((c,i)=>{
    const [x,y]=cablePose[i]||[0,0]
    return [c.connected&&!x&&!y,c.coil,c.plug,x,y,drag?.i===i?[drag.type,(drag.x-rect.left)/rect.width,(drag.y-rect.top)/rect.height]:null]
-  }),lookX,lookY,speed(engine,+$("gas").value),inline,[...removed,...(hold?.moving?[hold.id]:[])],[ign&&sound("F17"),ign&&sound("F18")]]))
+  }),lookX,lookY,speed(engine),inline,[...removed,...(hold?.moving?[hold.id]:[])],[ign&&sound("F17"),ign&&sound("F18")],garageState()]))
  })
 }
 window.replyLab=data=>{reply=JSON.parse(data)}
@@ -736,7 +941,18 @@ function placeSeat(el,id){
  const w=fuse?52:39,h=fuse?14:33
  el.style.cssText='left:'+100*(x-w/2)/254+'%;top:'+100*(y-h/2)/184+'%;width:'+100*w/254+'%;height:'+100*h/184+'%'
 }
-window.attachLab=(sync,command,palette)=>{
+const mountButtons=[]
+window.attachLab=(sync,command,palette,mounts)=>{
+ if(mounts)for(const [id,[x,y]] of Object.entries(JSON.parse(mounts))){
+  const el=document.createElement('button')
+  el.textContent=id
+  el.title=(sensors[id]||drives[id])[0]
+  el.className='mounted'
+  el.hidden=true
+  el.onclick=()=>inspectUnit(id)
+  $('world').append(el)
+  mountButtons.push({el,id,x,y})
+ }
  if(palette){harnessData=JSON.parse(palette);buildHarness();renderHarness()}
  sendScene=sync;sendAction=command;updateScene()
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
@@ -911,7 +1127,7 @@ function initEngine(){
  document.addEventListener('visibilitychange',cancelLift)
  document.addEventListener('keydown',e=>{if(e.key==='Escape')cancelLift()})
 }
-const canRun=I=>firing()>=3&&I>=5&&sound('F3')&&sound('F4')&&ecuOn()
+const canRun=I=>linked('CKP')&&firing()>=3&&I>=5&&sound('F3')&&sound('F4')&&ecuOn()
 const pumps=['F5','K2']
 function related(id){
  const p=parts[id]
@@ -935,8 +1151,8 @@ for(const el of [$('pos'),$('neg')])names.forEach(n=>el.add(new Option(n)))
 $('pos').selectedIndex=3;$('neg').selectedIndex=5
 function extraRails(V){
  // Auxiliary loads use ideal switches and a return to ground.
- const power=12.6
- const request=id=>id==='K1'?ign&&sound('F1'):id==='K4'?engine===1||commands.has(id):commands.has(id)
+ const power=busVoltage()
+ const request=id=>id==='K1'?ign&&sound('F1'):id==='K4'?engine===1||commands.has(id):commands.has(id)||id==='K3'&&fanRequest()
  const hot=id=>sound(id)&&keyFeed()&&request(id)
  for(const [id,pins] of Object.entries(fusePins)){
   if(id==='F5')continue
@@ -1191,10 +1407,12 @@ function blockPosition(){
 }
 function focusBlock(){
  const s=$('scene'),w=$('world')
- const height=s.clientHeight-$('tray').offsetHeight-54
- scale=Math.max(1,Math.min(5,s.clientWidth*(s.clientHeight>s.clientWidth ? .87:.68)/(w.clientWidth*254/1672),height/(w.clientHeight*184/941)))
+ const portrait=s.clientHeight>s.clientWidth
+ const height=s.clientHeight-$('tray').offsetHeight-(portrait?219:54)
+ $('box').style.setProperty('--tray-height',$('tray').offsetHeight+'px')
+ scale=Math.max(.65,Math.min(5,s.clientWidth*(s.clientHeight>s.clientWidth ? .87:.68)/(w.clientWidth*254/1672),height/(w.clientHeight*184/941)))
  tx=(s.clientHeight>s.clientWidth ? .5:.55)-(1363/1672)*scale
- ty=.5+(s.clientHeight>s.clientWidth?0:44-$('tray').offsetHeight)/2/w.clientHeight-(282/941)*scale
+ ty=.5+(s.clientHeight>s.clientWidth?60-$('tray').offsetHeight-114:44-$('tray').offsetHeight)/2/w.clientHeight-(282/941)*scale
  view()
 }
 function inlineBox(){
@@ -1331,6 +1549,7 @@ function initBox(){
 }
 
 function start(){
+ disconnected.clear();looseSensors.clear()
  if(document.createElement)delete $('fusePreview').dataset.closed
  Object.assign(mm,meterDefaults())
  cancelLift();for(const c of cylinders){c.connected=c.coil=c.plug=true;c.dx=19;c.dy=26};cyl=0;task='connector'
@@ -1359,8 +1578,8 @@ function fix(){
 }
 function verify(){
  if(firing()<4){$('msg').textContent=kind()===6?'Не сдал':'Установи свечи, катушки и разъёмы.';return}
- if(kind()===6){$('msg').textContent=ign&&test&&!removed.size&&!otherFaults.size&&!f.size?'Сдал':'Не сдал';return}
- $('msg').textContent=!ign||!test?'Включи зажигание и команду ЭБУ.':removed.size?'Верни снятые детали в блок.':otherFaults.size?'Проверь переставленные детали.':f.size?'Цепь неисправна. Продолжи диагностику.':'Проверка пройдена. Подача топлива восстановлена.'
+ if(kind()===6){$('msg').textContent=ign&&test&&linked('PUMP')&&!removed.size&&!otherFaults.size&&!f.size?'Сдал':'Не сдал';return}
+ $('msg').textContent=!ign||!test?'Включи зажигание и команду ЭБУ.':!linked('PUMP')?'Подключи разъём насоса.':removed.size?'Верни снятые детали в блок.':otherFaults.size?'Проверь переставленные детали.':f.size?'Цепь неисправна. Продолжи диагностику.':'Проверка пройдена. Подача топлива восстановлена.'
 }
 const meterHTML=`<style>
 *{box-sizing:border-box}#unit{position:relative;width:100%;aspect-ratio:1/2;container-type:inline-size;filter:drop-shadow(0 10px 12px #0009)}
@@ -1382,7 +1601,7 @@ button:active{filter:brightness(1.6)}
 .port.in:after{content:'';position:absolute;inset:7%;border-radius:50%;background:var(--wire);box-shadow:inset 1cqw 1cqw 2cqw #ffffff55,0 1cqw 2cqw black}
 .port.in:before{content:'';position:absolute;top:44%;left:25%;width:50%;height:140%;z-index:2;background:linear-gradient(90deg,#0007,#fff3,#0003),var(--wire);border-radius:2cqw}
 .line{width:1.9%;height:6%;top:94%;background:var(--wire)}
-button,.port,.dial,.glass{touch-action:none;cursor:pointer}#unit{font-family:Arial;line-height:normal;text-align:left;user-select:none;-webkit-user-select:none}#value{letter-spacing:-.7cqw;white-space:nowrap;margin-top:1cqw}.glass{white-space:nowrap;font-size:3.8cqw}</style><link rel="stylesheet" href="cluster.css?v=0.6.6.5_godot">
+button,.port,.dial,.glass{touch-action:none;cursor:pointer}#unit{font-family:Arial;line-height:normal;text-align:left;user-select:none;-webkit-user-select:none}#value{letter-spacing:-.7cqw;white-space:nowrap;margin-top:1cqw}.glass{white-space:nowrap;font-size:3.8cqw}</style><link rel="stylesheet" href="cluster.css?v=0.6.6.9_godot">
 <div id=unit><div class=shell></div><div class=face></div><div class=brand>Auto<b>Lab</b><span>M66</span></div>
 <div class=glass><span id=mode></span><span id=h></span><span id=value></span></div>
 <button style="left:12%">HOLD</button><button style="left:39%;color:#ffcb54;font-size:7cqw">☀</button><button style="left:66%">RANGE</button><div class=dial><div class=knob></div></div><div class=line style="left:59.05%;--wire:#151619"></div><div class="line redline" style="--wire:#cd2026"></div></div>`
@@ -1525,16 +1744,18 @@ function buildMeter(){
  }
 }
 
+function busVoltage(){return engine===2&&linked('ALT')?14.1:12.6}
 function model(){
+ const volts=busVoltage()
  const bridged=series()
  const bad=i=>i===0?!bridged&&(f.has(0)||removed.has('F5')):f.has(i)||i===1&&removed.has('K2')
  const cmd=ecuOn()&&test&&!bad(7),closed=cmd&&!bad(1)
  if(closed&&!bad(3)&&bad(5)&&!bad(0)){f.add(0);$('msg').textContent='Сработала защита F5. Проверь цепь перед заменой.'}
- const supply=!bad(0)&&closed&&!bad(3),ground=!bad(4),motor=!bad(6)
- const I=supply&&ground&&motor?12.6/(bad(2)?4:2):0
- const plus=bad(5)?0:supply?12.6-I*(bad(2)?2:0):ground&&motor?0:null
- const out=closed&&!bad(0)?12.6-I*(bad(2)?2:0):bad(3)?null:plus
- return {closed,I,V:extraRails([12.6,bad(0)?closed?out:null:12.6,out,plus,ground?0:motor?plus:null,0,keyFeed()?12.6:null,cmd?0:keyFeed()&&!bad(1)?12.6:null,12.6,bad(0)?closed?out:null:12.6])}
+ const supply=!bad(0)&&closed&&!bad(3),ground=!bad(4),motor=!bad(6)&&linked('PUMP')
+ const I=supply&&ground&&motor?volts/(bad(2)?4:2):0
+ const plus=bad(5)?0:supply?volts-I*(bad(2)?2:0):ground&&motor?0:null
+ const out=closed&&!bad(0)?volts-I*(bad(2)?2:0):bad(3)?null:plus
+ return {closed,I,V:extraRails([volts,bad(0)?closed?out:null:volts,out,plus,ground?0:motor?plus:null,0,keyFeed()?volts:null,cmd?0:keyFeed()&&!bad(1)?volts:null,volts,bad(0)?closed?out:null:volts])}
 }
 const blockedPin=i=>pinOwner[i]?.startsWith('K')&&installed(pinOwner[i])
 function pick(i){if(blockedPin(i)){ $('msg').textContent='Сначала сними реле K2 в блоке.';return }
@@ -1548,8 +1769,8 @@ function draw(){
  $('relay').textContent=removed.has('K2')?'K2 · снято':closed?'K2 · замкнуто':'K2 · разомкнуто'
  $('faults').querySelectorAll('input').forEach((el,i)=>el.checked=f.has(i))
  $('display').textContent=(a===b?'0.00':V[a]==null||V[b]==null?'—':(V[a]-V[b]).toFixed(2))+' V'
- $('status').textContent=I===3.15?'◐ Насос работает с потерями':I?'● Насос работает':'○ Насос остановлен'
- $('pressure').textContent='Давление   '+(I/6.3*3.5).toFixed(1)+' бар'
+ $('status').textContent=I>0&&I<5?'◐ Насос работает с потерями':I?'● Насос работает':'○ Насос остановлен'
+ $('pressure').textContent='Давление   '+(Math.min(1,I/6.3)*3.5).toFixed(1)+' бар'
  $('legend').textContent=lit?'Жёлтый — плюс   ·   голубой — масса   ·   серый — потенциал не определён   ·   пунктир — механическая связь':'Без подсветки • положение K2 показано в реальном времени'
  const color=i=>!lit?'#b8ccdc':V[i]==null?'#627180':V[i]===0?'#62baff':'#ffce60'
  const line=(i,d)=>'<path stroke="'+color(i)+'" d="'+d+'"/>'
@@ -1569,7 +1790,7 @@ function draw(){
  $('bar').textContent=$('pressure').textContent.replace('Давление','').trim()
  dashboard(I);renderBox()
 }
-let scale=1,tx=0,ty=0,spots=false
+let scale=1,tx=0,ty=0,spots=false,overview=true
 const units=[
  [.815,.30,.152,.196,'Блок','F5 защищает силовую цепь. K2 соединяет 30 и 87 по команде ЭБУ. Измерения доступны на вкладке «Схемы».'],
  [.82,.49,.16,.18,'АКБ','Источник 12,6 В. Для проверки напряжения относительно кузова выбери COM → АКБ − / G1.'],
@@ -1592,17 +1813,73 @@ function tab(build){
  $('bBtn').classList.toggle('on',!build);$('cBtn').classList.toggle('on',build)
 }
 function bench(){page('work');tab(false)}
+function minScale(){
+ const w=$('world'),s=$('scene')
+ return Math.min(.202*s.clientHeight/w.clientHeight,.81*s.clientWidth/w.clientWidth)
+}
+function aim(x,y,s){
+ scale=s;tx=.5-x*scale/1672;ty=.5-y*scale/941
+}
+function fitCar(){
+ if(inline)restoreBox()
+ if(servicing())leaveEngine()
+ overview=true
+ aim(836,-1168,minScale());view()
+}
+function focusPump(){
+ if(inline)restoreBox()
+ if(servicing())leaveEngine()
+ const w=$('world'),s=$('scene')
+ aim(495,-3020,Math.min(3.5,2.52*s.clientWidth/w.clientWidth,1.82*s.clientHeight/w.clientHeight))
+ view()
+}
+function pumpToggle(){
+ if(ign)return
+ if(linked('PUMP'))disconnected.add('PUMP')
+ else disconnected.delete('PUMP')
+ draw()
+}
+function pumpReadout(){
+ $('pumpReading').textContent=reading('PUMP').replace('\n',' · ')
+ $('pumpKey').textContent=ign?'Ключ → 0':'Ключ → I'
+ $('pumpPlug').disabled=ign
+ $('pumpPlug').textContent=linked('PUMP')?'Отключить':'Подключить'
+}
 function view(){
- updateScene()
  const world=$('world'),scene=$('scene')
- const bx=Math.max(0,(1-scene.clientWidth/world.clientWidth)/2),by=Math.max(0,(1-scene.clientHeight/world.clientHeight)/2)
- tx=Math.min(bx,Math.max(1-scale-bx,tx));ty=Math.min(by,Math.max(1-scale-by,ty))
+ if(!scene.clientWidth||!world.clientWidth)return
+ if(inline&&scale<.64)restoreBox()
+ scene.classList.toggle('far',scale<.8)
+ const low=minScale()
+ scale=Math.max(low,scale)
+ overview=scale<=low+.0001
+ const bound=(offset,lo,hi,vis)=>{
+  const half=vis/(2*scale)
+  const center=(.5-offset)/scale
+  const p=hi-lo<2*half?(lo+hi)/2:Math.min(hi-half,Math.max(lo+half,center))
+  return .5-p*scale
+ }
+ if(overview)aim(836,-1168,low)
+ else{
+  tx=bound(tx,-.22,1.22,Math.min(scene.clientWidth/world.clientWidth,scale*.86))
+  ty=bound(ty,-3760/941,1424/941,scene.clientHeight/world.clientHeight)
+ }
+ updateScene()
+ const px=tx+495/1672*scale,py=ty-3020/941*scale
+ Object.assign($('pumpTarget').style,{left:px*100+'%',top:py*100+'%',width:scale*32+'%',height:scale*37+'%'})
+ $('pumpBar').hidden=inline||servicing()||scale<.49||Math.abs(px-.5)*world.clientWidth>scene.clientWidth*.48||Math.abs(py-.5)*world.clientHeight>scene.clientHeight*.41
+ if(!$('pumpBar').hidden)pumpReadout()
  Object.assign($('coilZoom').style,{left:100*(tx+.34*scale)+'%',top:100*(ty+.33*scale)+'%',width:22*scale+'%',height:13*scale+'%'})
  $('photo').style.transform='translate('+100*tx+'%,'+100*ty+'%) scale('+scale+')'
  units.forEach(([x,y,w,h],i)=>{
   let el=$('spot'+i);el.hidden=inline||i!==0&&!spots;el.classList.toggle('plain',!spots)
   Object.assign(el.style,{left:100*(tx+(x-w/2)*scale)+'%',top:100*(ty+(y-h/2)*scale)+'%',width:100*w*scale+'%',height:100*h*scale+'%'})
  })
+ for(const {el,id,x,y} of mountButtons){
+  el.hidden=!spots||inline||servicing()||(['MAP','MAF'].includes(id)&&id!==airMode)
+  el.style.left=100*(tx+scale*x/1672)+'%'
+  el.style.top=100*(ty+scale*y/941)+'%'
+ }
  blockPosition();layoutDevices()
 }
 function focusPart(i){
@@ -1611,9 +1888,9 @@ function focusPart(i){
  scale=3;tx=.5-x*scale;ty=.5-y*scale;spots=$('meter').hidden;view()
  $('desc').textContent=label+' · '+info
 }
-function zoom(step){
- let next=Math.min(5,Math.max(1,scale+step))
- tx=.5-(.5-tx)*next/scale;ty=.5-(.5-ty)*next/scale;scale=next;view()
+function zoom(step,x=.5,y=.5){
+ const next=Math.min(6,Math.max(minScale(),scale*Math.exp(step)))
+ tx=x-(x-tx)*next/scale;ty=y-(y-ty)*next/scale;scale=next;view()
 }
 function drawer(open){
  $('rack').hidden=!open
@@ -1628,6 +1905,13 @@ function drawer(open){
  }else $('picker').focus({preventScroll:true})
 }
 function camera(scene){
+ scene.addEventListener('wheel',e=>{
+  if(selectedUnit||!$('rack').hidden||e.target.closest('.device,#pumpBar,#service,#tray,#wiring'))return
+  if(inline&&e.deltaY>0)restoreBox()
+  e.preventDefault()
+  const b=$('world').getBoundingClientRect()
+  zoom(-Math.max(-.45,Math.min(.45,e.deltaY*(e.deltaMode===1?.06:.0025))),(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height)
+ },{passive:false})
  const fingers=new Map()
  let base=null,skip=false,part=false,wasOpen=false
  function sample(){
@@ -1638,9 +1922,10 @@ function camera(scene){
  function reset(){fingers.clear();base=null;skip=false}
  scene.addEventListener('pointerdown',e=>{
   if(!fingers.size){skip=false;part=!!e.target.closest('[data-cyl]');wasOpen=servicing()}
-  if($('scene').querySelector('.carrying')||!$('rack').hidden||e.button!==0||e.target.closest('.device,#angle,#picker,.z,#rack,#minis,#box')||fingers.size>=2)return
+  if($('scene').querySelector('.carrying')||!$('rack').hidden||e.button!==0||e.target.closest('.device,#pumpBar,#picker,.z,#rack,#minis,#box')||fingers.size>=2)return
   fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
   if(fingers.size===2){
+   if(inline)restoreBox()
    skip=true;part=false;cancelLift()
    document.dispatchEvent(new Event('cancelcable'))
    if(!wasOpen&&servicing())leaveEngine()
@@ -1655,7 +1940,7 @@ function camera(scene){
   const p=sample(),r=$('world').getBoundingClientRect()
   if(!skip&&Math.hypot((p.x-base.x)*r.width,(p.y-base.y)*r.height)<6)return
   skip=true
-  scale=Math.max(1,Math.min(5,base.scale*(base.d?p.d/base.d:1)))
+  scale=Math.max(minScale(),Math.min(6,base.scale*(base.d?p.d/base.d:1)))
   tx=p.x-(base.x-base.tx)*scale/base.scale
   ty=p.y-(base.y-base.ty)*scale/base.scale
   view()
@@ -1667,7 +1952,7 @@ function camera(scene){
  }
  for(const event of ['pointerup','pointercancel','lostpointercapture'])scene.addEventListener(event,end)
  scene.addEventListener('click',e=>{
-  if(skip&&e.detail&&!e.target.closest('.device,#angle,#picker,.z,#minis,#box')){e.preventDefault();e.stopPropagation()}
+  if(skip&&e.detail&&!e.target.closest('.device,#pumpBar,#picker,.z,#minis,#box')){e.preventDefault();e.stopPropagation()}
  },true)
  window.addEventListener('blur',reset)
  window.addEventListener('resize',reset)
@@ -1767,19 +2052,20 @@ function setKey(n){
  }
  draw()
 }
-function speed(stage,gas){return stage===1?240:stage===2?820+Math.round(gas*51.8):0}
+function speed(stage){const gas=Math.min(actualGas(),linked(airMode)?100:35);return stage===1?240:stage===2?820+Math.round(gas*51.8):0}
 function dashboard(I){
  if(!ready)return
  renderEngine()
  if(!ign||engine===2&&!canRun(I))stopMotor()
  if(canRun(I)&&canCrank())$('launch').textContent=''
- const r=speed(engine,+$('gas').value)
+ const r=speed(engine)
  $('turnKey').className=!ign?'off':engine===1?'starting':''
  $('lampShade').hidden=ign&&engine!==2
  $('needle').style.transform='rotate('+(-118+r/8000*236)+'deg)'
  $('cluster').classList.toggle('lit',ign&&engine!==2)
  $('gas').style.setProperty('--fill',$('gas').value+'%')
  temperature()
+ refreshUnit()
  updateScene()
  $('rpm').textContent=r;$('carRpm').textContent=r+' об/мин'
  $('motorState').textContent=['Двигатель заглушён','Стартер…',firing()<4?'Пропуски зажигания':'Двигатель запущен'][engine]
@@ -1943,8 +2229,10 @@ function setupCabin(){
  for(const id of ['dash','meter']){
   dragPanel($(id))
  }
- buildMeter();ready=true;layoutDevices();draw()
- const refresh=()=>{if(!$('car').hidden){if(inline)focusBlock();else view()}}
+ buildMeter();ready=true
+ if(innerHeight>innerWidth&&!$('dash').hidden)fold('dash')
+ fitCar();layoutDevices();draw()
+ const refresh=()=>{if(!$('car').hidden){if(inline)focusBlock();else if(overview)fitCar();else view()}}
  addEventListener('resize',refresh)
  if(window.ResizeObserver)new ResizeObserver(refresh).observe($('scene'))
 }
