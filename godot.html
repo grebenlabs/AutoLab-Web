@@ -291,7 +291,7 @@ body:has(#car.servicing:not([hidden])) header{display:none}
 #mobile #keyRow{display:grid;gap:8px;padding:8px}
 #mobile #dash #motorState{margin:4px}
 }
-/* 0.6.6.9_godot — рабочая область автомобиля */
+/* 0.6.6.10_godot — рабочая область автомобиля */
 body{font-family:Arial,sans-serif;background:#080b0f}
 body:has(#car:not([hidden])) header{display:none}
 #car{max-width:none}
@@ -482,8 +482,8 @@ body:has(#rack:not([hidden])){overflow:hidden}
 .running #photo .piece.unlocked,.running #photo .piece.dest{opacity:.55}
 #boot{position:fixed;inset:0;background:#101820;z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 #boot[hidden]{display:none}#boot a,#rack a{color:#7edbc2;font-size:13px}
-</style><link rel="stylesheet" href="cluster.css?v=0.6.6.9_godot">
-<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.6.6.9_godot</small></header>
+</style><link rel="stylesheet" href="cluster.css?v=0.6.6.10_godot">
+<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Схемы</button><small>v0.6.6.10_godot</small></header>
 <div id="garage" hidden>
  <div class="gtop"><button onclick="inspectUnit('')">‹ К автомобилю</button><strong>1.6 MPI · 16V</strong></div>
  <div class="gtabs">
@@ -520,7 +520,7 @@ body:has(#rack:not([hidden])){overflow:hidden}
 <button id="pumpPlug" onclick="pumpToggle()"></button></div>
 <div id=rack hidden role=dialog aria-label="Инструменты">
 <div class=top><strong>Auto<span>Lab</span></strong><button aria-label="Закрыть меню" onclick="drawer(false)">×</button></div>
-<small>Разработано в GrebenLabs · 0.6.6.9_godot</small><a href="./index.html">Классическая версия</a> <a href="godot-license.txt">Godot MIT</a> <a href="godot-copyright.txt">Лицензии</a>
+<small>Разработано в GrebenLabs · 0.6.6.10_godot</small><a href="./index.html">Классическая версия</a> <a href="godot-license.txt">Godot MIT</a> <a href="godot-copyright.txt">Лицензии</a>
 <h4>Приборы</h4><div class=pairs>
 <button id=menuDash onclick="instrument('dash')">Приборная панель</button>
 <button id=menuMeter onclick="instrument('meter')">Мультиметр</button>
@@ -624,7 +624,7 @@ body:has(#rack:not([hidden])){overflow:hidden}
 <div id=probe66 hidden></div>
 <dialog id=mDialog><div id=mBig></div><div id=mTools><b>AutoLab · M66</b><p id=mHelp></p><p>Поверните ручку или коснитесь режима. Нажмите на гнездо для подключения провода.</p><p>RANGE — следующий предел. Удерживайте для AUTO.</p>
 <button onclick="range66(true)">AUTO</button> <button id=mSample onclick="mm.freeze=null;mm.sample=(mm.sample+1)%(mm.k===5?3:2);draw()"></button> <button id=mFix onclick="mm.fuses.fill(false);choose66(0)">Заменить защиту</button> <button onclick="$('mDialog').close()">Готово</button></div></dialog>
-<div id=boot><strong>Auto<span>Lab</span></strong><div id=bootText>Загрузка Godot · 0.6.6.9_godot</div><a href="./index.html">Открыть классическую 0.6.6</a></div>
+<div id=boot><strong>Auto<span>Lab</span></strong><div id=bootText>Загрузка Godot · 0.6.6.10_godot</div><a href="./index.html">Открыть классическую 0.6.6</a></div>
 <script src="lab.js"></script><script>
 const $=id=>document.getElementById(id)
 const names=['АКБ +','K2 30','K2 87','X1/1 плюс насоса','X1/2 масса насоса','АКБ − / G1','K2 86','K2 85','F5 вход','F5 выход']
@@ -1601,7 +1601,7 @@ button:active{filter:brightness(1.6)}
 .port.in:after{content:'';position:absolute;inset:7%;border-radius:50%;background:var(--wire);box-shadow:inset 1cqw 1cqw 2cqw #ffffff55,0 1cqw 2cqw black}
 .port.in:before{content:'';position:absolute;top:44%;left:25%;width:50%;height:140%;z-index:2;background:linear-gradient(90deg,#0007,#fff3,#0003),var(--wire);border-radius:2cqw}
 .line{width:1.9%;height:6%;top:94%;background:var(--wire)}
-button,.port,.dial,.glass{touch-action:none;cursor:pointer}#unit{font-family:Arial;line-height:normal;text-align:left;user-select:none;-webkit-user-select:none}#value{letter-spacing:-.7cqw;white-space:nowrap;margin-top:1cqw}.glass{white-space:nowrap;font-size:3.8cqw}</style><link rel="stylesheet" href="cluster.css?v=0.6.6.9_godot">
+button,.port,.dial,.glass{touch-action:none;cursor:pointer}#unit{font-family:Arial;line-height:normal;text-align:left;user-select:none;-webkit-user-select:none}#value{letter-spacing:-.7cqw;white-space:nowrap;margin-top:1cqw}.glass{white-space:nowrap;font-size:3.8cqw}</style><link rel="stylesheet" href="cluster.css?v=0.6.6.10_godot">
 <div id=unit><div class=shell></div><div class=face></div><div class=brand>Auto<b>Lab</b><span>M66</span></div>
 <div class=glass><span id=mode></span><span id=h></span><span id=value></span></div>
 <button style="left:12%">HOLD</button><button style="left:39%;color:#ffcb54;font-size:7cqw">☀</button><button style="left:66%">RANGE</button><div class=dial><div class=knob></div></div><div class=line style="left:59.05%;--wire:#151619"></div><div class="line redline" style="--wire:#cd2026"></div></div>`
