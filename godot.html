@@ -291,7 +291,7 @@ body:has(#car.servicing:not([hidden])) header{display:none}
 #mobile #keyRow{display:grid;gap:8px;padding:8px}
 #mobile #dash #motorState{margin:4px}
 }
-/* 0.6.7-hybrid — рабочая область автомобиля */
+/* 0.6.7.1-hybrid — рабочая область автомобиля */
 body{font-family:Arial,sans-serif;background:#080b0f}
 body:has(#car:not([hidden])) header{display:none}
 #car{max-width:none}
@@ -482,8 +482,8 @@ body:has(#rack:not([hidden])){overflow:hidden}
 .running #photo .piece.unlocked,.running #photo .piece.dest{opacity:.55}
 #boot{position:fixed;inset:0;background:#101820;z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 #boot[hidden]{display:none}#boot a,#rack a{color:#7edbc2;font-size:13px}
-</style><link rel="stylesheet" href="cluster.css?v=0.6.7-hybrid">
-<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Эксперименты</button><small>v0.6.7-hybrid</small></header>
+</style><link rel="stylesheet" href="cluster.css?v=0.6.7.1-hybrid">
+<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Эксперименты</button><small>v0.6.7.1-hybrid</small></header>
 <div id="garage" hidden>
  <div class="gtop"><button onclick="inspectUnit('')">‹ К автомобилю</button><strong>1.6 MPI · 16V</strong></div>
  <div class="gtabs">
@@ -514,18 +514,18 @@ body:has(#rack:not([hidden])){overflow:hidden}
 <div id=world><canvas width="1672" height="941" id=gd></canvas><button id=coilZoom aria-label="Катушки зажигания" onclick="enterEngine()"></button>
 <button id="pumpTarget" aria-label="Бензонасос в багажнике" onclick="focusPump()"></button><div id=photo></div>
 </div><svg id=leads></svg><div id=minis><button hidden id=minidash onclick="fold('dash')">↗ Панель</button><button hidden id=minimeter onclick="fold('meter')">↗ V ⎓</button></div>
-<button id=picker aria-expanded=false aria-controls=rack onclick="drawer(true)"><span>☰</span>Инструменты</button>
+<button id=picker aria-expanded=false aria-controls=rack aria-label="Инструменты" onclick="drawer($('rack').hidden)">☰</button>
 <div id="pumpBar" hidden><div><b>Бензонасос · F5 / K2</b><div id="pumpReading"></div></div>
 <button id="pumpKey" onclick="setKey(ign?0:1)"></button>
 <button id="pumpPlug" onclick="pumpToggle()"></button></div>
 <div id=rack hidden role=dialog aria-label="Инструменты">
 <div class=top><strong>Auto<span>Lab</span></strong><button aria-label="Закрыть меню" onclick="drawer(false)">×</button></div>
-<small>Разработано в GrebenLabs · 0.6.7-hybrid</small><a href="./index.html">Классическая версия</a> <a href="godot-license.txt">Godot MIT</a> <a href="godot-copyright.txt">Лицензии</a>
+<small>Разработано в GrebenLabs · 0.6.7.1-hybrid</small><a href="./index.html">Классическая версия</a> <a href="godot-license.txt">Godot MIT</a> <a href="godot-copyright.txt">Лицензии</a>
 <h4>Приборы</h4><div class=pairs>
 <button id=menuDash onclick="instrument('dash')">Приборная панель</button>
 <button id=menuMeter onclick="instrument('meter')">Мультиметр M66</button>
 <button data-float="scopeDev" onclick="lab.open('scopeDev')">Осциллограф</button><button data-float="scanTab" onclick="lab.open('scanTab')">Сканер G1</button>
-<button data-float="circuit" onclick="lab.open('circuit')">Электросхема</button><button onclick="lab.tray()">Лоток деталей</button>
+<button onclick="lab.full()">Схема подключения</button><button data-float="circuit" onclick="lab.open('circuit')">Листы AutoLab</button><button onclick="lab.tray()">Лоток деталей</button>
 </div><h4>Автомобиль</h4><div class=pairs>
 <button onclick="inspectUnit('BODY')">Весь автомобиль</button><button onclick="inspectUnit('PUMP')">Бензонасос</button>
 <button onclick="inspectUnit('CKP')">Датчики</button><button onclick="inspectUnit('INJ1')">Механизмы</button>
@@ -624,9 +624,9 @@ body:has(#rack:not([hidden])){overflow:hidden}
 <section id=tools><h3 id=head></h3><div id=faults></div><footer><select id=part></select><button onclick="fix()">Выполнить</button><button id=check class=on onclick="verify()">Проверить ремонт</button></footer><div id=msg role=status></div></section>
 <details><summary style="padding:16px;cursor:pointer">Как проверить цепь</summary><p>В практике подсветка переключается. В профессиональном режиме и на экзамене доступна только документация. Реле может замкнуться даже при перегоревшем F5. Включи зажигание и команду ЭБУ. Это непрерывный тест насоса. Проверь напряжение между X1/1 и X1/2, затем каждый контакт относительно минуса АКБ. Сними K2 при выключенном зажигании. Для проверки колодки сравни 86 и 85, затем 30 и 87. Для ремонта выключи зажигание. При КЗ сначала восстанови провод, затем замени F5. В практике найди причину отсутствия или снижения давления.</p><small>Условная учебная схема. АКБ 12,6 В, мотор 2 Ом, плохой контакт 2 Ом. Упрощённое давление без остатка. Прочерк означает изолированную точку. Схема не предназначена для ремонта реального авто.</small></details></div></main>
 <div id=probe66 hidden></div>
-<dialog id=mDialog><div id=mBig></div><div id=mTools><b>AutoLab · M66</b><p id=mHelp></p><p>Поверните ручку или коснитесь режима. Нажмите на гнездо для подключения провода.</p><p>RANGE — следующий предел. Удерживайте для AUTO.</p>
+<dialog id=mDialog><div id=mBig></div><div id=mTools><b>AutoLab · M66</b><div id=probeOptions></div><p id=mHelp></p><p>Поверните ручку или коснитесь режима. Нажмите на гнездо для подключения провода.</p><p>RANGE — следующий предел. Удерживайте для AUTO.</p>
 <button onclick="range66(true)">AUTO</button> <button id=mSample onclick="mm.freeze=null;mm.sample=(mm.sample+1)%(mm.k===5?3:2);draw()"></button> <button id=mFix onclick="mm.fuses.fill(false);choose66(0)">Заменить защиту</button> <button onclick="$('mDialog').close()">Готово</button></div></dialog>
-<div id=boot><strong>Auto<span>Lab</span></strong><div id=bootText>Загрузка Godot · 0.6.7-hybrid</div><a href="./index.html">Открыть классическую 0.6.6</a></div>
+<div id=boot><strong>Auto<span>Lab</span></strong><div id=bootText>Загрузка Godot · 0.6.7.1-hybrid</div><a href="./index.html">Открыть классическую 0.6.6</a></div>
 <script src="lab.js"></script><script>
 const $=id=>document.getElementById(id)
 const names=['АКБ +','K2 30','K2 87','X1/1 плюс насоса','X1/2 масса насоса','АКБ − / G1','K2 86','K2 85','F5 вход','F5 выход']
@@ -1582,7 +1582,7 @@ button:active{filter:brightness(1.6)}
 .port.in:after{content:'';position:absolute;inset:7%;border-radius:50%;background:var(--wire);box-shadow:inset 1cqw 1cqw 2cqw #ffffff55,0 1cqw 2cqw black}
 .port.in:before{content:'';position:absolute;top:44%;left:25%;width:50%;height:140%;z-index:2;background:linear-gradient(90deg,#0007,#fff3,#0003),var(--wire);border-radius:2cqw}
 .line{width:1.9%;height:6%;top:94%;background:var(--wire)}
-button,.port,.dial,.glass{touch-action:none;cursor:pointer}#unit{font-family:Arial;line-height:normal;text-align:left;user-select:none;-webkit-user-select:none}#value{letter-spacing:-.7cqw;white-space:nowrap;margin-top:1cqw}.glass{white-space:nowrap;font-size:3.8cqw}</style><link rel="stylesheet" href="cluster.css?v=0.6.7-hybrid">
+button,.port,.dial,.glass{touch-action:none;cursor:pointer}#unit{font-family:Arial;line-height:normal;text-align:left;user-select:none;-webkit-user-select:none}#value{letter-spacing:-.7cqw;white-space:nowrap;margin-top:1cqw}.glass{white-space:nowrap;font-size:3.8cqw}</style><link rel="stylesheet" href="cluster.css?v=0.6.7.1-hybrid">
 <div id=unit><div class=shell></div><div class=face></div><div class=brand>Auto<b>Lab</b><span>M66</span></div>
 <div class=glass><span id=mode></span><span id=h></span><span id=value></span></div>
 <button style="left:12%">HOLD</button><button style="left:39%;color:#ffcb54;font-size:7cqw">☀</button><button style="left:66%">RANGE</button><div class=dial><div class=knob></div></div><div class=line style="left:59.05%;--wire:#151619"></div><div class="line redline" style="--wire:#cd2026"></div></div>`
@@ -1716,9 +1716,9 @@ function buildMeter(){
     el.onpointercancel=el.onlostpointercapture=()=>{ghost.hidden=true;el.onpointermove=null}
     el.onpointerup=p=>{
      ghost.hidden=true
-     const t=document.elementFromPoint(p.clientX,p.clientY)?.closest('.point,[data-seat]')
+     const t=document.elementFromPoint(p.clientX,p.clientY)?.closest('.point,[data-seat],[data-pin],[data-map-pin]')
      if(!t)return
-     const n=t.dataset.seat?socketAt(t.dataset.seat,p.clientX,p.clientY):Number(t.id.slice(2))
+     const n=t.dataset.seat?socketAt(t.dataset.seat,p.clientX,p.clientY):Number(t.dataset.mapPin??t.dataset.pin??t.id.slice(2))
      if(n!=null){dragged=true;pinSelect(+(i===2),n)}
     }
    }
@@ -2107,7 +2107,7 @@ function locate(el,x,y){
  const safeLeft=$('picker').offsetLeft,safeRight=parseFloat(getComputedStyle($('scene').querySelector('.z')).right)||0
  el.style.left=Math.min(w,Math.max(safeLeft,Math.min(w-safeRight,bound(x)*w)))+'px'
  const button=$('picker')
- const minY=bound(x)*w<button.offsetLeft+button.offsetWidth?button.offsetTop+button.offsetHeight+2:0
+ const minY=0
  el.style.top=Math.min(h,Math.max(minY,bound(y)*h))+'px'
  el.style.bottom='auto'
 }
@@ -2116,7 +2116,7 @@ function layoutDevices(){
  const s=$('scene')
  for(const el of [$('meter'),$('dash')]){
   if(el.hidden)continue
-  const margin=$('picker').offsetTop+$('picker').offsetHeight+4
+  const margin=26
   const factor=Math.min(sizes.get(el)||1,(freeHeight()-8-margin)/el.offsetHeight,(s.clientWidth-8)/el.offsetWidth)
   el.style.transform='scale('+factor+')'
   const portrait=s.clientHeight>s.clientWidth
@@ -2156,7 +2156,7 @@ function dragPanel(el){
  el.addEventListener('pointerdown',e=>{
   if(e.button!==0||pts.size>=2)return
   el.style.zIndex=++frontZ
-  if(e.target.closest('button,input,select,label,option'))return
+  if(e.target.closest('button,input,select,label,option')||e.composedPath()[0].closest('.port,.glass,button'))return
   pts.set(e.pointerId,{x:e.clientX,y:e.clientY})
   if(pts.size===2){multi=true;lastTap=null}
   begin();anchor.control=e.composedPath()[0].closest('.legend');el.setPointerCapture(e.pointerId);el.classList.add('carrying')
@@ -2294,6 +2294,9 @@ function electrical(){
 
 start()
 if(document.createElement)mount()
+ $('meter').querySelectorAll('label').forEach(l=>$('probeOptions').append(l))
+ $('picker').before(Object.assign(document.createElement('button'),{hidden:true}));document.body.append($('picker'))
+ $('picker').style.display='block'
 try{
 const gdEngine=new Engine({canvas:$('gd'),canvasResizePolicy:0,executable:'lab',focusCanvas:false,ensureCrossOriginIsolationHeaders:false,persistentPaths:[],onProgress:(a,b)=>{if(b)$('bootText').textContent='Godot · '+Math.round(100*a/b)+'%'}})
 gdEngine.startGame().catch(bootError)
@@ -2394,17 +2397,13 @@ body #car #rack h4{letter-spacing:.1em;text-transform:uppercase;font-size:12px}
 #diagSvg .amps{stroke-dasharray:6 18;animation:travel .9s linear infinite}
 @keyframes travel{to{stroke-dashoffset:-24}}
 #cap{font-size:13px;padding:8px;color:#c8dce6;min-height:36px}
-#shelf{position:fixed;bottom:env(safe-area-inset-bottom);left:50%;transform:translateX(-50%);z-index:39000;background:#edf2f7;color:#273d50;max-width:96vw;border-radius:12px 12px 0 0;border-top:3px solid #fcb744;box-shadow:0 -4px 18px #0005;text-align:center}
-#shelf button{white-space:nowrap;background:#fff;color:#1c3548}
-#bins{display:flex;gap:8px;overflow:auto;padding:10px;max-width:90vw}
-#shelf:not(.expanded) #bins{display:none}
 #tipHybrid{position:fixed;bottom:50px;left:50%;transform:translateX(-50%);z-index:60000;padding:12px;background:#102635;color:white;border:1px solid #59809a;border-radius:12px;pointer-events:none}
 #car #meter{background:linear-gradient(145deg,#ffa635,#cd650b);border:0;padding:7px;border-radius:16px}
 #car #meter .grip,#car #meter label,#car #meter small{background:#202d39;color:white;padding:3px}
 #car #meter #meterView{background:#202d39;border-radius:6px}
 #car #scene #meter{background:linear-gradient(145deg,#ffa635,#cd650b);border:0}
 #car #scene #meter .grip{color:#fff}
-#shelf:not(.expanded){opacity:.9}
+
 body:has(#box:not([hidden])) #shelf,body:has(#car.wrench) #shelf{display:none}
 #rack .pairs button{min-height:36px}
 #circuit .opts button{white-space:nowrap}
@@ -2415,6 +2414,58 @@ body:has(#box:not([hidden])) #shelf,body:has(#car.wrench) #shelf{display:none}
  #scanTab .tabScreen{height:325px}
 }
 </style>
+<style>#shelf{position:fixed;left:0;right:0;bottom:0;z-index:50;background:linear-gradient(180deg,#f4f6f8,#dde3e9);color:#22303c;border-top:3px solid var(--amber);transform:translateY(calc(100% - 26px));transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 -8px 30px #0009}
+#shelf.expanded{transform:translateY(0)}
+#shelfBtn{height:26px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;color:#5a6b7a;cursor:pointer}
+#bins{display:flex;gap:14px;align-items:center;padding:10px 16px 14px;min-height:88px;overflow-x:auto}
+.titem{flex:0 0 auto;width:88px;text-align:center;cursor:grab}
+.titem .ic{width:64px;height:64px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:30px;background:radial-gradient(circle,#bfe3ff,#8fc4ef00 70%)}
+.titem.new .ic{background:radial-gradient(circle,#f8ff9e,#e8ff5400 70%)}
+.titem .nm{font-size:10px;line-height:1.2;color:#41525f;margin-top:2px}
+.titem .acts{display:flex;gap:3px;justify-content:center;margin-top:3px}
+.titem .acts button{padding:2px 5px;font-size:10px;border-radius:5px;background:#fff;color:#22303c;border:1px solid #b9c4cd}
+body #picker{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:52000;width:32px;height:62px;border-radius:0 14px 14px 0;background:#f4f6f8;color:#22303c;border:none;font-size:17px;box-shadow:2px 0 12px #0008}
+#carWin.panel{position:fixed;z-index:45;background:linear-gradient(180deg,#1c2936f6,#131e29f6);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 44px #000c;backdrop-filter:blur(7px);display:none;flex-direction:column;max-height:calc(100vh - 132px)}
+#carWin.panel.open{display:flex}
+#carWin.panel .ph{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);cursor:move;font-weight:700}
+#carWin.panel .ph .dot{width:9px;height:9px;border-radius:50%;background:var(--amber)}
+#carWin.panel .ph .x{margin-left:auto;cursor:pointer;color:var(--mut);padding:2px 8px}
+#carWin.panel .pb{padding:12px;overflow:auto}
+#carWin{left:8%;top:110px;width:min(760px,86vw);height:min(520px,62vh);display:none}
+#carWin.open{display:flex}
+#carWin .pb{padding:0;flex:1;position:relative;overflow:hidden}
+#carWinSvg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#carWin .rz{position:absolute;right:2px;bottom:2px;width:20px;height:20px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 45%,var(--amber) 45%,var(--amber) 55%,transparent 55%,transparent 65%,var(--amber) 65%,var(--amber) 75%,transparent 75%)}
+.flow{stroke-dasharray:4 11;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-15}}
+:root{--line:#364558;--cyan:#38b6ff;--mut:#a8bed0}
+body #picker{padding:0;cursor:pointer;line-height:1;font-family:system-ui;touch-action:manipulation}
+body.experiment #picker,body.experiment #carWin{display:none!important}
+#car #rack{padding-left:34px!important}
+#shelf{z-index:39000;bottom:env(safe-area-inset-bottom);font:13px system-ui}
+#shelf button.titem{background:none;border:0;padding:0}
+@media(hover:hover){#shelf:hover{transform:translateY(0)}}
+.floater.bare{background:transparent!important;box-shadow:none!important;border:none!important;border-radius:0!important;overflow:visible!important;touch-action:none;user-select:none;filter:none}
+.bare :is(#scopeDev,#scanTab){filter:drop-shadow(0 16px 22px #0009)}
+#scanTab .tabScreen{height:min(430px,56dvh);touch-action:pan-y}
+#scanTab .tabBody{font-family:system-ui;overflow:auto;touch-action:pan-y}
+#scanTab .tileGrid{grid-template-columns:1.55fr 1fr 1fr}
+#scanTab .tile{overflow-wrap:normal;word-break:normal;line-height:1.55}
+#scanTab .tile .tl{font:700 11px/1.5 system-ui}
+#scanTab .tileRow .tl{font-size:9px}
+#scanTab .tabNav span{font-size:16px}
+#car #scene #meter,#mobile #meter,body #car #meter{background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;padding:0!important;touch-action:none}
+body #meter>.grip,body #meter>small,body #meter>label{display:none!important}
+body #car #scene #meter #meterView,body #meter #meterView{width:100%;margin:0;background:transparent!important}
+#probeOptions label{display:flex;gap:4px;margin:6px 0}
+#probeOptions select{min-width:0;width:100%}
+#carWin.panel{touch-action:none;max-height:calc(100dvh - 32px);max-width:98vw;user-select:none}
+#carWin .pb{min-height:0;background:#f7f9fb}
+#carWin .ph{touch-action:none;cursor:grab}
+#carWin .rz{z-index:2;touch-action:none}
+#carWin .ph .x{font-size:18px}
+#carWinSvg text{font-family:system-ui,sans-serif}
+</style><div class="panel" id="carWin"><div class="ph"><span class="dot" style="background:var(--cyan)"></span>Схема подключения<span class="x">✕</span></div><div class="pb"><svg id="carWinSvg" viewBox="0 0 1400 1000" preserveAspectRatio="xMidYMid meet"></svg><div class="rz"></div></div></div>
 <div id="scopeDev"><div class="holster"><div class="body" id="scopeBody">
  <div class="brand"><span>OSCILLOSCOPE</span><span style="color:#8ba3b8">2CH · AutoLab</span></div>
  <div class="lcdwrap">
@@ -2451,7 +2502,8 @@ body:has(#box:not([hidden])) #shelf,body:has(#car.wrench) #shelf{display:none}
 <div id="paper"><svg id="diagSvg" xmlns="http://www.w3.org/2000/svg"></svg></div>
 <div id="cap"></div>
 </div>
-<section id="shelf" hidden><div id="bins"></div><button id="shelfBtn">⌃ Лоток</button></section>
+<div id="shelf"><div id="shelfBtn">🔧 Лоток компонентов</div><div id="bins"><span style="color:#7d8b96">Перетащите удалённые компоненты сюда.</span></div></div>
+
 <div id="tipHybrid" hidden></div>
 <script>
 window.lab=(()=>{
@@ -2459,10 +2511,10 @@ window.lab=(()=>{
  let z=24000,last='',flow=true,screen='home',ident=false,forceUntil=0,forced='',frame=null
  function toast(s){$('tipHybrid').hidden=false;$('tipHybrid').textContent=s;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('tipHybrid').hidden=true,2400)}
  function bound(p){
-  const k=Math.min(p.k,(innerWidth-8)/p.el.offsetWidth,(innerHeight-12)/p.el.offsetHeight)
+  const k=Math.min(p.k,(innerWidth-12)/p.el.offsetWidth,(innerHeight-38)/p.el.offsetHeight)
   p.el.style.transform='scale('+k+')'
   p.x=Math.max(2,Math.min(innerWidth-p.el.offsetWidth*k-2,p.x))
-  p.y=Math.max(3,Math.min(innerHeight-p.el.offsetHeight*k-3,p.y))
+  p.y=Math.max(3,Math.min(innerHeight-p.el.offsetHeight*k-29,p.y))
   p.el.style.left=p.x+'px';p.el.style.top=p.y+'px'
  }
  function open(id,show){
@@ -2473,9 +2525,30 @@ window.lab=(()=>{
   const el=document.createElement('section');el.className='floater';el.style.width=w+'px';el.hidden=true
   el.innerHTML='<div class="handle"><b>⠿　'+title+'</b><button title="Уменьшить окно">−</button><button title="Увеличить окно">+</button><button title="Закрыть">×</button></div>'
   el.append($(id));document.body.append(el)
-  const p=panels[id]={el,x,y,k:1}
+  const p=panels[id]={el,x:id==='scanTab'?Math.max(4,innerWidth-w-16):x,y,k:1}
   el.addEventListener('pointerdown',()=>el.style.zIndex=++z,true)
   const h=el.firstChild
+  if(id!=='circuit'){
+   el.classList.add('bare')
+   h.remove()
+   const contacts=new Map()
+   const sample=()=>{const [a,b=a]=contacts.values();return [(a.x+b.x)/2,(a.y+b.y)/2,Math.hypot(a.x-b.x,a.y-b.y)]}
+   el.addEventListener('pointerdown',e=>{
+    if(e.target.closest('button,select,input,.tabScreen,.menu,.tabNav')||contacts.size>=2)return
+    el.setPointerCapture(e.pointerId);contacts.set(e.pointerId,{x:e.clientX,y:e.clientY})
+   })
+   el.onpointermove=e=>{
+    if(!contacts.has(e.pointerId))return
+    const [x,y,d]=sample()
+    contacts.set(e.pointerId,{x:e.clientX,y:e.clientY})
+    const [u,v,l]=sample()
+    if(d>5&&l>5)p.k=Math.min(1.6,Math.max(.38,p.k*l/d))
+    p.x+=u-x;p.y+=v-y;bound(p)
+   }
+   el.onpointerup=el.onlostpointercapture=el.onpointercancel=e=>contacts.delete(e.pointerId)
+   el.ondblclick=e=>{if(!e.target.closest('button,.tabScreen,.menu')){p.k=p.k>.8?.65:1;bound(p)}}
+   continue
+  }
   h.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(i===2)return open(id,false);p.k=Math.min(1.7,Math.max(.45,p.k+(i?.1:-.1)));bound(p)})
   for(const handle of [h,el.querySelector('.tabHandle,.brand')].filter(Boolean)){
    handle.onpointerdown=e=>{
@@ -2702,7 +2775,7 @@ $('dOK').onclick=closeScMenu;
  $('scPower').onclick=()=>{sc.on=!sc.on;sc.run=sc.on}
  $('runBtn').onclick=()=>{sc.run=!sc.run;$('runBtn').textContent=sc.run?'HOLD/RUN':'RUN'}
  $('autoBtn').onclick=()=>{scopeAuto();sc.run=true}
- const TILES=[['diag','🔧','Интеллектуальная диагностика'],['live','📊','Live Data'],['act','⚙️','Тест актуаторов'],['info','🚗','Информация об авто'],['sch','🗺','Схема подключения'],['rep','🖨','Отчёт']];
+ const TILES=[['diag','🔧','Интеллектуальная диагностика'],['live','📊','Live Data'],['act','⚙️','Тест актуаторов'],['info','🚗','Информация об авто'],['sch','🗺','Схема подключения'],['rep','🖨','Отчёт / печать']];
 const TILES2=[['dtc','📕','Коды'],['clear','🧽','Стереть'],['freeze','❄️','Freeze Frame'],['set','⚙️','Настройки']];
 
  const connected=()=>ecuOn()&&sound('F9')
@@ -2744,7 +2817,7 @@ const TILES2=[['dtc','📕','Коды'],['clear','🧽','Стереть'],['free
   if(id==='close')return open('scanTab',false)
   if(id==='back')id='home'
   if(id==='report')id='rep'
-  if(id==='sch'){open('circuit',true);return}
+  if(id==='sch'){full();return}
   if(id==='identify'){ident=true;id='diag'}
   if(['pump','fan'].includes(id))return action(id)
   if(id==='erase'&&connected()){codes.clear();frame=null;id='dtc'}
@@ -2758,7 +2831,7 @@ const TILES2=[['dtc','📕','Коды'],['clear','🧽','Стереть'],['free
   $('tabBack').style.visibility=screen==='home'?'hidden':'visible'
   t.textContent=([...TILES,...TILES2].find(i=>i[0]===screen)||[0,0,'GREBEN SCAN · G1'])[2]
   let html=''
-  const tiles=(arr,cls)=>'<div class="'+cls+'">'+arr.map(([id,icon,label])=>'<div class="tile" data-t="'+id+'"><span class="ti">'+icon+'</span><span class="tl">'+label+'</span></div>').join('')+'</div>'
+  const tiles=(arr,cls)=>'<div class="'+cls+'">'+arr.map(([id,icon,label])=>'<div class="tile '+(cls==='tileGrid'?'big':'')+'" data-t="'+id+'"><span class="ti">'+icon+'</span><span class="tl">'+label+'</span></div>').join('')+'</div>'
   if(screen==='home')html=tiles(TILES,'tileGrid')+tiles(TILES2,'tileRow')+'<div class="sCard">AutoLab · 1.6 MPI · '+(connected()?'Связь с ЭБУ':'Нет связи')+'</div>'
   else if(screen==='info')html=table([['Автомобиль','AutoLab 1.6 MPI'],['Цилиндры','4 · 16V'],['Впуск',airMode],['Питание OBD','F9']])
   else if(screen==='set')html=btn('toggle','Анимация тока · '+(flow?'вкл':'выкл'))
@@ -2775,6 +2848,215 @@ const TILES2=[['dtc','📕','Коды'],['clear','🧽','Стереть'],['free
  $('tabBody').onclick=e=>{const el=e.target.closest('[data-t]');if(!el)return;if(el.dataset.t==='toggle'){$('flow').onclick();renderTab()}else go(el.dataset.t)}
  $('tabBack').onclick=()=>go('home')
  document.querySelectorAll('.tabNav span').forEach(el=>el.onclick=()=>go(el.dataset.nav))
+ let fullOpened=false
+ const {full,refreshMap}=(()=>{
+const WC={rd:'#e03131',br:'#8a5a2b',sw:'#20242a',ge:'#ffd43b',gn:'#2f9e44',bl:'#1971c2',ws:'#eef2f5',gy:'#8d99a6',or:'#f76707',vi:'#7048e8'};
+const WNAME={rd:'красный',br:'коричневый',sw:'чёрный',ge:'жёлтый',gn:'зелёный',bl:'синий',ws:'белый',gy:'серый',or:'оранжевый',vi:'фиолетовый'};
+const NODES=['B+','B-','BUS','F2a','F2b','F5a','F5b','KL15','F3a','FEED','F1a','F1b','F4a','F4b','A30','A87','A86','A85','P+','P-','G1','B30','B87','B86','B85','FAN+','FAN-','G2','EPWR','EGND','SGND','VREF','ECP','ECF','ECT','MAF','O2','O2HA','O2HB','TPS','HALL','VRP','VRM','OIL'];
+for(let i=1;i<=4;i++)NODES.push('C'+i+'+','C'+i+'-','EC'+i,'I'+i+'+','I'+i+'-','EI'+i);
+const NL={'B+':'АКБ + (30)','B-':'АКБ − (31)','BUS':'Шина +','F2a':'F2 вх','F2b':'F2 вых','F5a':'F5 вх','F5b':'F5 вых','KL15':'Кл.15','F3a':'F3 вх','FEED':'Питание','F1a':'F1 вх','F1b':'F1 вых','F4a':'F4 вх','F4b':'F4 вых','A30':'K2·30','A87':'K2·87','A86':'K2·86','A85':'K2·85','P+':'Насос +','P-':'Насос −','G1':'Масса G1','B30':'K3·30','B87':'K3·87','B86':'K3·86','B85':'K3·85','FAN+':'Вент. +','FAN-':'Вент. −','G2':'Масса G2','EPWR':'ЭБУ пит.','EGND':'ЭБУ масса','SGND':'Масса датч.','VREF':'5В опора','ECP':'ЭБУ·85','ECF':'ЭБУ·вент','ECT':'Датчик ОЖ','MAF':'ДМРВ','O2':'Лямбда','O2HA':'O2 подогр.+','O2HB':'O2 подогр.−','TPS':'Дроссель','HALL':'Датчик Холла','VRP':'ДПКВ +','VRM':'ДПКВ −','OIL':'Датчик масла'};
+for(let i=1;i<=4;i++){NL['C'+i+'+']='Кат.'+i+' +';NL['C'+i+'-']='Кат.'+i+' −';NL['EC'+i]='ЭБУ·кат'+i;NL['I'+i+'+']='Форс.'+i+' +';NL['I'+i+'-']='Форс.'+i+' −';NL['EI'+i]='ЭБУ·форс'+i;}
+const GRP={w_bat:'power',w_b2:'power',w_b5:'power',w_b1:'power',w_15f:'power',w_154:'power',w_pwr:'power',w_p30:'pump',w_p87:'pump',w_pm:'pump',w_86:'pump',w_85:'pump',w_f30:'fan',w_f87:'fan',w_fm:'fan',w_386:'fan',w_385:'fan',w_g1a:'gnd',w_g1b:'gnd',w_g2:'gnd',w_sgnd:'gnd',w_o2h:'sens',w_o2g:'sens'};
+for(let i=1;i<=4;i++){GRP['w_c'+i+'p']='ign';GRP['w_c'+i]='ign';GRP['w_i'+i+'p']='inj';GRP['w_i'+i]='inj';}
+const WIRES={
+ w_bat:{a:'B+',b:'BUS',r0:.01,sec:'Силовой',c:'rd',s:null,mm:2.5},w_b2:{a:'BUS',b:'F2a',r0:.01,sec:'Силовой',c:'rd',s:null,mm:1.5},
+ w_b5:{a:'BUS',b:'F5a',r0:.01,sec:'Силовой',c:'rd',s:null,mm:1.5},w_b1:{a:'BUS',b:'F1a',r0:.01,sec:'Силовой',c:'rd',s:null,mm:2.5},
+ w_15f:{a:'KL15',b:'F3a',r0:.01,sec:'Силовой',c:'sw',s:'ge',mm:1.0},w_154:{a:'KL15',b:'F4a',r0:.01,sec:'Силовой',c:'sw',s:'ge',mm:.75},
+ w_86:{a:'KL15',b:'A86',r0:.01,sec:'Жгут ЭБУ',c:'sw',s:'ge',mm:.75},w_85:{a:'A85',b:'ECP',r0:.01,sec:'Жгут ЭБУ',c:'gn',s:'ws',mm:.5},
+ w_p30:{a:'F5b',b:'A30',r0:.01,sec:'Силовой',c:'rd',s:null,mm:1.5},w_p87:{a:'A87',b:'P+',r0:.01,sec:'Моторный',c:'rd',s:'gn',mm:1.5},
+ w_pm:{a:'P-',b:'G1',r0:.01,sec:'Моторный',c:'br',s:null,mm:1.5},w_g1a:{a:'G1',b:'G2',r0:.01,sec:'Силовой',c:'br',s:null,mm:2.5},
+ w_g1b:{a:'G2',b:'B-',r0:.01,sec:'Силовой',c:'br',s:null,mm:2.5},w_g2:{a:'EGND',b:'G2',r0:.01,sec:'Жгут ЭБУ',c:'br',s:null,mm:1.0},
+ w_sgnd:{a:'SGND',b:'G2',r0:.01,sec:'Жгут ЭБУ',c:'br',s:'ws',mm:.5},w_pwr:{a:'KL15',b:'EPWR',r0:.01,sec:'Жгут ЭБУ',c:'sw',s:'ge',mm:1.0},
+ w_f30:{a:'F1b',b:'B30',r0:.01,sec:'Силовой',c:'rd',s:null,mm:2.5},w_f87:{a:'B87',b:'FAN+',r0:.01,sec:'Моторный',c:'rd',s:'bl',mm:2.5},
+ w_fm:{a:'FAN-',b:'G2',r0:.01,sec:'Моторный',c:'br',s:null,mm:2.5},w_386:{a:'KL15',b:'B86',r0:.01,sec:'Жгут ЭБУ',c:'sw',s:'ge',mm:.75},
+ w_385:{a:'B85',b:'ECF',r0:.01,sec:'Жгут ЭБУ',c:'gn',s:'bl',mm:.5},w_o2h:{a:'F4b',b:'O2HA',r0:.01,sec:'Моторный',c:'ws',s:null,mm:.75},
+ w_o2g:{a:'O2HB',b:'G2',r0:.01,sec:'Моторный',c:'br',s:null,mm:.75}};
+const CWC=[['ge','gn'],['bl','rd'],['br','gy'],['or','bl']],CWC2=[['gn','ws'],['gn','bl'],['gn','ge'],['gn','rd']];
+const IWC=[['rd','gn'],['rd','gy'],['rd','bl'],['rd','ws']],IWC2=[['bl','ws'],['bl','gn'],['bl','ge'],['bl','rd']];
+for(let i=1;i<=4;i++){
+ WIRES['w_c'+i+'p']={a:'FEED',b:'C'+i+'+',r0:.01,sec:'Моторный',c:CWC[i-1][0],s:CWC[i-1][1],mm:1.0};
+ WIRES['w_c'+i]={a:'C'+i+'-',b:'EC'+i,r0:.01,sec:'Жгут ЭБУ',c:CWC2[i-1][0],s:CWC2[i-1][1],mm:.5};
+ WIRES['w_i'+i+'p']={a:'FEED',b:'I'+i+'+',r0:.01,sec:'Моторный',c:IWC[i-1][0],s:IWC[i-1][1],mm:1.0};
+ WIRES['w_i'+i]={a:'I'+i+'-',b:'EI'+i,r0:.01,sec:'Жгут ЭБУ',c:IWC2[i-1][0],s:IWC2[i-1][1],mm:.5};}
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function txt(x,y,s,size,col,p,anchor){const t=el('text',{x,y,'font-size':size||11,fill:col||'#8ba3b8','text-anchor':anchor||'middle','pointer-events':'none'},p);t.textContent=s;return t;}
+const SC={'B+':[90,90],'B-':[90,200],'BUS':[170,90],'F2a':[250,90],'F2b':[330,90],'F5a':[250,170],'F5b':[330,170],'F1a':[250,250],'F1b':[330,250],'F4a':[250,330],'F4b':[330,330],
+'KL15':[330,430],'F3a':[420,430],'FEED':[500,430],'A30':[560,150],'A87':[660,150],'A86':[560,215],'A85':[660,215],'P+':[790,150],'P-':[880,150],'G1':[960,150],
+'B30':[560,300],'B87':[660,300],'B86':[560,365],'B85':[660,365],'FAN+':[790,300],'FAN-':[880,300],'EPWR':[420,700],'EGND':[470,700],'SGND':[520,700],'VREF':[570,700],'ECP':[640,700],'ECF':[700,700],
+'ECT':[120,560],'MAF':[120,640],'O2':[120,720],'TPS':[260,560],'HALL':[260,640],'VRP':[260,720],'VRM':[320,720],'OIL':[260,800],'O2HA':[340,760],'O2HB':[400,760],'G2':[470,900]};
+const CXs=[620,720,820,920],IXs=[1030,1120,1210,1300];
+for(let i=1;i<=4;i++){SC['C'+i+'+']=[CXs[i-1],500];SC['C'+i+'-']=[CXs[i-1],590];SC['EC'+i]=[CXs[i-1],700];SC['I'+i+'+']=[IXs[i-1],500];SC['I'+i+'-']=[IXs[i-1],590];SC['EI'+i]=[IXs[i-1],700];}
+function route(a,b){const[x1,y1]=SC[a],[x2,y2]=SC[b];if(y1===y2||x1===x2)return`M${x1} ${y1} L${x2} ${y2}`;return`M${x1} ${y1} L${x2} ${y1} L${x2} ${y2}`;}
+function buildCarInto(svg,id){
+ svg.innerHTML='';
+ const d=el('defs',{},svg);const f=el('filter',{id:'cg'+id,x:'-60%',y:'-60%',width:'220%',height:'220%'},d);el('feGaussianBlur',{stdDeviation:4,result:'b'},f);const m=el('feMerge',{},f);el('feMergeNode',{in:'b'},m);el('feMergeNode',{in:'SourceGraphic'},m);
+ const R=el('g',{id},svg);const refs={root:R,wires:{},stripe:{},flow:{},labels:{},parts:{}};
+ el('rect',{x:0,y:0,width:1400,height:1000,fill:'#f7f9fb'},R);
+ const grid=el('g',{opacity:.5},R);for(let x=0;x<=1400;x+=50)el('line',{x1:x,y1:0,x2:x,y2:1000,stroke:'#e3e9ee','stroke-width':1},grid);
+ for(let y=0;y<=1000;y+=50)el('line',{x1:0,y1:y,x2:1400,y2:y,stroke:'#e3e9ee','stroke-width':1},grid);
+ txt(700,34,'СХЕМА ПОДКЛЮЧЕНИЯ · GL-16 1.6 MPFI',18,'#41525f',R);
+ txt(700,56,'Нажмите на провод, чтобы заменить его. Тяните — панорама, щипок — масштаб.',12,'#7d8b96',R);
+ const wg=el('g',{},R);
+ for(const k in WIRES){const w=WIRES[k],d2=route(w.a,w.b);const g=el('g',{'data-wire':k,style:'cursor:pointer'},wg);
+  refs.wires[k]=el('path',{d:d2,stroke:WC[w.c],'stroke-width':3.4,fill:'none','stroke-linecap':'round'},g);
+  refs.stripe[k]=w.s?el('path',{d:d2,stroke:WC[w.s],'stroke-width':1.5,'stroke-dasharray':'6 6',fill:'none'},g):null;
+  refs.flow[k]=el('path',{d:d2,stroke:'#111','stroke-width':1.6,fill:'none',opacity:0,class:'flow'},g);
+  el('path',{d:d2,stroke:'transparent','stroke-width':14,fill:'none'},g);
+  el('title',{},g).textContent=w.sec+' · '+k+' · '+w.c+(w.s?'/'+w.s:'')+' '+w.mm+'мм²';
+  const[x1,y1]=SC[w.a],[x2,y2]=SC[w.b];refs.labels[k]=txt((x1+x2)/2,(y1+y2)/2-7,w.c+(w.s?'/'+w.s:'')+' '+w.mm,9,'#6b7b8a',g);}
+ el('path',{d:'M500 430 L1300 430',stroke:WC.sw,'stroke-width':3.4,fill:'none'},R);
+ el('path',{d:'M500 430 L1300 430',stroke:WC.ge,'stroke-width':1.5,'stroke-dasharray':'6 6',fill:'none'},R);
+ const pg=el('g',{},R);
+ const bat=el('g',{'data-part':'BAT',style:'cursor:pointer'},pg);refs.parts.BAT=bat;
+ el('path',{d:'M60 90 L120 90 M75 110 L105 110 M60 130 L120 130 M75 150 L105 150',stroke:'#25313d','stroke-width':4},bat);
+ el('path',{d:'M90 90 L90 60 M90 150 L90 200',stroke:WC.rd,'stroke-width':4},bat);
+ txt(140,120,'G1 · 12В 60Ач',12,'#41525f',bat,'start');
+ const fuseSym=(fid,x,y,amp,col)=>{const g=el('g',{'data-part':fid,style:'cursor:pointer'},pg);refs.parts[fid]=g;
+  el('rect',{x:x-28,y:y-11,width:56,height:22,rx:3,fill:'#fff',stroke:col,'stroke-width':2},g);
+  el('path',{d:`M${x-28} ${y} L${x+28} ${y}`,stroke:col,'stroke-width':2.4},g);txt(x,y-16,fid+'·'+amp+'A',10,'#25313d',g);};
+ fuseSym('F2',290,90,10,'#1971c2');fuseSym('F5',290,170,15,'#f59e0b');fuseSym('F1',290,250,30,'#f59e0b');fuseSym('F4',290,330,10,'#e03131');fuseSym('F3',460,430,20,'#2f9e44');
+ const ks=el('g',{},pg);el('path',{d:'M330 90 L330 430',stroke:WC.sw,'stroke-width':3.4,fill:'none'},ks);
+ el('path',{d:'M330 90 L330 430',stroke:WC.ge,'stroke-width':1.5,'stroke-dasharray':'6 6',fill:'none'},ks);
+ el('circle',{cx:330,cy:250,r:5,fill:'#25313d'},ks);el('circle',{cx:330,cy:300,r:5,fill:'#25313d'},ks);
+ refs.keyBlade=el('path',{d:'M330 250 L330 300',stroke:'#2f9e44','stroke-width':4},ks);txt(300,275,'15',12,'#b07d0a',ks);
+ const relaySym=(rid,x,y,l1)=>{const g=el('g',{'data-part':rid,style:'cursor:pointer'},pg);refs.parts[rid]=g;
+  el('rect',{x:x-60,y:y-45,width:160,height:110,rx:6,fill:'#fff',stroke:'#5a6b7a','stroke-width':1.6,'stroke-dasharray':'5 4'},g);
+  txt(x+20,y-52,l1,12,'#25313d',g);el('rect',{x:x-30,y:y+30,width:60,height:22,fill:'none',stroke:'#5a6b7a','stroke-width':1.6},g);
+  txt(x-45,y+45,'86',10,'#5a6b7a',g);txt(x+45,y+45,'85',10,'#5a6b7a',g);
+  el('circle',{cx:x-30,cy:y-20,r:4,fill:'#25313d'},g);el('circle',{cx:x+70,cy:y-20,r:4,fill:'#25313d'},g);
+  refs[rid+'_blade']=el('path',{d:`M${x-30} ${y-20} L${x+70} ${y-20}`,stroke:'#2f9e44','stroke-width':3},g);
+  txt(x-30,y-28,'30',10,'#c92a2a',g);txt(x+70,y-28,'87',10,'#c92a2a',g);
+  el('path',{d:`M${x+20} ${y-14} L${x+20} ${y+28}`,stroke:'#8ba3b8','stroke-width':1.6,'stroke-dasharray':'4 4'},g);};
+ relaySym('K2',590,170,'K2 · насос');relaySym('K3',590,320,'K3 · вентилятор');
+ const motor=(mid,x,y,l)=>{const g=el('g',{'data-part':mid,style:'cursor:pointer'},pg);refs.parts[mid]=g;
+  el('circle',{cx:x,cy:y,r:30,fill:'#fff',stroke:'#41525f','stroke-width':2.2},g);txt(x,y+7,'M',19,'#25313d',g).setAttribute('font-weight','bold');txt(x,y+48,l,11,'#5a6b7a',g);};
+ motor('PUMP',835,150,'Бензонасос');motor('FAN',835,300,'Вентилятор');
+ for(let i=1;i<=4;i++){
+  const cg=el('g',{'data-part':'C'+i,style:'cursor:pointer'},pg);refs.parts['C'+i]=cg;
+  el('rect',{x:CXs[i-1]-24,y:512,width:48,height:64,rx:5,fill:'#fff',stroke:'#5a6b7a','stroke-width':1.6},cg);
+  el('path',{d:`M${CXs[i-1]-11} 528 q6 -8 11 0 q6 8 11 0`,stroke:'#b07d0a','stroke-width':2,fill:'none'},cg);
+  el('path',{d:`M${CXs[i-1]} 545 L${CXs[i-1]} 564`,stroke:'#5a6b7a','stroke-width':2},cg);txt(CXs[i-1],505,'Кат.'+i,11,'#25313d',cg);
+  const pl=el('g',{'data-part':'P'+i,style:'cursor:pointer'},pg);refs.parts['P'+i]=pl;
+  el('path',{d:`M${CXs[i-1]+32} 545 L${CXs[i-1]+44} 545 M${CXs[i-1]+38} 538 L${CXs[i-1]+38} 552`,stroke:'#7d8b96','stroke-width':3},pl);
+  const ig=el('g',{'data-part':'I'+i,style:'cursor:pointer'},pg);refs.parts['I'+i]=ig;
+  el('rect',{x:IXs[i-1]-24,y:512,width:48,height:64,rx:5,fill:'#fff',stroke:'#5a6b7a','stroke-width':1.6},ig);
+  el('path',{d:`M${IXs[i-1]-11} 540 L${IXs[i-1]+11} 540 M${IXs[i-1]} 528 L${IXs[i-1]} 552`,stroke:'#1971c2','stroke-width':2},ig);txt(IXs[i-1],505,'Фор.'+i,11,'#25313d',ig);}
+ const sens=(sid,x,y,l,sym)=>{const g=el('g',{'data-part':sid,style:'cursor:pointer'},pg);refs.parts[sid]=g;
+  el('rect',{x:x-32,y:y-20,width:64,height:40,rx:5,fill:'#fff',stroke:'#5a6b7a','stroke-width':1.6},g);txt(x,y+5,sym,12,'#25313d',g);txt(x,y-26,l,10,'#5a6b7a',g);};
+ sens('ECT',120,560,'ОЖ','NTC');sens('MAF',120,640,'ДМРВ','MAF');sens('O2',120,720,'Лямбда','O2');
+ sens('TPS',260,560,'Дроссель','TPS');sens('HALL',260,640,'Холла','HALL');sens('VR',260,720,'ДПКВ','VR');sens('OIL',260,800,'Масло','OIL');
+ const stub=(x,y,c,s,l)=>{el('path',{d:`M${x+32} ${y} L390 ${y}`,stroke:WC[c],'stroke-width':2.6,fill:'none'},R);
+  if(s)el('path',{d:`M${x+32} ${y} L390 ${y}`,stroke:WC[s],'stroke-width':1.2,'stroke-dasharray':'5 5',fill:'none'},R);txt((x+32+390)/2,y-5,l,8,'#6b7b8a',R);};
+ stub(120,560,'gn','br','gn/br');stub(120,640,'or','gn','or/gn');stub(120,720,'ws','br','ws/br');
+ stub(260,560,'bl','ws','bl/ws');stub(260,640,'gn','ws','gn/ws');stub(260,720,'bl','br','bl/br');stub(260,800,'gy',null,'gy');
+ const ec=el('g',{'data-part':'ECU',style:'cursor:pointer'},pg);refs.parts.ECU=ec;
+ el('rect',{x:390,y:700,width:940,height:170,rx:10,fill:'#fff',stroke:'#2f9e44','stroke-width':2},ec);
+ txt(860,845,'ЭБУ · ENGINE MANAGEMENT',18,'#2f9e44',ec).setAttribute('font-weight','bold');
+ [['EPWR','15'],['EGND','31'],['SGND','31S'],['VREF','5V'],['ECP','85P'],['ECF','85F']].forEach(p=>{const[x,y]=SC[p[0]];txt(x,y+20,p[1],10,'#b07d0a',ec);});
+ for(let i=1;i<=4;i++){txt(CXs[i-1],720,'C'+i,10,'#b07d0a',ec);txt(IXs[i-1],720,'I'+i,10,'#b07d0a',ec);}
+ const gndSym=(x,y,l)=>{el('path',{d:`M${x} ${y} L${x} ${y+14} M${x-16} ${y+14} L${x+16} ${y+14} M${x-10} ${y+21} L${x+10} ${y+21} M${x-4} ${y+28} L${x+4} ${y+28}`,stroke:WC.br,'stroke-width':3},R);txt(x,y+42,l,10,'#5a6b7a',R);};
+ gndSym(90,200,'31');gndSym(960,150,'G1');gndSym(470,900,'G2');
+ el('path',{d:'M90 200 L470 900',stroke:WC.br,'stroke-width':3,fill:'none',opacity:.45},R);
+ const ptg=el('g',{},R);
+ for(const nd in SC){const[x,y]=SC[nd];const g=el('g',{'data-node':nd,style:'cursor:crosshair'},ptg);
+  el('circle',{cx:x,cy:y,r:12,fill:'transparent'},g);refs['pt_'+nd]=el('circle',{cx:x,cy:y,r:5,fill:'#fff',stroke:'#5a6b7a','stroke-width':2},g);
+  el('title',{},g).textContent=NL[nd]||nd;}
+ const lg=el('g',{transform:'translate(60,880)'},R);el('rect',{x:-20,y:-24,width:330,height:104,rx:8,fill:'#fff',stroke:'#d6dee6'},lg);
+ txt(140,-6,'МАРКИРОВКА ПРОВОДОВ',11,'#41525f',lg);
+ ['rd','br','sw','ge','gn','bl','ws','or'].forEach((k,i)=>{const x=(i%4)*78,y=18+Math.floor(i/4)*32;
+  el('rect',{x,y:y-8,width:20,height:8,rx:3,fill:WC[k],stroke:'#c6cfd7','stroke-width':.6},lg);txt(x+28,y,k,10,'#25313d',lg,'start');});
+ return refs;}
+ const win=$('carWin'),map=$('carWinSvg'),refs=buildCarInto(map,'winRoot')
+ const links={'B+':0,'B-':5,BUS:0,F5a:8,F5b:9,A30:1,A87:2,A85:7,A86:6,'P+':3,'P-':4,G1:5,G2:5,B30:relayPins.K3[0],B85:relayPins.K3[1],B86:relayPins.K3[2],B87:relayPins.K3[3],'FAN+':relayPins.K3[3],'FAN-':5}
+ const repairsMap={w_p87:3,w_pm:4,w_85:7}
+ function refreshMap(){
+  const {result:{closed,I,V},switches,fan,loads}=electrical()
+  refs.keyBlade.setAttribute('d',ign?'M330 250 L330 300':'M330 250 L302 292')
+  refs.K2_blade.setAttribute('d',closed?'M560 150 L660 150':'M560 150 L648 128')
+  refs.K3_blade.setAttribute('d',switches.K3?'M560 300 L660 300':'M560 300 L648 278')
+  for(const [key,path] of Object.entries(refs.flow)){
+   const group=GRP[key]
+   const n=Number(key[3])-1
+   let active=group==='pump'?I>0:group==='fan'?fan>0:group==='ign'?loads[6+n]?.i>0:group==='inj'?loads[5+n]?.i>0:group==='gnd'?I+fan>0:group==='power'&&ecuOn()
+   if(['w_86','w_85'].includes(key))active=closed
+   if(['w_386','w_385'].includes(key))active=switches.K3
+   if(key==='w_b5')active=I>0
+   if(key==='w_b1')active=fan>0
+   path.setAttribute('opacity',flow&&!strict()&&active?.6:0)
+   refs.wires[key].setAttribute('stroke-dasharray',!strict()&&f.has(repairsMap[key])?'7 7':'none')
+  }
+  for(const [k,i] of Object.entries(links)){
+   const p=refs['pt_'+k];if(!p)continue;p.parentNode.setAttribute('data-map-pin',i)
+   p.setAttribute('stroke',V[i]==null?'#8191a0':V[i]>1?'#e79a15':'#3183cd')
+   p.setAttribute('fill',i===$('pos').selectedIndex?'#ed5353':i===$('neg').selectedIndex?'#111':'white')
+  }
+ }
+ const fingers=new Map()
+ let scale=1,x=0,y=0,tap
+ function transform(){refs.root.setAttribute('transform','translate('+x+' '+y+') scale('+scale+')')}
+ function zoomAt(f,a,b){
+  const pt=map.createSVGPoint();pt.x=a;pt.y=b
+  const p=pt.matrixTransform(map.getScreenCTM().inverse()),old=scale
+  scale=Math.max(1,Math.min(9,old*f));x=p.x-(p.x-x)*scale/old;y=p.y-(p.y-y)*scale/old
+  if(scale===1)x=y=0
+  transform()
+ }
+ map.onwheel=e=>{e.preventDefault();zoomAt(Math.exp(-e.deltaY*.002),e.clientX,e.clientY)}
+ map.ondblclick=()=>{x=y=0;scale=1;transform()}
+ map.onpointerdown=e=>{
+  fingers.set(e.pointerId,[e.clientX,e.clientY]);map.setPointerCapture(e.pointerId)
+  tap=fingers.size===1?[e.clientX,e.clientY,e.target.closest('[data-node],[data-wire],[data-part]')]:null
+ }
+ map.onpointermove=e=>{
+  if(!fingers.has(e.pointerId))return
+  const [a,b]=fingers.get(e.pointerId),other=[...fingers].find(([k])=>k!==e.pointerId)
+  if(tap&&Math.hypot(e.clientX-tap[0],e.clientY-tap[1])>5)tap=null
+  if(other){const [u,v]=other[1];zoomAt(Math.hypot(e.clientX-u,e.clientY-v)/Math.max(1,Math.hypot(a-u,b-v)),(u+e.clientX)/2,(v+e.clientY)/2)}
+  else if(!tap){const k=map.getScreenCTM().a;x+= (e.clientX-a)/k;y+=(e.clientY-b)/k;transform()}
+  fingers.set(e.pointerId,[e.clientX,e.clientY])
+ }
+ map.onpointerup=e=>{
+  fingers.delete(e.pointerId);const d=tap?.[2]?.dataset;tap=null;if(!d)return
+  if(d.node){const i=links[d.node];if(i==null)return toast(NL[d.node]||d.node)
+   if(blockedPin(i))return toast('Снимите реле для доступа к колодке')
+   pick(i);if($('meter').hidden)instrument('meter');refreshMap();return}
+  if(d.wire){
+   const w=WIRES[d.wire],j=repairsMap[d.wire]
+   const desc=w.sec+' · '+w.a+' → '+w.b+' · '+w.mm+' мм²'
+   if(j===undefined)return toast(desc)
+   if(ign)return toast(desc+' · для ремонта выключите зажигание')
+   if(confirm(desc+'\nЗаменить провод?')){f.delete(j);if(j===3)f.delete(5);draw();refreshMap()}
+  }else if(d.part)toast(d.part)
+ }
+ map.onpointercancel=map.onlostpointercapture=e=>{fingers.delete(e.pointerId);tap=null}
+ const clamp=(n,m)=>Math.max(0,Math.min(n,m))
+ function constrain(){if(!fullOpened)return;win.style.left=clamp(win.offsetLeft,innerWidth-win.offsetWidth)+'px';win.style.top=clamp(win.offsetTop,innerHeight-win.offsetHeight-28)+'px'}
+ for(const grip of [win.querySelector('.ph'),win.querySelector('.rz')]){
+  grip.onpointerdown=e=>{
+   if(e.target.closest('.x'))return
+   const r=win.getBoundingClientRect(),a=e.clientX,b=e.clientY
+   grip.setPointerCapture(e.pointerId)
+   grip.onpointermove=m=>{
+    if(grip.classList.contains('rz')){
+     win.style.width=Math.max(230,Math.min(innerWidth-r.left,r.width+m.clientX-a))+'px'
+     win.style.height=Math.max(155,Math.min(innerHeight-r.top-26,r.height+m.clientY-b))+'px'
+    }else{win.style.left=r.left+m.clientX-a+'px';win.style.top=r.top+m.clientY-b+'px'}
+    constrain()
+   }
+   grip.onlostpointercapture=()=>grip.onpointermove=null
+  }
+ }
+ win.addEventListener('pointerdown',()=>win.style.zIndex=++z,true)
+ addEventListener('resize',constrain)
+ function full(on=true){
+  fullOpened=on;win.classList.toggle('open',on)
+  if(on){win.style.zIndex=++z;constrain();refreshMap();toast('GL-16 · для нумерации предохранителей автомобиля откройте «Листы AutoLab»')}
+ }
+ win.querySelector('.x').onclick=()=>full(false)
+ return {full,refreshMap}
+
+ })()
  function bins(){
   const items=[]
   for(const id of looseSensors)items.push([sensors[id][0],()=>inspectUnit(id)])
@@ -2782,15 +3064,15 @@ const TILES2=[['dtc','📕','Коды'],['clear','🧽','Стереть'],['free
   cylinders.forEach((c,i)=>{for(const key of ['plug','coil'])if(!c[key])items.push([(key==='plug'?'Свеча ':'Катушка ')+(i+1),()=>{enterEngine();cyl=i;task=key;renderEngine()}])})
   const box=$('bins'),tag=items.map(x=>x[0]).join(',')
   if(box._tag===tag)return
-  box._tag=tag;$('shelfBtn').textContent='Лоток · '+items.length+'  ⌃';box.textContent=items.length?'':'Снятые детали появятся здесь'
-  for(const [name,fn] of items){const el=document.createElement('button');el.textContent=name;el.onclick=()=>{$('shelf').classList.remove('expanded');fn()};box.append(el)}
+  box._tag=tag;box.textContent=items.length?'':'Перетащите удалённые компоненты сюда.'
+  for(const [name,fn] of items){const el=document.createElement('button');el.className='titem';el.innerHTML='<div class="ic">'+(name.startsWith('Свеча')?'🕯':name.startsWith('Катушка')?'🔌':name.startsWith('F')?'🟧':name.startsWith('K')?'🔲':'⚙')+'</div><div class="nm"></div>';el.lastChild.textContent=name;el.onclick=()=>{$('shelf').classList.remove('expanded');fn()};box.append(el)}
   if(items.length)$('shelf').hidden=false
  }
  function tray(){$('shelf').hidden=false;$('shelf').classList.toggle('expanded');bins()}
  $('shelfBtn').onclick=tray
  $('shelf').hidden=false
  function update(){
-  if(forced&&(Date.now()>=forceUntil||!ign||engine)){stopTest();draw()}
+  if(fullOpened)refreshMap();if(forced&&(Date.now()>=forceUntil||!ign||engine)){stopTest();draw()}
   faultsNow();bins();paint()
   if(!panels.scanTab.el.hidden){$('tabClock').textContent=new Date().toTimeString().slice(0,5);renderTab()}
  }
@@ -2800,7 +3082,7 @@ const TILES2=[['dtc','📕','Коды'],['clear','🧽','Стереть'],['free
   const {V}=model();data={r:speed(engine),U:busVoltage(),gas:actualGas(),enabled:ecuOn(),p:V[3]==null||V[4]==null?0:V[3]-V[4]}
   drawScope()
  },66)
- return {open,tray,reset(){stopTest();codes.clear();frame=null;ident=false;screen='home'},invalidate(){},stopTest,update,go}
+ return {open,tray,full,reset(){stopTest();codes.clear();frame=null;ident=false;screen='home'},invalidate(){},stopTest,update,go}
 })()
 
 </script></body></html>
