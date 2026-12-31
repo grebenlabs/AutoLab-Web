@@ -1,0 +1,85 @@
+/* Обслуживание остаётся поверх сцены, без изменения координат модели. */
+body.repairing :is(#shelf,#minis,#pumpBar,#picker,#launch,.point,.mounted){display:none!important}
+body.repairing #scene :is(#photo *,#coilZoom,#pumpTarget,.spot){pointer-events:none!important}
+#repairDock,#partFloat,.shopPoint,.partThumb{font:13px/1.3 system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#repairDock{position:fixed;inset:auto 0 0;z-index:41000;padding:9px max(12px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(12px,env(safe-area-inset-left));background:linear-gradient(180deg,#233142,#121b26);border-top:2px solid #ffc05b;box-shadow:0 -8px 26px #0005;color:#f8faff}
+.repairHead,.repairBody,#repairActions,#partTray,#trayList,#rackSeats,.pinRow{display:flex;align-items:center;gap:6px;min-width:0}
+.repairHead{padding-bottom:8px}
+#repairDock :is(button,select),.shopPoint{border-radius:8px;background:#304055;border:1px solid #52647a;color:#fff;cursor:pointer;font:600 13px system-ui;padding:7px 10px;min-height:34px}
+#repairDock :disabled{opacity:.45;cursor:default}
+#repairDock button:hover:not(:disabled){border-color:#ffbf58}
+#repairDock #repairSeat{flex:1;min-width:0;max-width:380px}
+#repairGroup{min-width:0;max-width:41%}
+#repairDock #repairKey{margin-left:auto;white-space:nowrap;color:#ffca71}
+#repairDock #repairClose,#repairDock #infoClose{font-size:20px;padding:1px 9px}
+.repairBody{gap:14px;padding:0 0 9px}
+#rackSeats,#trayList{overflow-x:auto;scrollbar-width:thin;overscroll-behavior:contain;touch-action:pan-x;padding:2px 0}
+#rackSeats{max-width:48%}
+#repairControls{flex:1;min-width:0}
+#repairActions{flex-wrap:wrap;margin:5px 0}
+#repairDock #repairFault{color:#ffb4a8}
+#repairDock :is(#repairTake,#repairPut):enabled{background:#ffbf58;color:#1b2634}
+#repairTitle,#repairNote{overflow-wrap:anywhere}
+#repairTitle{font-weight:650;font-size:14px}
+#repairNote{color:#9fe2d7;min-height:17px}
+#repairDock .partSeat,#repairDock .partThumb,#bins button.partThumb,#partFloat .partThumb{position:relative;flex:0 0 86px;display:grid;place-items:center;cursor:grab;background:linear-gradient(#1b2330,#111a24);padding:3px;color:#e3edf8;border-radius:8px;border:1px solid #485467;font-size:11px;touch-action:pan-x}
+#repairDock .partSeat small{font-size:10px;color:#b9c9d6}
+#repairDock .accept{border:1px dashed #68dbb4}
+#repairDock .current{border-color:#ffc160;box-shadow:inset 0 0 0 1px #ffc160;color:#ffcd76}
+#repairDock .partArt,#bins .partArt,#partFloat .partArt,.partHole{display:grid;place-content:center;width:68px;height:48px;min-width:0;pointer-events:none;filter:drop-shadow(1px 2px 2px #0006)}
+svg.partArt text{fill:white;text-anchor:middle;font:bold 13px system-ui}
+#partTray{margin:0 -8px;background:#e6edf4;color:#364b5d;padding:2px 10px;min-height:80px;border-radius:9px 9px 0 0;gap:15px}
+#partTray.receiving{background:#b4f1da;box-shadow:inset 0 0 0 3px #23ae80}
+#trayList{flex:1}
+#trayLabel{font-weight:750;font-size:12px;white-space:nowrap}
+#partFloat{position:fixed;pointer-events:none;z-index:92000;transform:translate(-50%,-88%) rotate(-7deg);filter:drop-shadow(2px 6px 6px #0006)}
+#partFloat *{pointer-events:none}
+#repairDock .socket,.partHole{display:flex;align-items:center;justify-content:center;gap:3px}
+#repairDock .socket{position:absolute;z-index:1;top:3px;left:50%;transform:translateX(-50%);background:#10141a;border:2px solid #576576;padding:2px 4px;border-radius:4px}
+#repairDock .socket.unplugged{left:4px;transform:rotate(-12deg);border-color:#cb8036}
+.socket i,.partHole i{height:6px;width:3px;background:#d1ab6a}
+.partHole{background:radial-gradient(circle,#080d12 39%,#47505b 42%,#121a22 54%);border-radius:7px}
+#partInfo{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:calc(100% + 6px);width:min(360px,calc(100% - 24px));max-height:calc(100dvh - 100% - 18px - env(safe-area-inset-top));overflow:auto;background:#182330fa;border:1px solid #5b6d80;border-radius:12px;padding:12px;line-height:1.55;box-shadow:0 6px 28px #0007}
+#partInfo strong{font:650 15px system-ui;color:#ffd084}
+#repairDock #partInfo .partArt{float:left;width:76px;height:68px}
+#infoClose{float:right}
+#partInfo summary{cursor:pointer;color:#aec4d4}
+.pinRow{clear:both;flex-wrap:wrap;margin:6px 0}
+#repairDock .pinRow button{min-width:36px;border:2px solid #cda86d;border-radius:18px}
+#repairDock .pinRow .hotPin{background:#ba3226}
+#repairDock .pinRow .coldPin{background:black}
+.testResult{color:#70edcd;font-weight:650}
+.shopPoint{position:fixed;z-index:88;transform:translate(-50%,-100%);background:#14202cd9;touch-action:none;font-size:11px;padding:4px 6px;min-height:29px;cursor:grab}
+.shopPoint.chosen{color:#ffcf74;border-color:#ffc15c}
+#car.wrench #service{flex-wrap:wrap}
+@media(max-width:800px){
+ .repairBody{display:block}
+ #rackSeats{max-width:100%;margin-bottom:5px}
+ #repairDock .partSeat{flex-basis:76px}
+ #repairDock{padding-top:6px}
+ #repairDock :is(button,select){padding:6px;font-size:12px}
+ #repairDock .partArt,.partHole{height:38px}
+ #partTray{min-height:68px;gap:8px}
+ #repairActions{gap:4px}
+ #repairTitle,#repairNote{font-size:12px}
+ #repairGroup{max-width:32%}
+ .repairHead{gap:4px;padding-bottom:4px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .repairBody{display:flex;gap:8px;padding-bottom:4px}
+ #rackSeats{max-width:44%}
+ #repairDock .partArt,.partHole{height:28px}
+ #partTray{min-height:58px}
+ #repairDock :is(button,select){min-height:29px;padding:4px 6px;font-size:11px}
+ #repairDock #partInfo .partArt{height:42px;width:55px}
+ #partInfo{font-size:11px;padding:6px}
+ .repairHead{padding-bottom:3px}
+}
+
+body.repairing #car #scene .z:nth-of-type(2){top:var(--shop-center)!important}
+body.repairing #car #scene .z:nth-of-type(3){top:calc(var(--shop-center) + 42px)!important}
+body.repairing #car #scene .z:nth-of-type(4){top:calc(var(--shop-center) + 84px)!important}
+#repairDock #partInfo{
+ right:calc(52px + env(safe-area-inset-right));
+ width:min(360px,calc(100% - 60px - env(safe-area-inset-right) - env(safe-area-inset-left)))
+}

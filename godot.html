@@ -1,12 +1,12 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>AutoLab • GrebenLabs</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>AutoLab 0.9.0 Hybrid • GrebenLabs</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0c141d;color:#eef6ff;font:15px system-ui;--mint:#54e4bf}header,nav,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:16px 3%;background:#16222e;border-bottom:1px solid #354556}strong{font:bold italic 28px Arial}b,strong span{color:var(--mint)}small{display:block;color:#a8bed0;font-size:12px}main{max-width:1320px;margin:auto;padding:2vw}button,select{font:inherit;background:#203243;border:1px solid #405367;color:inherit;padding:10px;border-radius:9px;cursor:pointer}button:hover,select:hover{border-color:var(--mint)}.on{background:var(--mint);color:#082923;font-weight:bold}nav{margin:14px 0}.right{margin-left:auto}article{display:grid;grid-template-columns:1fr 284px;gap:14px}section,aside{background:#152230;border:1px solid #314151;border-radius:14px;min-width:0;padding:16px}section{background:radial-gradient(#344657 1px,transparent 1px) 0 0/19px 19px,#111c28}svg{width:100%;display:block}svg text{text-anchor:middle;fill:#d7e5ef;font:16px system-ui}svg:not(.fuseView) path{fill:none;stroke-width:3}g{cursor:pointer}g:hover circle{stroke:white;stroke-width:5}aside{background:linear-gradient(140deg,#334253,#17232f);border:4px solid #d88d38}output{display:block;background:#ccddc8;color:#152523;font:bold 37px monospace;text-align:right;padding:10px;border-radius:6px;margin:12px 0;box-shadow:inset 0 3px 6px #0005}aside select{width:100%;margin:5px 0 12px}footer{margin-top:14px}#tools{margin-top:14px;line-height:2}label{display:inline-block;margin-right:16px;cursor:pointer}input{accent-color:#42d7af}#msg{color:#ffd697;margin-top:12px}h3{margin:0 0 10px}p{line-height:1.55} @media(max-width:950px){article{grid-template-columns:1fr 211px}body{font-size:13px}aside,section{padding:9px}output{font-size:26px}button,select{padding:8px}header{padding:9px}}@media(max-width:670px){article{display:block}aside{margin-top:10px}section{overflow:auto}svg{min-width:575px}}
+*{box-sizing:border-box}body{margin:0;background:#0c141d;color:#eef6ff;font:15px system-ui;--mint:#54e4bf}header,nav,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:16px 3%;background:#16222e;border-bottom:1px solid #354556}strong{font:bold italic 28px Arial}b,strong span{color:var(--mint)}small{display:block;color:#a8bed0;font-size:12px}main{max-width:1320px;margin:auto;padding:2vw}button,select{font:inherit;background:#203243;border:1px solid #405367;color:inherit;padding:10px;border-radius:9px;cursor:pointer}button:hover,select:hover{border-color:var(--mint)}.on{background:var(--mint);color:#082923;font-weight:bold}nav{margin:14px 0}.right{margin-left:auto}article{display:grid;grid-template-columns:1fr 284px;gap:14px}section,aside{background:#152230;border:1px solid #314151;border-radius:14px;min-width:0;padding:16px}section{background:radial-gradient(#344657 1px,transparent 1px) 0 0/19px 19px,#111c28}svg{width:100%;display:block}svg:where(:not(#carWinSvg)) text{text-anchor:middle;fill:#d7e5ef;font:16px system-ui}svg:not(.fuseView):where(:not(#carWinSvg,#diagSvg,#probeRig,.partArt,#boxLeads,.xHarness,.probeThumb)) path{fill:none;stroke-width:3}g{cursor:pointer}svg:where(:not(#carWinSvg)) g:hover circle{stroke:white;stroke-width:5}aside{background:linear-gradient(140deg,#334253,#17232f);border:4px solid #d88d38}output{display:block;background:#ccddc8;color:#152523;font:bold 37px monospace;text-align:right;padding:10px;border-radius:6px;margin:12px 0;box-shadow:inset 0 3px 6px #0005}aside select{width:100%;margin:5px 0 12px}footer{margin-top:14px}#tools{margin-top:14px;line-height:2}label{display:inline-block;margin-right:16px;cursor:pointer}input{accent-color:#42d7af}#msg{color:#ffd697;margin-top:12px}h3{margin:0 0 10px}p{line-height:1.55} @media(max-width:950px){article{grid-template-columns:1fr 211px}body{font-size:13px}aside,section{padding:9px}output{font-size:26px}button,select{padding:8px}header{padding:9px}}@media(max-width:670px){article{display:block}aside{margin-top:10px}section{overflow:auto}svg{min-width:575px}}
 [hidden]{display:none!important}
 body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 header{padding:9px 3%;gap:8px}header strong{font-size:23px}
 #car{max-width:1450px;margin:auto}#scene{position:relative;overflow:hidden;aspect-ratio:1672/941;touch-action:none;user-select:none;background:#0b141f}
 #photo{width:100%;height:100%;position:absolute;transform-origin:0 0;pointer-events:none}
-#scene button{position:absolute;background:linear-gradient(#303338,#101218);color:#ffc15c;padding:0;border-color:#64666a;font-size:clamp(11px,1.55vw,22px);box-shadow:0 3px 8px #0006}
+#scene button:not(:where(.floater *,#carWin *)){position:absolute;background:linear-gradient(#303338,#101218);color:#ffc15c;padding:0;border-color:#64666a;font-size:clamp(11px,1.55vw,22px);box-shadow:0 3px 8px #0006}
 #scene .spot{border:2px solid #64ffdd;background:#39f2bf24;border-radius:12px}
 #scene .spot span{background:#112635;color:white;position:absolute;bottom:0;left:0;padding:4px;border-radius:6px;white-space:nowrap;font-size:13px}
 #dash{position:absolute;bottom:0;left:0;width:22%;height:20%;background:#101820;border-radius:0 14px 0 0;display:grid;place-content:center;text-align:center;font-size:clamp(10px,1.6vw,22px)}
@@ -29,7 +29,7 @@ header{padding:9px 3%;gap:8px}header strong{font-size:23px}
  #mode{max-width:calc(100% - 88px);margin-left:0}#tools select{width:100%}
  #board text{font-size:22px}#build text{font-size:19px}
  #dash{width:25%;height:23%}#scene #dash button{padding:2px 6px}
- #scene .spot span{font-size:10px;padding:2px}#scene button{border-radius:5px}
+ #scene .spot span{font-size:10px;padding:2px}#scene button:not(:where(.floater *,#carWin *)){border-radius:5px}
  #strip{padding:10px}#scene{margin-top:5px}
  #work aside p{margin:6px 0}#work aside select{width:49%;font-size:12px}
  #work aside output{display:inline-block;font-size:20px;margin:6px 0}
@@ -63,8 +63,6 @@ header{padding:9px 3%;gap:8px}header strong{font-size:23px}
 #scene #meter #vlead{background:#bf2825}
 #scene #meter .chosen{outline:2px solid #ffcd55}
 #scene .point{transform:translate(-50%,-50%);border:2px solid #ffcd55;border-radius:100px;min-width:31px;height:31px;font:bold 12px Arial;color:white;z-index:4;padding:0 4px;box-shadow:0 1px 5px #000}
-#scene #leads{position:absolute;inset:0;width:100%;height:100%;min-width:0;pointer-events:none;z-index:3;overflow:hidden}
-#scene #leads path{stroke-width:4;stroke-linecap:round}
 #car #strip{gap:7px;padding:9px}
 #strip button{padding:8px}
 #car #desc{line-height:1.4}
@@ -184,7 +182,7 @@ header button{padding:5px 8px}
 #tray{min-height:58px}
 }
 @media(orientation:landscape) and (max-height:600px){
-body:has(#box:not([hidden])) header{display:none}
+body:has(#box:not([hidden])) > header{display:none}
 #box{max-width:min(100%,224dvh)}
 .baygrid{grid-template-columns:48% 52%}
 #inspect{padding:6px;grid-template-columns:42% 56%}
@@ -203,7 +201,7 @@ body:has(#box:not([hidden])) header{display:none}
 #box .empty.picked{box-shadow:inset 0 0 12px #00ffd5}
 #box .picked{outline-offset:0}
 #box .casebox #relaylane em{background:linear-gradient(130deg,#414247,#303138);box-shadow:0 0 8px 5px #36373c}
-#car.servicing :is(#coilZoom,.device,#pumpBar,#picker,.z,.point,.spot,#leads,#mobile,#strip,#readouts,#launch,#desc){display:none!important}
+#car.servicing :is(#coilZoom,.device,#pumpBar,#picker,.z,.point,.spot,#mobile,#strip,#readouts,#launch,#desc){display:none!important}
 #service,#serviceNav{display:none}
 #car.servicing :is(#service,#serviceNav){display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px auto;padding:0 8px;max-width:980px}
 #car.servicing #scene{margin:auto;width:min(100%,980px,133dvh);max-height:none;aspect-ratio:590/400}
@@ -233,7 +231,7 @@ body:has(#box:not([hidden])) header{display:none}
 #svcNote small{margin-top:3px}
 #serviceNav b{margin:auto}
 @media(max-height:500px) and (orientation:landscape){
-body:has(#car.servicing:not([hidden])) header{display:none}
+body:has(#car.servicing:not([hidden])) > header{display:none}
 #car.servicing #scene{width:min(100%,calc((100dvh - 149px)*2.65));height:calc(100dvh - 149px);aspect-ratio:auto}
 #car.servicing #scene #photo{height:auto;aspect-ratio:1672/941;top:50%;transform:translateY(-45%)!important}
 #car.servicing #service{flex-wrap:nowrap}
@@ -291,9 +289,9 @@ body:has(#car.servicing:not([hidden])) header{display:none}
 #mobile #keyRow{display:grid;gap:8px;padding:8px}
 #mobile #dash #motorState{margin:4px}
 }
-/* 0.6.7.1-hybrid — рабочая область автомобиля */
+/* 0.9.0-hybrid — рабочая область автомобиля */
 body{font-family:Arial,sans-serif;background:#080b0f}
-body:has(#car:not([hidden])) header{display:none}
+body:has(#car:not([hidden])) > header{display:none}
 #car{max-width:none}
 #car:not(.servicing) #scene{width:100%;max-height:none;aspect-ratio:1672/941;margin:auto;container-type:inline-size}
 #car:not(.servicing) #scene #picker{width:max(18%,124px);height:max(8.7%,37px);border:1px solid #525358;border-radius:0 0 12px 0;background:linear-gradient(#303136,#131416);color:white;font:bold clamp(13px,1.45cqw,22px) Arial}
@@ -417,7 +415,6 @@ body:has(#rack:not([hidden])){overflow:hidden}
 }
 #scene #photo .piece.well{background:linear-gradient(160deg,#888789,#cbc9c6 40%,#aaa8a5 63%,#797679);border-radius:19%;box-shadow:0 2px 3px #1119,inset 0 1px 2px #fff;height:8.6%!important;transform:translateY(-8%);z-index:2}
 .piece.well.filled:before{display:none}
-#scene:has(#box:not([hidden])):has(#meter:not([hidden])) #dash{visibility:hidden}
 #scene .piece svg{position:absolute;height:100%;width:100%;left:0;top:0;min-width:0;pointer-events:none}
 #scene #box{position:absolute;inset:0;max-width:none;pointer-events:none;padding:0;z-index:5}
 #scene #box :is(.baygrid,#inspect,#info,#actions){display:contents}
@@ -459,7 +456,6 @@ body:has(#rack:not([hidden])){overflow:hidden}
  #scene #box #count{display:none}
  #car:has(#scene #box:not([hidden])) #minis{bottom:140px}
 }
-#car #scene:has(#box:not([hidden])) #leads{z-index:6}
 #scene #box #info>.row,#scene #box #info #actions{display:none}
 #box:not(#scene #box) #card65{display:none}
 #box #lid button{display:block;width:100%;text-align:left;color:#141c25;white-space:normal;background:#ecebe2}
@@ -482,8 +478,8 @@ body:has(#rack:not([hidden])){overflow:hidden}
 .running #photo .piece.unlocked,.running #photo .piece.dest{opacity:.55}
 #boot{position:fixed;inset:0;background:#101820;z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 #boot[hidden]{display:none}#boot a,#rack a{color:#7edbc2;font-size:13px}
-</style><link rel="stylesheet" href="cluster.css?v=0.6.7.1-hybrid">
-<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Эксперименты</button><small>v0.6.7.1-hybrid</small></header>
+</style><link rel="stylesheet" href="cluster.css?v=0.9.0-hybrid">
+<header><div><strong>Auto<span>Lab</span></strong><small>Разработано в GrebenLabs</small></div><button id=carBtn class="right on" onclick="page('car')">Автомобиль</button><button id=workBtn onclick="page('work')">Эксперименты</button><small>v0.9.0-hybrid</small></header>
 <div id="garage" hidden>
  <div class="gtop"><button onclick="inspectUnit('')">‹ К автомобилю</button><strong>1.6 MPI · 16V</strong></div>
  <div class="gtabs">
@@ -494,8 +490,10 @@ body:has(#rack:not([hidden])){overflow:hidden}
  <select id="uSelect" aria-label="Выбор узла" onchange="inspectUnit(this.value)"></select>
  <h3 id="un"></h3><div id="where"></div>
  <div id="unitSignal"></div>
+ <button id="servicePart" onclick="shop.open(selectedUnit)">Детали и ремонт</button>
  <button id="unplug" onclick="toggleUnit()"></button>
  <section id="sensorService" hidden>
+ <button id="sensorLock" onclick="operate('lock',selectedUnit)"></button>
  <button id="liftSensor" onclick="liftSensor()"></button>
  <div id="seatHint"></div>
  <label id="spinRow">Осмотр <input type="range" min="-160" max="160" value="0" aria-label="Поворот снятой детали" id="sensorAngle" oninput="updateScene()"></label>
@@ -508,36 +506,38 @@ body:has(#rack:not([hidden])){overflow:hidden}
  <label>Газ <input id="gGas" type="range" min="0" max="100" oninput="$('gas').value=this.value;dashboard(model().I)"></label>
  </div>
 </div>
+<div id=safeArea aria-hidden="true"></div>
 <div id=car>
 <div id=serviceNav><button onclick="leaveEngine()" aria-label="Скрыть лоток">×</button><button id=svcKey onclick="setKey(ign?0:1)"></button></div>
 <div id=scene>
 <div id=world><canvas width="1672" height="941" id=gd></canvas><button id=coilZoom aria-label="Катушки зажигания" onclick="enterEngine()"></button>
 <button id="pumpTarget" aria-label="Бензонасос в багажнике" onclick="focusPump()"></button><div id=photo></div>
-</div><svg id=leads></svg><div id=minis><button hidden id=minidash onclick="fold('dash')">↗ Панель</button><button hidden id=minimeter onclick="fold('meter')">↗ V ⎓</button></div>
+</div><div id=minis><button hidden id=minidash onclick="fold('dash')">Панель</button><button hidden id=minimeter onclick="fold('meter')">M66</button></div>
 <button id=picker aria-expanded=false aria-controls=rack aria-label="Инструменты" onclick="drawer($('rack').hidden)">☰</button>
 <div id="pumpBar" hidden><div><b>Бензонасос · F5 / K2</b><div id="pumpReading"></div></div>
 <button id="pumpKey" onclick="setKey(ign?0:1)"></button>
-<button id="pumpPlug" onclick="pumpToggle()"></button></div>
+<button onclick="shop.open('PUMP')">Снять насос</button><button id="pumpPlug" onclick="pumpToggle()"></button></div>
 <div id=rack hidden role=dialog aria-label="Инструменты">
 <div class=top><strong>Auto<span>Lab</span></strong><button aria-label="Закрыть меню" onclick="drawer(false)">×</button></div>
-<small>Разработано в GrebenLabs · 0.6.7.1-hybrid</small><a href="./index.html">Классическая версия</a> <a href="godot-license.txt">Godot MIT</a> <a href="godot-copyright.txt">Лицензии</a>
+<small>Разработано в GrebenLabs · 0.9.0-hybrid</small><a href="./index.html">Классическая версия</a> <a href="godot-license.txt">Godot MIT</a> <a href="godot-copyright.txt">Лицензии</a>
 <h4>Приборы</h4><div class=pairs>
 <button id=menuDash onclick="instrument('dash')">Приборная панель</button>
 <button id=menuMeter onclick="instrument('meter')">Мультиметр M66</button>
 <button data-float="scopeDev" onclick="lab.open('scopeDev')">Осциллограф</button><button data-float="scanTab" onclick="lab.open('scanTab')">Сканер G1</button>
 <button onclick="lab.full()">Схема подключения</button><button data-float="circuit" onclick="lab.open('circuit')">Листы AutoLab</button><button onclick="lab.tray()">Лоток деталей</button>
-</div><h4>Автомобиль</h4><div class=pairs>
+<button onclick="resetTools()">Сбросить расположение приборов</button>
+<button id="openWorkshop" onclick="shop.open()">Детали и ремонт</button></div><h4>Автомобиль</h4><div class=pairs>
 <button onclick="inspectUnit('BODY')">Весь автомобиль</button><button onclick="inspectUnit('PUMP')">Бензонасос</button>
 <button onclick="inspectUnit('CKP')">Датчики</button><button onclick="inspectUnit('INJ1')">Механизмы</button>
 <button onclick="enterEngine()">Катушки и свечи</button>
 <button onclick="inlineBox()">Блок реле и предохранителей</button>
-<button onclick="focusPart(1)">Аккумулятор</button>
+<button onclick="order.menu()">Заказ-наряд</button><button onclick="machine.menu()">Двигатель MPI</button><button onclick="inputs.menu()">Разъёмы</button><button onclick="busCAN.menu()">CAN и OBD-II</button><button onclick="extras.open('box')">Breakout Box</button><button onclick="kit.menu()">Доп. приборы</button><button id="powerMenu">Бортовая сеть</button><button onclick="focusPart(1)">Аккумулятор</button>
 <button onclick="focusPart(2)">ЭБУ</button>
 <button id=menuSpots onclick="spots=!spots;view()">Показать узлы</button>
 </div><h4>Эксперименты</h4><div class=pairs>
 <button onclick="bench()">Диагностика насоса</button>
 <button onclick="page('work');tab(true)">Конструктор схем</button>
-</div><p id=desc>Масштаб меняется колесом или двумя пальцами. Перетащи автомобиль, чтобы перейти от капота к багажнику. Потяни схему за заголовок. Внутри схемы двигай лист одним пальцем и масштабируй двумя. Двойное касание корпуса возвращает исходный размер.</p>
+</div><p id=desc>Масштаб меняется колесом или двумя пальцами. Перетащи автомобиль, чтобы перейти от капота к багажнику. Перетаскивай приборы за корпус, меняй размер двумя пальцами или колесом. Двойное касание корпуса вернёт исходное положение и размер. Потяни схему за заголовок. Внутри схемы двигай лист одним пальцем и масштабируй двумя. Двойное касание корпуса возвращает исходный размер.</p>
 </div>
 <button class=z style="top:0" onclick="zoom(.5)">＋</button>
 <button class=z style="top:max(10%,30px)" onclick="zoom(-.5)">−</button>
@@ -573,7 +573,7 @@ body:has(#rack:not([hidden])){overflow:hidden}
 <small>Выбери щуп и коснись точки</small>
 </div>
 </div><div id=mobile></div>
-<div id=service><div id=svcNote role=status></div><button id=svcAction onclick="actEngine(cyl,task,cylinders[cyl][task]?'remove':'return')"></button><button id=svcNew onclick="actEngine(cyl,task,'new')">Заменить</button><div id=pocket></div></div><div id=engineGhost hidden></div>
+<div id=service><div id=svcNote role=status></div><button id=svcAction onclick="actEngine(cyl,task,cylinders[cyl][task]?'remove':'return')"></button><button id=svcLock onclick="operate('lock',engineSeat(cyl,task))"></button><button onclick="shop.open(engineSeat(cyl,task))">Детали</button><button id=svcNew onclick="actEngine(cyl,task,'new')">Заменить</button><div id=pocket></div></div><div id=engineGhost hidden></div>
 <div id=launch role=status></div><div id=readouts><b id=carState></b><span id=carRelay></span><span id=bar></span><span id=carRpm></span></div>
 </div>
 <div id=box hidden>
@@ -606,7 +606,7 @@ body:has(#rack:not([hidden])){overflow:hidden}
 <main id=work hidden><nav><button id=bBtn onclick="tab(false)">Диагностика</button><button id=cBtn onclick="tab(true)">Конструктор</button></nav>
 <div id=build hidden>
 <div class=row><h3>Сборка цепи</h3><select id=loadType onchange="renderKit()"><option>Бензонасос</option><option>Вентилятор</option><option>Лампа</option></select><b class=right id=wireCount></b></div>
-<nav><button id=supply onclick="feed=!feed;renderKit()">Зажигание</button><button id=signal onclick="signalOn=!signalOn;renderKit()">Команда ЭБУ</button><button onclick="hintWire()">Подсказка</button></nav>
+<nav><button id=supply onclick="feed=!feed;renderKit()">Зажигание</button><button id=signal onclick="signalOn=!signalOn;renderKit()">Тест насоса · 3 с</button><button onclick="hintWire()">Подсказка</button></nav>
 <div id=panel>
 <section><div class=row><b id=running></b><span class=right id=contact></span></div>
 <svg id=kit viewBox="0 0 520 340"></svg>
@@ -617,17 +617,19 @@ body:has(#rack:not([hidden])){overflow:hidden}
 <label>Предохранитель<select id=linkF onchange="renderKit()"><option>Исправен</option><option>Перегорел</option></select></label>
 <small>Учебная модель постоянного тока. Нагрузки заменены сопротивлениями. Для анализа сними провод повторным выбором той же пары точек. Сборка не меняет задание автомобиля.</small></section></div></div>
 <div id=diagnosis>
-<div class=row><h3>Цепь бензонасоса</h3><select class=right id=mode onchange="start()"><option>Песочница</option><option>Практика · одна неисправность</option><option>Практика · две неисправности</option><option>Задание · низкое давление</option><option>Обучение</option><option>Профессионал</option><option>Экзамен</option></select><button onclick="start()">↻ Заново</button></div>
-<nav><button onclick="openBox()">Блок реле</button><button id=power onclick="setKey(ign?0:1)">Зажигание</button><button id=run onclick="test=!test;$('msg').textContent='';draw()">Команда ЭБУ</button><button id=live class=right onclick="lit=!lit;draw()">Подсветка</button></nav>
+<div class=row><h3>Цепь бензонасоса</h3><select class=right id=mode onchange="start()"><option>Песочница</option><option>Практика · одна неисправность</option><option>Практика · две неисправности</option><option>Практика · несколько неисправностей</option><option>Обучение</option><option>Профессионал</option><option>Экзамен</option></select><button onclick="start()">↻ Заново</button></div>
+<nav><button onclick="openBox()">Блок реле</button><button id=power onclick="setKey(ign?0:1)">Зажигание</button><button id=run onclick="fuel.manual();$('msg').textContent='';draw()">Тест насоса · 3 с</button><button id=live class=right onclick="lit=!lit;draw()">Подсветка</button></nav>
 <article><section><div class=row><b id=status></b><span id=relay></span><span id=pressure class=right></span></div><svg id=board viewBox="0 0 780 328"></svg><small id=legend></small></section>
 <aside><b>V ⎓</b>　Мультиметр<output id=display></output><button id=red onclick="probe=0;draw()">🔴 V</button> <button id=black onclick="probe=1;draw()">⚫ COM</button><p><small>Выбери щуп и нажми на точку схемы или выбери её в списке.</small></p><select id=pos onchange="draw()"></select><select id=neg onchange="draw()"></select></aside></article>
 <section id=tools><h3 id=head></h3><div id=faults></div><footer><select id=part></select><button onclick="fix()">Выполнить</button><button id=check class=on onclick="verify()">Проверить ремонт</button></footer><div id=msg role=status></div></section>
 <details><summary style="padding:16px;cursor:pointer">Как проверить цепь</summary><p>В практике подсветка переключается. В профессиональном режиме и на экзамене доступна только документация. Реле может замкнуться даже при перегоревшем F5. Включи зажигание и команду ЭБУ. Это непрерывный тест насоса. Проверь напряжение между X1/1 и X1/2, затем каждый контакт относительно минуса АКБ. Сними K2 при выключенном зажигании. Для проверки колодки сравни 86 и 85, затем 30 и 87. Для ремонта выключи зажигание. При КЗ сначала восстанови провод, затем замени F5. В практике найди причину отсутствия или снижения давления.</p><small>Условная учебная схема. АКБ 12,6 В, мотор 2 Ом, плохой контакт 2 Ом. Упрощённое давление без остатка. Прочерк означает изолированную точку. Схема не предназначена для ремонта реального авто.</small></details></div></main>
 <div id=probe66 hidden></div>
-<dialog id=mDialog><div id=mBig></div><div id=mTools><b>AutoLab · M66</b><div id=probeOptions></div><p id=mHelp></p><p>Поверните ручку или коснитесь режима. Нажмите на гнездо для подключения провода.</p><p>RANGE — следующий предел. Удерживайте для AUTO.</p>
-<button onclick="range66(true)">AUTO</button> <button id=mSample onclick="mm.freeze=null;mm.sample=(mm.sample+1)%(mm.k===5?3:2);draw()"></button> <button id=mFix onclick="mm.fuses.fill(false);choose66(0)">Заменить защиту</button> <button onclick="$('mDialog').close()">Готово</button></div></dialog>
-<div id=boot><strong>Auto<span>Lab</span></strong><div id=bootText>Загрузка Godot · 0.6.7.1-hybrid</div><a href="./index.html">Открыть классическую 0.6.6</a></div>
-<script src="lab.js"></script><script>
+<dialog id=mDialog><div id=mBig></div><div id=mTools><b>AutoLab · M66</b><div><button onclick="choose66(9)">mV</button> <button onclick="choose66(10)">Hz</button>
+ <button onclick="choose66(11)">Duty</button> <button onclick="setRelative()">REL</button>
+ <button onclick="mm.minmax=(mm.minmax+1)%3;mm.freeze=null;paint66()">MIN/MAX</button></div><div id=probeOptions></div><p id=mHelp></p><p>Поверните ручку или коснитесь режима. Нажмите на гнездо для подключения провода.</p><p>RANGE — следующий предел. Удерживайте для AUTO.</p>
+<button onclick="range66(true)">AUTO</button> <button id="touchTips" onclick="probes66.both(true);$('mDialog').close()">Свести щупы</button><button onclick="probes66.both(false);$('mDialog').close()">Снять оба</button><button id=mSample onclick="mm.freeze=null;mm.sample=(mm.sample+1)%(mm.k===5?3:2);draw()"></button> <button onclick="measurements.save()">Записать</button><button data-readings onclick="measurements.view()">Журнал</button> <button id=mFix onclick="mm.fuses.fill(false);choose66(0)">Заменить защиту</button> <button onclick="$('mDialog').close()">Готово</button></div></dialog>
+<div id=boot><strong>Auto<span>Lab</span></strong><div id=bootText>Загрузка Godot · 0.9.0-hybrid</div><a href="./index.html">Открыть классическую 0.6.6</a></div>
+<script src="components.js?v=090"></script><link rel="stylesheet" href="service.css?v=090"><script src="wiring.js?v=090"></script><script src="harness.js?v=090"></script><script src="sensors.js?v=090"></script><script src="instruments.js?v=090"></script><link rel="stylesheet" href="breakout.css?v=090"><script src="breakout.js?v=090"></script><script src="auxiliary.js?v=090"></script><script src="capture.js?v=090"></script><script src="diagnostics.js?v=090"></script><script src="engine.js?v=090"></script><script src="thermal.js?v=090"></script><script src="fuel.js?v=090"></script><script src="timing.js?v=090"></script><script src="ecu.js?v=090"></script><script src="physics.js?v=090"></script><script src="can.js?v=090"></script><script src="scanner.js?v=090"></script><script src="scenarios.js?v=090"></script><script src="workorder.js?v=090"></script><script src="attempts.js?v=090"></script><script src="evidence.js?v=090"></script><script src="assessment.js?v=090"></script><script src="measurements.js?v=090"></script><script src="probes.js?v=090"></script><script src="power.js?v=090"></script><script src="lab.js"></script><script>
 const $=id=>document.getElementById(id)
 const names=['АКБ +','K2 30','K2 87','X1/1 плюс насоса','X1/2 масса насоса','АКБ − / G1','K2 86','K2 85','F5 вход','F5 выход']
 const points=[[60,107],[233,107],[367,107],[496,107],[658,107],[727,210],[233,245],[367,245]]
@@ -653,38 +655,44 @@ assignments.forEach(([title,amp,via],i)=>parts['F'+(i+1)]={title,amp,via})
 ;['Главное реле ЭБУ','Бензонасос','Вентилятор','Стартер','Звуковой сигнал','Обогрев стекла'].forEach((title,i)=>parts['K'+(i+1)]={title})
 const ids=Object.keys(parts),removed=new Set(),ink={5:'#ae6a38',10:'#c7252a',15:'#1165ca',20:'#db9a03',30:'#178657'}
 let sel='K2',asked=false,lidOpen=false
-const installed=id=>!removed.has(id)
+const installed=id=>!!stock.at(id)
 const kind=()=> $('mode').selectedIndex
 const strict=()=>kind()>=5
 const hintVisible=()=>[0,4].includes(kind())||(!strict()&&asked)
 // All six training relays share the same four-pin type.
-const sound=id=>installed(id)&&!otherFaults.has(id)
-const keyFeed=()=>ign&&sound('F2')
-const ecuOn=()=>keyFeed()&&sound('F1')&&sound('K1')
+const sound=id=>installed(id)&&!stock.at(id).faults.has(parts[id].amp?0:1)
+const batteryOn=()=>stock.online('BATP')&&stock.online('BATN')
+// Напряжение на самих выводах АКБ остаётся и после снятия клемм.
+const panelOn=()=>electrical().panel
+const ecuOn=()=>electrical().ecu
 let selectedUnit='',airMode='MAF'
 const disconnected=new Set()
 const looseSensors=new Set()
-const linked=id=>!disconnected.has(id)&&!looseSensors.has(id)
+const linked=id=>stock.slots.has(id)?stock.online(id):!disconnected.has(id)&&
+ (id!=='ETB'||stock.online('TPS'))&&(id!=='HTR'||stock.online('O2A'))
 const integrated={TPS:'дроссельный модуль',APP:'модуль педали'}
 function liftSensor(){
  const id=selectedUnit
  if(!sensors[id]||ign||!disconnected.has(id))return
- if(looseSensors.has(id))looseSensors.delete(id)
- else looseSensors.add(id)
  $('sensorAngle').value=0
- draw()
+ const item=available(id)
+ operate(stock.at(id)?'remove':'install',id,item?.uid && !stock.at(id)?item.uid:undefined)
 }
 function showSensorService(id){
  $('sensorService').hidden=!sensors[id]
  if(!sensors[id])return
- const out=looseSensors.has(id),plugged=linked(id)
+ const out=looseSensors.has(id),plugged=stock.slots.get(id).connected
+ const fixed=stock.at(id)?.mechanical==='закреплена'
+ $('sensorLock').hidden=out
+ $('sensorLock').disabled=ign||plugged
+ $('sensorLock').textContent=fixed?'Освободить крепление':'Закрепить'
  const part=integrated[id]||'датчик'
  $('liftSensor').textContent=(out?'Установить ':'Снять ')+part
- $('liftSensor').disabled=ign||plugged
- $('unplug').disabled=ign||out
+ $('liftSensor').disabled=ign||plugged||!out&&fixed
+ $('unplug').disabled=ign||out||!plugged&&!fixed
  $('unplug').textContent=plugged?'Отсоединить разъём':'Подключить разъём'
  $('spinRow').hidden=!out
- $('seatHint').textContent=ign?'Для работы с деталью выберите 0.':out?'Слева посадочное место, справа снятая деталь.':plugged?'Перед снятием отсоедините разъём.':'Разъём отсоединён. Можно снять деталь или подключить её обратно.'
+ $('seatHint').textContent=ign?'Для работы с деталью выберите 0.':out?'Слева посадочное место, справа снятая деталь.':plugged?'Перед снятием отсоедините разъём.':fixed?'Освободите крепление или подключите разъём обратно.':'Крепление свободно. Снимите деталь или закрепите её.'
  const tray=$('sensorTray'),tag=[...looseSensors].join(' ')+':'+id
  if(tray.dataset.tag!==tag){
   tray.dataset.tag=tag
@@ -700,8 +708,8 @@ function showSensorService(id){
   }
  }
 }
-const actualGas=()=>['APP','TPS','ETB'].every(linked)?+$('gas').value:0
-const runningCyl=(c,i)=>c.connected&&c.coil&&c.plug&&linked('INJ'+(i+1))
+const actualGas=()=>electrical().gas
+const runningCyl=(c,i)=>electrical().cylinders[i]
 const sensors={
  CKP:['ДПКВ · CKP','Индуктивный датчик коленвала · у маховика, 60−2'],
  CMP:['ДПРВ · CMP','Датчик Холла · головка блока, распределительный вал'],
@@ -733,10 +741,70 @@ for(let i=1;i<=4;i++){
  drives['COIL'+i]=['Катушка '+i,'Цилиндр '+i+' · F4 / K1']
  drives['SPARK'+i]=['Свеча '+i,'Свечной колодец · цилиндр '+i]
 }
+// Виды Godot, стенд насоса и лотки читают один реестр.
+// Пары старого интерфейса блока — только подсказки для кнопки «Вернуть».
+const stock=new ComponentStore(parts,sensors,drives,()=>ign)
+const pairing=new Map()
+const engineSeat=(i,type)=>(type==='plug'?'SPARK':'COIL')+(i+1)
+const missing=()=>[...stock.slots.keys()].filter(id=>stock.vacant(id))
+function available(id){
+ const list=stock.tray().filter(p=>p.compatible.includes(id)).sort((a,b)=>b.history.at(-1).step-a.history.at(-1).step)
+ return list.find(p=>p.uid===pairing.get(id))||list.find(p=>p.history.at(-1).seat===id)||list[0]
+}
+function reflectStock(){
+ removed.clear();looseSensors.clear()
+ const used=new Set()
+ for(const [id,s] of stock.slots){
+  if(s.plug){
+   if(s.connected)disconnected.delete(id)
+   else disconnected.add(id)
+  }
+  if(sensors[id]&&!s.part)looseSensors.add(id)
+  if(parts[id]){
+   if(!s.part)removed.add(id)
+   const p=stock.items.get(pairing.get(id))
+   if(s.part||p?.location!=='tray'||!p.compatible.includes(id)||used.has(p.uid))pairing.delete(id)
+   else used.add(p.uid)
+  }
+ }
+ for(const id of removed)if(!pairing.has(id)){
+  const item=stock.tray().find(p=>p.compatible.includes(id)&&!used.has(p.uid))
+  if(item){pairing.set(id,item.uid);used.add(item.uid)}
+ }
+ for(const id of ids)origin[id]=(stock.at(id)||available(id))?.origin||id
+ cylinders.forEach((c,i)=>{
+  c.connected=stock.slots.get('COIL'+(i+1)).connected
+  c.coil=!!stock.at('COIL'+(i+1));c.plug=!!stock.at('SPARK'+(i+1))
+ })
+}
+function operate(action,id,uid){
+ const old=stock.at(id)
+ const err=stock.move(action,id,uid)
+ if(err){
+  if(servicing())$('svcNote').textContent=err
+  if(selectedUnit)$('seatHint').textContent=err
+  return err
+ }
+ if(action==='remove'&&parts[id])pairing.set(id,old.uid)
+ reflectStock()
+ if(parts[id]&&action!=='remove'){
+  // Установка перекрывает доступ к колодке. Щупы не должны
+  // самопроизвольно замыкать цепь насоса после работы с реле.
+  for(const j of [0,1])if(pinOwner[probes66.node(j)]===id)probes66.release(j)
+  const hidden=k=>kit.sc[k].startsWith('@')&&pinOwner[kit.node(kit.sc[k])]===id
+  for(const k of ['ch1','ch2'])if(hidden(k))kit.sc[k]=kit.base[k]
+  if(pinOwner[kit.gnd]===id)kit.gnd=5
+  kit.labels()
+ }
+ draw()
+ return ''
+}
 function garageState(){
- return [selectedUnit.replace(/(SPARK|COIL)\d/,'$1')||'PLAN',+$('sensorAngle').value,airMode,[...disconnected],[...looseSensors]]
+ return [selectedUnit.replace(/(SPARK|COIL)\d/,'$1')||'PLAN',+$('sensorAngle').value,airMode,[...disconnected],missing()]
 }
 function inspectUnit(id){
+ window.shop?.close()
+ document.dispatchEvent(new Event('viewchange'))
  const nav=id==='BODY'||id==='PUMP'
  $('sensorAngle').value=0
  selectedUnit=nav?'':id
@@ -760,6 +828,7 @@ function inspectUnit(id){
  updateScene()
 }
 function changeAir(value){
+ if(kind()){$('airChoice').value=airMode;return}
  if(ign||looseSensors.has(airMode)){$('airChoice').value=airMode;return}
  airMode=value
  inspectUnit(['MAP','MAF'].includes(selectedUnit)?value:selectedUnit)
@@ -771,50 +840,49 @@ function toggleUnit(){
   inspectUnit('');enterEngine();cyl=+id.at(-1)-1;renderEngine();return
  }
  if(ign)return
+ if(stock.slots.has(id)){operate('plug',id);return}
  linked(id)?disconnected.add(id):disconnected.delete(id)
  draw()
 }
-function fanRequest(){return engine===2&&(coolant>=93||!linked('ECT')||!linked('RAD'))}
+function fanRequest(){return electrical().next.cooling}
 function reading(id){
- const r=speed(engine),t=actualGas(),run=engine===2
+ const r=speed(),t=actualGas(),run=engine===2
  const on=x=>x?'Вкл':'Выкл'
- const wave=Math.sin(performance.now()/400)
+ const {param,edges,diff,hot}=electrical()
  const c=cylinders[+id.at(-1)-1]
- if(looseSensors.has(id))return 'Деталь снята'
+ if(stock.vacant(id))return 'Деталь снята'
+ if(stock.at(id)?.faults.size&&id!=='PUMP')return 'Нет сигнала'
  if(id==='ETB'&&looseSensors.has('TPS')||id==='HTR'&&looseSensors.has('O2A'))return 'Модуль снят'
- if(!linked(id)||id==='LEVEL'&&!linked('PUMP'))return 'Цепь отключена'
+ if(!linked(id))return 'Цепь отключена'
  if(id==='PUMP'){
   const {I,V}=model()
-  return (V[3]==null||V[4]==null?'—':(V[3]-V[4]).toFixed(1))+' В · '+I.toFixed(2)+' А\n'+(Math.min(1,I/6.3)*3.5).toFixed(1)+' бар'
+  return (V[3]==null||V[4]==null?'—':(V[3]-V[4]).toFixed(1))+' В · '+I.toFixed(2)+' А\n'+electrical().pressure.toFixed(1)+' бар'
  }
- if(id==='ALT')return run?'14,1 В · зарядка':'12,6 В · АКБ'
+ if(id==='ALT')return busVoltage().toFixed(2)+' В · '+(electrical().edges.BAT.i<0?'зарядка':'нет зарядки')
  if(id.startsWith('COIL')&&(!c.coil||!c.connected)||id.startsWith('SPARK')&&!c.plug)return 'Цепь отключена'
  if(!ign)return 'Зажигание выключено'
- if(['START','SOL'].includes(id))return on(engine===1)
+ if(['START','SOL'].includes(id))return on(edges[id].i>1)
  if(id==='FAN')return on(electrical().fan>0)
- if(id==='OIL')return run?'Контакт разомкнут':'Замкнут на массу'
+ if(id==='OIL')return !inputs.check(id,edges)?'Цепь отключена':edges.OIL.on?'Замкнут на массу':'Контакт разомкнут'
  if(!ecuOn()&&id!=='CKP')return 'ЭБУ без питания'
- if(id.startsWith('INJ'))return r&&linked('CKP')&&sound('F3')?(2.5+t*.06).toFixed(2)+' мс':'Нет импульсов'
- if(c)return r&&linked('CKP')&&sound('F4')&&c.connected&&c.coil&&c.plug?(r/120).toFixed(1)+' Гц':'Нет искры'
- const hot=run&&(coolant>60||linked('HTR')&&sound('F6')&&coolant>35)
+ if(id.startsWith('INJ'))return r&&edges[id].i>.25?machine.width.toFixed(2)+' мс':'Нет импульсов'
+ if(c)return r&&edges['COIL'+id.at(-1)].i>1&&linked('COIL'+id.at(-1))&&linked('SPARK'+id.at(-1))?(r/120).toFixed(1)+' Гц':'Нет искры'
+ if(id==='CKP'&&!electrical().next.ckp||id==='CMP'&&!electrical().next.cmp)return 'Нет синхронизации'
+ if(sensors[id]&&(!inputs.check(id,edges)||diff(id,'SGND')==null||param[id]===null))return 'Нет опорного потенциала'
  return {
  CKP:r+' об/мин · '+(r*58/60).toFixed(1)+' имп/с',
- CMP:(r/120).toFixed(1)+' Гц · 0–5 В',
- MAF:(r*(.0034+t*.000107)).toFixed(1)+' г/с',
- MAP:(run?32+t*.66:r?77:101).toFixed(0)+' кПа',
- IAT:Math.round(22+(coolant-24)*.17)+' °C',
- ECT:Math.round(coolant)+' °C',
- RAD:Math.round(24+Math.max(0,coolant-75)*3.1)+' °C',
- APP:$('gas').value+' % · '+(.5+.04*$('gas').value).toFixed(2)+' В',
- TPS:(linked('ETB')&&run?4+.90*t:4).toFixed(1)+' %',
- O2A:hot?(.45+.36*wave).toFixed(2)+' В':'Нет сигнала · холодный',
- O2B:run&&coolant>60?(.66+.03*wave).toFixed(2)+' В':'Нет сигнала · холодный',
- KS:r?(30+r*.022+wave*6).toFixed(0)+' мВ':'0 мВ',
- LEVEL:'62 % · 114 Ом',VSS:'0 км/ч · 0 Гц',
- ETB:run&&linked('TPS')?(4+.9*t).toFixed(0)+' %':'Исходное положение',
- HTR:on(sound('F6')&&linked('O2A')&&run&&coolant<70),
- EVAP:on(run&&coolant>60&&sound('F12')&&t>4),
- EGR:run&&coolant>65&&t>10&&t<65?'Открыт на 20 %':'Закрыт'
+ CMP:(r/120).toFixed(1)+' Гц · '+diff('CMP','SGND')?.toFixed(2)+' В',
+ MAF:param.MAF?.toFixed(1)+' г/с',MAP:param.MAP?.toFixed(0)+' кПа',
+ IAT:Math.round(param.IAT)+' °C',ECT:Math.round(param.ECT)+' °C',RAD:Math.round(param.RAD)+' °C',
+ APP:param.APP?.toFixed(1)+' % · '+diff('APP','SGND')?.toFixed(2)+' В',
+ TPS:param.TPS?.toFixed(1)+' %',
+ O2A:hot?diff('O2A','SGND')?.toFixed(2)+' В':'Нет сигнала · холодный',
+ O2B:run&&coolant>60?diff('O2B','SGND')?.toFixed(2)+' В':'Нет сигнала · холодный',
+ KS:Math.round(diff('KS','SGND')*1000)+' мВ',
+ LEVEL:inputs.fuel.toFixed(1)+' % · '+edges.LEVEL.r.toFixed(1)+' Ом',VSS:inputs.speed+' км/ч · '+(inputs.speed/3.6*6).toFixed(1)+' Гц',
+ ETB:edges.ETB.i>0&&param.TPS!=null?param.TPS?.toFixed(0)+' %':'Исходное положение',
+ HTR:on(edges.HTR.i>.2),EVAP:on(edges.EVAP.i>.1),
+ EGR:edges.EGR.i>.1?'Открыт на 20 %':'Закрыт'
  }[id]
 }
 function refreshUnit(){
@@ -822,14 +890,15 @@ function refreshUnit(){
  const id=selectedUnit
  if(!id)return
  const svc=/^(COIL|SPARK)/.test(id)
+ $('servicePart').hidden=!stock.slots.has(id)
  $('unplug').hidden=id==='BODY'
- $('unplug').disabled=ign&&!svc
- $('unplug').textContent=svc?'Перейти к разборке':ign?'Для работы с цепью выберите 0':linked(id)?'Отключить цепь':'Подключить цепь'
+ $('unplug').disabled=!svc&&(ign||stock.vacant(id))
+ $('unplug').textContent=svc?'Перейти к разборке':ign?'Для работы с цепью выберите 0':!disconnected.has(id)?'Отключить цепь':'Подключить цепь'
  $('unitSignal').textContent=reading(id)
  showSensorService(id)
- $('airChoice').disabled=ign||looseSensors.has(airMode)
+ $('airChoice').disabled=!!kind()||ign||looseSensors.has(airMode)
  $('airLabel').textContent=looseSensors.has(airMode)?'Установите '+airMode:ign?'Впуск · смена при 0':'Впуск'
- $('gRpm').textContent=speed(engine)+' об/мин'
+ $('gRpm').textContent=speed()+' об/мин'
  $('gGas').value=$('gas').value
  $('gGas').disabled=engine!==2
  $('gkey').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===(engine===1?2:+ign)))
@@ -837,7 +906,7 @@ function refreshUnit(){
 setInterval(refreshUnit,400)
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selectedUnit)inspectUnit('')})
 
-const canCrank=()=>linked('START')&&linked('SOL')&&sound('F11')&&sound('K4')
+const canCrank=()=>engine===1?electrical().crank:electrical().ready
 const cylinders=Array.from({length:4},()=>({connected:true,coil:true,plug:true,dx:19,dy:26}))
 let cyl=0,task='connector',lifted=null
 const servicing=()=>$('car').classList.contains('wrench')
@@ -859,16 +928,19 @@ function leaveEngine(){
 }
 let lookX=0,lookY=0,coolant=24
 function temperature(){
- const value=ign?coolant:50
+ const value=panelOn()?electrical().param.ECT??50:50
  $('heat').style.transform='rotate('+((Math.max(50,value)-90)*1.7)+'deg)'
- $('degrees').textContent=ign?Math.round(value)+'°C':'°C'
+ $('degrees').textContent=panelOn()?Math.round(value)+'°C':'°C'
 }
 setInterval(()=>{
- const target=engine===2?(electrical().fan>1?78:110+actualGas()*.1):24
- coolant+=(target-coolant)*(engine===2?.013:.003);if(engine===2)draw()
+ if(engine===2)draw()
  temperature()
 },1000)
-let sendScene,sendAction,reply,renderPending=false
+let sendScene,sendAction,reply,renderPending=false,lastScene=''
+ // У статичной машины каждый повторный receive включает ещё три кадра
+ // отрисовки Godot. При смене вкладки первый кадр отправляем заново.
+ document.addEventListener('visibilitychange',()=>{lastScene='';if(!document.hidden)updateScene()})
+ $('gd').addEventListener('webglcontextrestored',()=>{lastScene='';updateScene()})
 const cablePose=[]
 function updateScene(){
  if(!sendScene||renderPending)return
@@ -877,10 +949,12 @@ function updateScene(){
   renderPending=false
   const drag=lifted?.active?lifted:null
   const rect=$('world').getBoundingClientRect()
-  sendScene(JSON.stringify([tx,ty,scale,cylinders.map((c,i)=>{
+  const sceneState=JSON.stringify([tx,ty,scale,cylinders.map((c,i)=>{
    const [x,y]=cablePose[i]||[0,0]
    return [c.connected&&!x&&!y,c.coil,c.plug,x,y,drag?.i===i?[drag.type,(drag.x-rect.left)/rect.width,(drag.y-rect.top)/rect.height]:null]
-  }),lookX,lookY,speed(engine),inline,[...removed,...(hold?.moving?[hold.id]:[])],[ign&&sound("F17"),ign&&sound("F18")],garageState()]))
+  }),lookX,lookY,speed(),inline,[...removed,...(hold?.moving?[hold.id]:[])],[electrical().edges.LEFT.i>1,electrical().edges.RIGHT.i>1],garageState(),machine.vibration,machine.angle])
+  if(lastScene===sceneState)return
+  sendScene(sceneState);lastScene=sceneState
  })
 }
 window.replyLab=data=>{reply=JSON.parse(data)}
@@ -956,21 +1030,25 @@ window.attachLab=(sync,command,palette,mounts)=>{
   mountButtons.push({el,id,x,y})
  }
  if(palette){harnessData=JSON.parse(palette);buildHarness();renderHarness()}
- sendScene=sync;sendAction=command;updateScene()
+ lastScene='';sendScene=sync;sendAction=command;updateScene()
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+ // При создании окна Godot меняет заголовок вкладки на имя проекта.
+ // Возвращаем название из HTML, чтобы различать контрольные сборки.
+ document.title=hybridTitle
  document.body.classList.add('running');$('boot').hidden=true
  }))
 }
-function actEngine(i,type,action){
- if(!sendAction)return
+function actEngine(i,type,action,uid){
  const c=cylinders[i]
  cyl=i;task=type;reply=null
- sendAction(JSON.stringify({...c,part:type,action:action||'toggle',ign}))
- if(!reply)throw Error('Godot: нет ответа')
- if(reply.reason){renderEngine();$('svcNote').textContent=reply.reason;return}
- for(const key of ['connected','coil','plug'])c[key]=reply[key]
- task=reply.task;draw()
- if(action==='new')$('svcNote').textContent='Цилиндр '+(i+1)+' · '+(type==='coil'?'Установлена новая катушка':'Установлена новая свеча')
+ // Проверку крепления и идентичности выполняет реестр. Godot получает
+ // уже зафиксированное состояние для отображения цилиндра.
+ const id=engineSeat(i,type)
+ const op=type==='connector'?'plug':action==='return'?'install':action
+ if(op==='install'&&!uid)uid=available(id)?.uid
+ if(operate(op,id,uid))return
+ task=c.connected?'connector':c.coil?'coil':c.plug?'coil':'plug'
+ renderEngine()
 }
 function bootError(e){
  console.error(e);$('boot').hidden=false;$('bootText').textContent='Не удалось запустить Godot. Попробуйте обновить страницу.'
@@ -979,7 +1057,7 @@ function renderEngine(){
  const c=cylinders[cyl]
  $('svcKey').textContent=ign?'Ключ I':'Ключ 0'
  $('svcKey').classList.toggle('on',ign)
- $('pocket').innerHTML=''
+ if(!lifted?.back)$('pocket').innerHTML=''
  cylinders.forEach((v,i)=>{
   const top=$('top'+i),conn=$('conn'+i)
   const state=v.coil?'coil':v.plug?'plug':'empty'
@@ -989,18 +1067,24 @@ function renderEngine(){
   harness(i)
   conn.className='piece'+(v.connected?'':' detached')+(i===cyl&&task==='connector'?' focused':'')
   top.setAttribute('aria-label',(v.coil?'Катушка ':v.plug?'Свеча ':'Колодец ')+(i+1))
-  for(const type of ['plug','coil'])if(!v[type]){
-   const btn=document.createElement('button')
-   btn.dataset.type=type;btn.dataset.cyl=i;btn.dataset.return='yes'
-   btn.innerHTML=engineIcon(type,i)
-   btn.onclick=()=>{task=type;cyl=i;renderEngine()}
-   $('pocket').append(btn)
-  }
  })
+ // Лоток показывает экземпляры, включая заменённые детали.
+ if(!lifted?.back)for(const item of stock.tray().filter(p=>['COIL','SPARK'].includes(p.type))){
+  const type=item.type==='COIL'?'coil':'plug',i=+item.origin.at(-1)-1
+  const btn=document.createElement('button')
+  Object.assign(btn.dataset,{type,cyl:i,return:'yes',uid:item.uid})
+  btn.innerHTML=engineIcon(type,i)+' · '+item.uid
+  btn.onclick=()=>shop.open(item.origin,item.uid)
+  $('pocket').append(btn)
+ }
  if(!$('pocket').children.length)$('pocket').textContent='Перетащи снятые детали сюда'
  const name=task==='connector'?'Разъём':task==='coil'?'Катушка':'Свеча'
  $('svcNote').innerHTML='Цилиндр '+(cyl+1)+' · '+name+'<small>'+(c.coil&&!c.plug?'Свеча не установлена':c.connected?'Разъём подключён':!c.coil?c.plug?'Катушка снята':'Колодец пуст':'Разъём отключён')+'</small>'
  if(!c.coil)$('svcNote').innerHTML+='<button id="inspectWell" onclick="inspectWell()">Приблизить</button>'
+ const item=stock.at(engineSeat(cyl,task))
+ $('svcLock').hidden=task==='connector'||!item
+ $('svcLock').disabled=ign||c.connected||task==='plug'&&c.coil
+ $('svcLock').textContent=item?.mechanical==='закреплена'?'Освободить':'Закрепить'
  $('svcNew').hidden=task==='connector'||c[task]||task==='plug'&&c.coil
  $('svcAction').textContent=task==='connector'?c.connected?'Отсоединить':'Подключить':c[task]?'Снять':'Вернуть'
 }
@@ -1099,12 +1183,14 @@ function initEngine(){
   h.begin=()=>{
    if(lifted!==h)return
    suppress=true
-   if(ign||!back&&cylinders[i].connected||back&&type==='plug'&&cylinders[i].coil){
+   if(ign||!back&&cylinders[i].connected){
     $('svcNote').textContent=ign?'Сначала выключи зажигание.':back?'Сначала сними катушку.':'Отсоедини разъём катушки.'
     cancelLift();return
    }
+   const error=!back&&stock.check('remove',engineSeat(i,type))
+   if(error){cancelLift();$('svcNote').textContent=error;return}
    h.active=true;updateScene()
-   if(back)$('top'+i).classList.add('dest')
+   if(back){for(let j=0;j<4;j++)if(!stock.check('install',engineSeat(j,type),el.dataset.uid))$('top'+j).classList.add('dest')}
    else $('pocket').classList.add('dropOver')
   };h.timer=setTimeout(h.begin,260)
  })
@@ -1121,7 +1207,8 @@ function initEngine(){
   cancelLift()
   if(!h.active)return
   const t=document.elementFromPoint(e.clientX,e.clientY)
-  if(h.back?t===$('top'+h.i):t?.closest('#pocket'))actEngine(h.i,h.type,h.back?'return':'remove')
+  if(h.back&&t?.closest('[data-cyl]:not([data-return])'))actEngine(+t.closest('[data-cyl]').dataset.cyl,h.type,'return',h.el.dataset.uid)
+  else if(!h.back&&t?.closest('#pocket'))actEngine(h.i,h.type,'remove')
   else $('svcNote').textContent='Перемещение отменено.'
  })
  for(const name of ['pointercancel','lostpointercapture'])wrap.addEventListener(name,e=>{if(e.pointerId===lifted?.pid)cancelLift()})
@@ -1129,7 +1216,7 @@ function initEngine(){
  document.addEventListener('visibilitychange',cancelLift)
  document.addEventListener('keydown',e=>{if(e.key==='Escape')cancelLift()})
 }
-const canRun=I=>linked('CKP')&&firing()>=3&&I>=5&&sound('F3')&&sound('F4')&&ecuOn()
+const canRun=I=>electrical().next.ckp&&(!electrical().next.cmp||!timing.offset())&&firing()>=3&&(engine!==1||I>4.3)&&fuel.pressure>=1.8&&ecuOn()
 const pumps=['F5','K2']
 function related(id){
  const p=parts[id]
@@ -1149,36 +1236,24 @@ for(const id of ids){
  pins.forEach(i=>pinOwner[i]=id)
  ;(relay?relayPins:fusePins)[id]=pins
 }
+const network=new PowerNetwork()
 for(const el of [$('pos'),$('neg')])names.forEach(n=>el.add(new Option(n)))
 $('pos').selectedIndex=3;$('neg').selectedIndex=5
 function switchAux(){
- const id=parts[sel].amp?parts[sel].via:sel
+ const id=['F15','F16'].includes(sel)?sel:parts[sel].amp?parts[sel].via:sel
  if(commands.has(id))commands.delete(id);else commands.add(id)
  draw()
 }
-// A loose item stays paired with a vacant seat until the next installation.
-// Exchanging the pairs keeps the inventory bijective, even after several swaps.
-const origin={},otherFaults=new Map()
-const internal=id=>id==='F5'?[0]:id==='K2'?[1,2]:[]
-function defects(id){
- return pumps.includes(id)?internal(id).filter(k=>f.has(k)):otherFaults.get(id)||[]
-}
-function assignFaults(id,values){
- if(!pumps.includes(id)){
-  if(values.length)otherFaults.set(id,values)
-  else otherFaults.delete(id)
- }else for(const k of internal(id))values.includes(k)?f.add(k):f.delete(k)
-}
+const origin={}
+function defects(id){return [...((stock.at(id)||available(id))?.faults||[])]}
 function fits(from,to){
- return removed.has(from)&&removed.has(to)&&parts[from].amp===parts[to].amp
+ return removed.has(from)&&removed.has(to)&&!!available(from)?.compatible.includes(to)
 }
 function installFrom(from,to){
- if(ign||!fits(from,to))return false
- const a=defects(from),b=defects(to)
- assignFaults(from,b);assignFaults(to,a)
- ;[origin[from],origin[to]]=[origin[to],origin[from]]
- sel=to;asked=false;swapPart(false)
- return true
+ if(!fits(from,to)||ign)return false
+ const uid=available(from).uid
+ sel=to;asked=false
+ return !operate('install',to,uid)
 }
 let hold=null,frame=0,muted=null
 function endMove(){
@@ -1278,7 +1353,7 @@ function setupHandling(){
 function art(x,y,w,h,style=''){
  return '<svg class="art" style="'+style+'" viewBox="'+[x,y,w,h].join(' ')+'" preserveAspectRatio="none"><image href="bench.webp" width="1920" height="1024"/></svg>'
 }
-// The seat owns the current defects; origin is just the movable inventory tag.
+// Состояние перемычки определяется по экземпляру, включая переставленный.
 function fuseView(id){
  const broken=defects(id).includes(0),amp=parts[id].amp
  const link=broken?'M50 72V52Q50 46 56 46H67L72 51M91 46H104Q110 46 110 52V72':'M50 72V52Q50 46 56 46H104Q110 46 110 52V72'
@@ -1305,6 +1380,7 @@ function inspectFuse(){
  panel.hidden=!show
  if(!show){panel.replaceChildren();return}
  const failed=defects(sel).includes(0)
+ if(failed)order.inspected?.add(available(sel)?.uid)
  panel.innerHTML='<header>'+origin[sel]+'　'+parts[sel].amp+' А<button aria-label="Закрыть осмотр" onclick="this.parentNode.parentNode.dataset.closed=sel;this.parentNode.parentNode.hidden=true">×</button></header>'+fuseView(sel)+'<strong style="color:'+(failed?'#ff9663':'#69dfbf')+'">'+(failed?'Перегорел':'Цел')+'</strong><small>'+(failed?'Перемычка разорвана':'Перемычка цела')+'</small>'
 }
 function loose(id){
@@ -1443,19 +1519,10 @@ function swapPart(fresh){
  endMove()
  if(ign){$('notice').textContent='Сначала выключи зажигание.';if(document.createElement)$('notice').scrollIntoView({block:'nearest'});return}
  const out=removed.has(sel)
- if(!fresh&&!out)removed.add(sel)
- else removed.delete(sel)
- if(fresh){
-  // Replacement inherits the inventory tag, never another part’s tag.
-  assignFaults(sel,[])
- }
- {
-  for(const [which,idx] of [['pos',3],['neg',5]]){
-   const el=$(which)
-   if(pinOwner[el.selectedIndex]===sel)el.selectedIndex=idx
-  }
-  probe=0
- }
+ if(fresh&&!out&&operate('remove',sel))return
+ const error=operate(fresh?'new':out?'install':'remove',sel,!fresh&&out?available(sel)?.uid:undefined)
+ if(error){$('notice').textContent=error;return}
+ probe=0
  $('msg').textContent=''
  $('notice').textContent=sel+' · '+(fresh?'установлена новая деталь':out?'деталь установлена':'деталь в лотке')
  draw()
@@ -1466,13 +1533,13 @@ function renderBox(){
  if(!ready||$('box').hidden)return
  const p=parts[sel],out=removed.has(sel),show=hintVisible()
  $('boxMode').selectedIndex=kind()
- $('modeText').textContent=['Песочница','Практика 1','Практика 2','Давление','Обучение','Профи','Экзамен'][kind()]
+ $('modeText').textContent=['Песочница','Практика 1','Практика 2','Практика 3','Обучение','Профи','Экзамен'][kind()]
  $('newPart').hidden=!out
  $('boxIgn').classList.toggle('on',ign);$('boxIgn').textContent=ign?'Зажигание · I':'Зажигание · 0'
  $('lid').hidden=!lidOpen
  $('labelPart').textContent=partLabel(sel)+(sel!==origin[sel]?' ← '+origin[sel]:'')
  $('askHelp').hidden=show||strict()
- $('purpose').textContent=show?p.title+' · '+related(sel):'Назначение указано на крышке блока.'
+ $('purpose').textContent=p.title+(show&&related(sel)?' · '+related(sel):'')
  $('take').textContent=out?(sel===origin[sel]?'Вернуть '+sel:'Установить '+origin[sel]+' → '+sel):'Снять '+sel
  showTray()
  inspectFuse()
@@ -1487,12 +1554,12 @@ function renderBox(){
    el.dataset.state=String(empty)
    el.innerHTML=amp?(empty?'':'<span class="resin" style="--resin:'+ink[amp]+'">'+amp+'</span>'):(empty?art(950,0,374,374):'<span class="cube">12 V</span>')
   }
-  el.title=partLabel(id)+(removed.has(id)?' · снято':'')
+  el.title=partLabel(id)+' · '+parts[id].title+(removed.has(id)?' · снято':'')
  }
  const a=$('pos').selectedIndex,b=$('neg').selectedIndex
  const pin=(n,text)=>'<button data-pin="'+n+'" class="'+(a===n?'positive ':'')+(b===n?'negative':'')+'" onclick="testPin('+n+')">'+text+'</button>'
- const via=p.amp?p.via:sel
- $('aux').hidden=!['K3','K4','K5','K6'].includes(via)||strict()
+ const via=['F15','F16'].includes(sel)?sel:p.amp?p.via:sel
+ $('aux').hidden=!['K3','K4','K5','K6','F15','F16'].includes(via)||strict()
  $('aux').textContent='Команда '+via+' · '+(commands.has(via)?'вкл':'выкл')
  $('aux').classList.toggle('on',commands.has(via))
  $('sockets').classList.toggle('socket',!p.amp&&out)
@@ -1527,24 +1594,35 @@ function initBox(){
  }
 }
 
-function start(){
+function start(preset){
+ attempts.archive(order,false)
+ if(!lessons.catalog.length)lessons.init()
+ wiring.reset()
+ window.shop?.close()
  if(window.lab)window.lab.reset()
  disconnected.clear();looseSensors.clear()
  if(document.createElement)delete $('fusePreview').dataset.closed
  Object.assign(mm,meterDefaults())
  cancelLift();for(const c of cylinders){c.connected=c.coil=c.plug=true;c.dx=19;c.dy=26};cyl=0;task='connector'
- endMove();otherFaults.clear();sel="K2";for(const id of ids)origin[id]=id
+ endMove();pairing.clear();network.reset();stock.reset();reflectStock();sel="K2"
  removed.clear();commands.clear();asked=lidOpen=false
  $('notice').textContent=''
- $('pos').selectedIndex=3;$('neg').selectedIndex=5
+ probes66.cancel();probes66.rest(0);probes66.rest(1)
 
  stopMotor()
  let m=$('mode').selectedIndex
- f=new Set();ign=test=true;lit=!strict();probe=0
- if(m===3)f.add(2)
- else if(m===1||m===4||m===5)f.add(sample(singles))
- else if(m===2||m===6)f=new Set(sample(pairs))
- $('head').textContent=m?'Заказ-наряд · нарушение подачи топлива':'Песочница · выбери неисправности'
+ $('powerMenu').hidden=m!==0
+ f=stock;test=true;ign=m===0;if(m)fuel.until=0;lit=!strict();probe=0
+ if(m){
+  airMode='MAF'
+  order.begin(preset||lessons.generate(m))
+  $('airChoice').value=airMode
+  $('head').textContent=order.list.map(z=>z.title).join(' · ')
+  diag.cable=false
+ }else{
+  order.begin([])
+  $('head').textContent='Песочница · выбери неисправности'
+ }
  $('faults').innerHTML=m?'':faults.map((n,i)=>'<label><input type=checkbox onchange="toggle('+i+')">'+n+'</label>').join('')
  $('msg').textContent='';draw()
 }
@@ -1553,14 +1631,20 @@ function fix(){
  if(ign)return $('msg').textContent='Сначала выключи зажигание.'
  let i=$('part').selectedIndex
  if(i<2){sel=pumps[i];swapPart(true);return}
- for(let k of repairs[i])f.delete(k)
+ if(i===4){
+  const s=stock.slots.get('PUMP')
+  if(s.connected)operate('plug','PUMP')
+  if(s.part?.mechanical==='закреплена')operate('lock','PUMP')
+  if(s.part)operate('remove','PUMP')
+  operate('new','PUMP');operate('plug','PUMP')
+ }else for(let k of repairs[i])f.delete(k)
  $('msg').textContent='Готово. Включи зажигание и проверь результат.';draw()
 }
 function verify(){
- if(disconnected.size||looseSensors.size){$('msg').textContent=kind()===6?'Не сдал':'Верни снятые узлы и подключи разъёмы.';return}
+ if(kind()){order.submit();$('msg').textContent=order.result;order.menu();return}
+ if(disconnected.size||missing().length||[...stock.slots].some(([id,s])=>s.fastener&&s.part?.mechanical!=='закреплена')){$('msg').textContent=kind()===6?'Не сдал':'Верни снятые узлы и подключи разъёмы.';return}
  if(firing()<4){$('msg').textContent=kind()===6?'Не сдал':'Установи свечи, катушки и разъёмы.';return}
- if(kind()===6){$('msg').textContent=ign&&test&&linked('PUMP')&&!removed.size&&!otherFaults.size&&!f.size?'Сдал':'Не сдал';return}
- $('msg').textContent=!ign||!test?'Включи зажигание и команду ЭБУ.':!linked('PUMP')?'Подключи разъём насоса.':removed.size?'Верни снятые детали в блок.':otherFaults.size?'Проверь переставленные детали.':f.size?'Цепь неисправна. Продолжи диагностику.':'Проверка пройдена. Подача топлива восстановлена.'
+ $('msg').textContent=!ign||!test?'Включи зажигание и команду ЭБУ.':!linked('PUMP')?'Подключи разъём насоса.':removed.size?'Верни снятые детали в блок.':f.size||model().I<5?'Цепь неисправна. Продолжи диагностику.':'Проверка пройдена. Подача топлива восстановлена.'
 }
 const meterHTML=`<style>
 *{box-sizing:border-box}#unit{position:relative;width:100%;aspect-ratio:1/2;container-type:inline-size;filter:drop-shadow(0 10px 12px #0009)}
@@ -1582,64 +1666,82 @@ button:active{filter:brightness(1.6)}
 .port.in:after{content:'';position:absolute;inset:7%;border-radius:50%;background:var(--wire);box-shadow:inset 1cqw 1cqw 2cqw #ffffff55,0 1cqw 2cqw black}
 .port.in:before{content:'';position:absolute;top:44%;left:25%;width:50%;height:140%;z-index:2;background:linear-gradient(90deg,#0007,#fff3,#0003),var(--wire);border-radius:2cqw}
 .line{width:1.9%;height:6%;top:94%;background:var(--wire)}
-button,.port,.dial,.glass{touch-action:none;cursor:pointer}#unit{font-family:Arial;line-height:normal;text-align:left;user-select:none;-webkit-user-select:none}#value{letter-spacing:-.7cqw;white-space:nowrap;margin-top:1cqw}.glass{white-space:nowrap;font-size:3.8cqw}</style><link rel="stylesheet" href="cluster.css?v=0.6.7.1-hybrid">
+button,.port,.dial,.glass{touch-action:none;cursor:pointer}#unit{font-family:Arial;line-height:normal;text-align:left;user-select:none;-webkit-user-select:none}#value{letter-spacing:-.7cqw;white-space:nowrap;margin-top:1cqw}.glass{white-space:nowrap;font-size:3.8cqw}</style><link rel="stylesheet" href="cluster.css?v=0.9.0-hybrid">
 <div id=unit><div class=shell></div><div class=face></div><div class=brand>Auto<b>Lab</b><span>M66</span></div>
 <div class=glass><span id=mode></span><span id=h></span><span id=value></span></div>
 <button style="left:12%">HOLD</button><button style="left:39%;color:#ffcb54;font-size:7cqw">☀</button><button style="left:66%">RANGE</button><div class=dial><div class=knob></div></div><div class=line style="left:59.05%;--wire:#151619"></div><div class="line redline" style="--wire:#cd2026"></div></div>`
-const meterDefaults=()=>({k:2,j:3,n:-1,auto:0,freeze:null,light:false,fuses:[false,false],sample:0})
+const meterDefaults=()=>({k:2,j:3,n:-1,auto:0,freeze:null,light:false,fuses:[false,false],sample:0,minmax:0,relative:null,min:null,max:null})
 const mm=meterDefaults(), faces=[]
-const limits=[[],[.2,2,20,200,600],[.2,2,20,200,600],[200,2000,20000,200000,2000000,20000000],[],[],[2,20,200],[10],[]]
+const limits=[[],[.2,2,20,200,600],[.2,2,20,200,600],[200,2000,20000,200000,2000000,20000000],[],[],[2,20,200],[10],[],[200,2000],[20,200,2000,20000],[100]]
 const ports=['10A','mA','COM','VΩ']
-const acrossF5=()=>removed.has('F5')&&[8,9].every(x=>[$('pos').selectedIndex,$('neg').selectedIndex].includes(x))
-function series(){
- return mm.k===7&&mm.j===0&&!mm.fuses[0]&&acrossF5()&&!(f.has(5)&&!f.has(3)&&!removed.has('K2')&&!f.has(1)&&ecuOn()&&test&&!f.has(7))
-}
-function ohms(a,b,closed){
- const edges=[[0,8,0],[9,1,0]]
- for(const [id,[x,y]] of Object.entries(fusePins))if(sound(id)&&!(id==='F5'&&f.has(0)))edges.push([x,y,0])
- if(closed)edges.push([1,2,f.has(2)?2:0])
- if(!f.has(3))edges.push([2,3,0])
- if(!f.has(4))edges.push([4,5,0])
- if(!f.has(6)&&linked('PUMP'))edges.push([3,4,2])
- if(f.has(5))edges.push([3,5,0])
- const d=names.map(()=>Infinity);d[a]=0
- for(let i=0;i<edges.length;i++)for(const [x,y,r] of edges){d[x]=Math.min(d[x],d[y]+r);d[y]=Math.min(d[y],d[x]+r)}
- return d[b]
+
+function ohms(a,b){return network.ohms(a,b)}
+function setRelative(){
+ const m=measure66()
+ if(mm.relative!==null)mm.relative=null
+ else if(Number.isFinite(m.raw)&&m.val!=='OL')mm.relative=m.raw
+ mm.min=mm.max=null;mm.freeze=null;paint66()
 }
 function measure66(){
  const {k,j,n,sample}=mm,a=$('pos').selectedIndex,b=$('neg').selectedIndex
- const {V,I,closed}=model(),v=a===b?0:V[a]==null||V[b]==null?null:V[a]-V[b]
+ const {V}=model(),v=a===b?0:V[a]==null||V[b]==null?null:V[a]-V[b]
  const out=(val,msg='',label='',tone=false)=>({val,msg,label,tone})
  if(!k||k===8)return out('')
+ if(k===3&&window.shop?.bench){
+  const value=shop.bench()
+  if(value!==undefined)return out(j!==3?'LEAd':value,'Измерение снятой детали','Ω · Лоток')
+ }
  if(mm.fuses[j])return out('FUSE','Замените предохранитель прибора')
  const port=k===7?0:k===6?1:3
  if(j!==port)return out('LEAd','Подключите красный провод к '+ports[port])
+ if(!sample&&probes66.joined()){
+  const zero={3:'0.00 Ω',4:'0.0 Ω',5:'0.000 V',6:'0.00 mA',7:'0.00 A',9:'0.0 mV',10:'—',11:'—'}
+  return out(zero[k]||'0.00 V','Наконечники соединены','',k===4)
+ }
+ if(!sample&&(probes66.loose(a)||probes66.loose(b)))return out(k>=3&&k<=5?'OL':k===6?'0.00 mA':k===7?'0.00 A':'—','Подключите оба щупа')
  let x=v,msg=''
- if(sample&&k===5)return out(sample===1?'0.640 V':'OL','Учебный диод · '+(sample===1?'прямое включение':'обратное включение'))
- if(sample&&k===6){x=12.6;msg='Учебная цепь · 12,6 В / 1 кΩ'}
+ const drop=v=>Number.isFinite(v)?v.toFixed(3)+' V':'OL'
+ if(sample&&k===5){
+  const stand={a:0,b:1,r:10,E:-.63}
+  return out(drop(diodeProbe([0,1],[],stand,sample===1?0:1,sample===1?1:0)),'Учебный диод · '+(sample===1?'прямое включение':'обратное включение'))
+ }
+ if(sample&&k===6){x=12600/(1000+1);msg='Учебная цепь · 12,6 В / 1 кΩ'}
+ else if(k>=9){
+  if(v==null)return out('—','Нет опоры')
+  if(k===9){x=v*1000;msg='DC'}
+  else{
+   const detail=kit.period(electrical(),a,b)
+   if(!detail?.hz)return out('—','Нет полного периода')
+   x=k===10?detail.hz:detail.duty
+  }
+ }
  else if(k>=6){
-  if(acrossF5()){
-   if(closed&&!f.has(3)&&(f.has(5)||k===6&&!f.has(4)&&!f.has(6)))mm.fuses[j]=true
-   x=(a===8?1:-1)*I
-  }else if(v&&[0,8,9,1].includes(v>0?a:b)&&[4,5].includes(v>0?b:a))mm.fuses[j]=true
-  else return out('OPEN','Для тока выберите оба контакта снятого F5')
+  x=(electrical().edges.M66?.i||0)*(k===6?1000:1)
   if(mm.fuses[j])return out('FUSE','Перегрузка · разрыв цепи')
  }else if(k>=3){
-  if(V[a]>0||V[b]>0)return out('LIVE','На цепи есть напряжение')
-  x=ohms(a,b,closed)
+  if(kit.live(electrical(),a,b))return out('LIVE','На цепи есть напряжение')
+  if(k===5)return out(drop(network.diodeDrop(a,b)),'Тестовый ток 1 мА · предел 2 В')
+  x=ohms(a,b)
   if(!isFinite(x))return out('OL','Обрыв или путь не задан')
   if(k===4)return out(x.toFixed(1)+' Ω',x<30?'Контакт':'','',x<30)
-  if(k===5)return out((x*.001).toFixed(3)+' V','Тестовый ток 1 мА')
  }else if(v==null)return out('—','Нет опорного потенциала')
- else if(k===1){x=0;msg='В модели постоянное питание'}
+ else if(k===1){x=kit.rms(a,b);msg='AC RMS'}
+ const raw=x
+ if(mm.relative!==null)x-=mm.relative
+ if(!mm.freeze&&Number.isFinite(x)){
+  mm.min=mm.min==null?x:Math.min(mm.min,x)
+  mm.max=mm.max==null?x:Math.max(mm.max,x)
+ }
+ if(mm.minmax===1)x=mm.min??x
+ if(mm.minmax===2)x=mm.max??x
  const list=limits[k]
  mm.auto=list.findIndex(r=>Math.abs(x)<r)
  if(mm.auto<0)mm.auto=list.length-1
  const r=list[n<0?mm.auto:n],mult=r<1?1000:k!==3?1:r>=1e6?1e-6:r>=1000?.001:1
- const unit=(mult===1000?'m':mult===.001?'k':mult===1e-6?'M':'')+['','V','V','Ω','','','mA','A'][k]
+ const unit=(mult===1000?'m':mult===.001?'k':mult===1e-6?'M':'')+['','V','V','Ω','','','mA','A','','mV','Hz','%'][k]
  const limit=r*mult,prec=limit<10?3:limit<100?2:limit<500?1:0
  const over=Math.abs(x)>r||Math.abs(x)===r&&r!==list.at(-1)
- return out(over?'OL':(x*mult).toFixed(prec)+' '+unit,msg,(n<0?'AUTO ':'MAN ')+limit+' '+unit)
+ return {...out(over?'OL':(x*mult).toFixed(prec)+' '+unit,msg,(mm.relative!==null?'REL ':'')+['','MIN ','MAX '][mm.minmax]+(n<0?'AUTO ':'MAN ')+limit+' '+unit),raw}
 }
 let ac66,buzz
 function silent(){if(buzz){buzz.stop();buzz=null}}
@@ -1650,7 +1752,7 @@ function paint66(){
  else if(ac66&&!buzz){buzz=ac66.createOscillator();const gain=ac66.createGain();gain.gain.value=.03;buzz.frequency.value=1800;buzz.connect(gain);gain.connect(ac66.destination);buzz.start()}
  for(const root of faces){
   const q=s=>root.querySelector(s)
-  q('.knob').style.transform='rotate('+((mm.k-4)*32)+'deg)'
+  q('.knob').style.transform='rotate('+(((mm.k>8?2:mm.k)-4)*32)+'deg)'
   q('.glass').style.filter=mm.light?'brightness(1.3)':''
   q('#value').textContent=r.val;q('#value').style.fontSize=r.val.length>7?'12cqw':'15cqw'
   q('#mode').textContent=(mm.freeze?'HOLD ':mm.k===2?'DC ':mm.k===1?'AC ':'')+r.label
@@ -1658,15 +1760,16 @@ function paint66(){
   root.querySelectorAll('.port').forEach((el,i)=>el.classList.toggle('in',i===2||i===mm.j))
   q('.redline').style.left=(19.05+mm.j*20)+'%'
  }
- $('mHelp').textContent=r.msg||names[$('pos').selectedIndex]+' / '+names[$('neg').selectedIndex]
+ $('mHelp').textContent=measurements.hint(r)||names[$('pos').selectedIndex]+' / '+names[$('neg').selectedIndex]
  $('mFix').hidden=!mm.fuses.some(Boolean)
  $('mSample').hidden=![5,6].includes(mm.k)
  $('mSample').textContent=mm.k===6?mm.sample?'К авто':'Тест 1 кΩ':['Тест диода','Сменить полярность','К авто'][mm.sample]
  $('vlead').textContent=ports[mm.j]
 }
 function choose66(k){
+ if(k!==3)window.shop?.clearPins()
  if(k===4)try{ac66??=new (window.AudioContext||window.webkitAudioContext)();ac66.resume()}catch{}
- Object.assign(mm,{k,n:-1,freeze:null,sample:0});draw()
+ Object.assign(mm,{k,n:-1,freeze:null,sample:0,minmax:0,relative:null,min:null,max:null});draw()
 }
 function range66(auto){
  if(!limits[mm.k].length)return
@@ -1682,7 +1785,7 @@ function buildMeter(){
   const [hold,light,range]=root.querySelectorAll('button')
   hold.style.left='9%';light.style.left='72%';range.style.left='30%'
   const auto=document.createElement('button');auto.textContent='AUTO';auto.style.left='51%';auto.onclick=()=>range66(true);unit.append(auto)
-  hold.onclick=()=>{mm.freeze=mm.freeze?null:measure66();paint66()}
+  hold.onclick=()=>{mm.freeze=mm.freeze?null:measurements.capture(measure66());paint66()}
   light.onclick=()=>{mm.light=!mm.light;paint66()}
   let timer,long=false
   range.onpointerdown=e=>{range.setPointerCapture(e.pointerId);long=false;timer=setTimeout(()=>{long=true;range66(true)},550)}
@@ -1710,58 +1813,51 @@ function buildMeter(){
    el.onpointerdown=e=>{
     dragged=false
     if(i!==2&&i!==mm.j)return
-    el.setPointerCapture(e.pointerId)
-    const ghost=$('probe66')
-    el.onpointermove=p=>{ghost.hidden=false;ghost.style.cssText='left:'+p.clientX+'px;top:'+p.clientY+'px;background:'+(i===2?'#19191a':'#d52929')}
-    el.onpointercancel=el.onlostpointercapture=()=>{ghost.hidden=true;el.onpointermove=null}
-    el.onpointerup=p=>{
-     ghost.hidden=true
-     const t=document.elementFromPoint(p.clientX,p.clientY)?.closest('.point,[data-seat],[data-pin],[data-map-pin]')
-     if(!t)return
-     const n=t.dataset.seat?socketAt(t.dataset.seat,p.clientX,p.clientY):Number(t.dataset.mapPin??t.dataset.pin??t.id.slice(2))
-     if(n!=null){dragged=true;pinSelect(+(i===2),n)}
-    }
+    probes66.begin(e,el,+(i===2),true,()=>dragged=true)
    }
   })
   root.addEventListener('pointerdown',e=>{if(e.target.closest('button,.port,.glass')||big)e.stopPropagation()})
  }
 }
 
-function busVoltage(){return engine===2&&linked('ALT')?14.1:12.6}
+function busVoltage(){return electrical().bus}
 function model(){return electrical().result}
 const blockedPin=i=>pinOwner[i]?.startsWith('K')&&installed(pinOwner[i])
-function pick(i){if(blockedPin(i)){ $('msg').textContent='Сначала сними реле в монтажном блоке.';return }
+function pick(i){window.shop?.clearPins();if(!Number.isInteger(i)||i<0||i>=names.length)return
+ if(blockedPin(i)){ $('msg').textContent='Сначала сними реле в монтажном блоке.';return }
+if(kit.route(i))return
+if(probes66.joined())probes66.rest(1-probe)
 $(probe?'neg':'pos').selectedIndex=i;probe=1-probe;draw()}
 function draw(){
  if(window.lab)window.lab.invalidate()
- const {closed,I,V}=model(),a=$('pos').selectedIndex,b=$('neg').selectedIndex
- for(let [id,on] of Object.entries({power:ign,run:test,live:lit,red:!probe,black:probe}))$(id).classList.toggle('on',on)
+ const {result:{closed,I,V},edges}=electrical(),a=$('pos').selectedIndex,b=$('neg').selectedIndex
+ for(let [id,on] of Object.entries({power:ign,run:fuel.request(),live:lit,red:!probe,black:probe}))$(id).classList.toggle('on',on)
  $('live').disabled=strict()
- if(ready)for(const id of ['hot','cold','pos','neg'])for(let i=0;i<names.length;i++)$(id).options[i].disabled=blockedPin(i)
+ if(ready)for(const id of ['hot','cold','pos','neg'])for(let i=0;i<names.length;i++)$(id).options[i].disabled=blockedPin(i)||probes66.loose(i)
  $('live').textContent=lit?'Подсветка включена':'Подсветка выключена'
- $('relay').textContent=removed.has('K2')?'K2 · снято':closed?'K2 · замкнуто':'K2 · разомкнуто'
+ $('relay').textContent=strict()?'K2 · бензонасос':removed.has('K2')?'K2 · снято':closed?'K2 · замкнуто':'K2 · разомкнуто'
  $('faults').querySelectorAll('input').forEach((el,i)=>el.checked=f.has(i))
  $('display').textContent=(a===b?'0.00':V[a]==null||V[b]==null?'—':(V[a]-V[b]).toFixed(2))+' V'
  $('status').textContent=I>0&&I<5?'◐ Насос работает с потерями':I?'● Насос работает':'○ Насос остановлен'
- $('pressure').textContent='Давление   '+(Math.min(1,I/6.3)*3.5).toFixed(1)+' бар'
+ $('pressure').textContent='Давление   '+electrical().pressure.toFixed(1)+' бар'
  $('legend').textContent=lit?'Жёлтый — плюс   ·   голубой — масса   ·   серый — потенциал не определён   ·   пунктир — механическая связь':'Без подсветки • положение K2 показано в реальном времени'
- const color=i=>!lit?'#b8ccdc':V[i]==null?'#627180':V[i]===0?'#62baff':'#ffce60'
+ const color=i=>!lit?'#b8ccdc':V[i]==null?'#627180':V[i]<.2?'#62baff':'#ffce60'
  const line=(i,d)=>'<path stroke="'+color(i)+'" d="'+d+'"/>'
  const txt=(x,y,s)=>'<text x="'+x+'" y="'+y+'">'+s+'</text>'
  let s=txt(60,55,'АКБ +')+txt(147,55,'F5 · 15 A')+txt(300,42,'K2')+txt(577,42,'Бензонасос')+txt(727,259,'G1')+txt(122,221,'Кл. 15')+txt(480,222,'ЭБУ')+txt(300,308,'Обмотка K2')
- s+=line(0,'M60 107H119v-12h56v24h-56v-12')+line(1,'M175 107H233')+line(1,closed?'M233 107H367':'M233 107L351 72')+line(2,'M367 107H427')+line(3,'M427 107H543')+line(4,'M611 107H727V161')+line(5,'M727 161V230m-18 0h36m-29 7h22m-15 7h8')+line(6,'M122 245H257v-18h86v36h-86v-18')+line(7,'M343 245H480')
+ s+=line(8,'M60 107H119v-12h56v24h-56v-12')+line(1,'M175 107H233')+line(1,!strict()&&closed?'M233 107H367':'M233 107L351 72')+line(2,'M367 107H427')+line(3,'M427 107H543')+line(4,'M611 107H727V161')+line(5,'M727 161V230m-18 0h36m-29 7h22m-15 7h8')+line(6,'M122 245H257v-18h86v36h-86v-18')+line(7,'M343 245H480')
  s+='<circle cx="577" cy="107" r="34" fill="#192d3d" stroke="#adbfcc" stroke-width="3"/><path stroke="#7891a5" stroke-dasharray="6 6" d="M300 110V225"/>'+txt(577,113,'М')
  if(lit&&I)s+='<circle cx="577" cy="107" r="34" fill="none" stroke="#54e4bf" stroke-width="4"/>'
- if(removed.has('K2')||lit&&f.has(1))s+='<path stroke="#111c28" d="M288 227H312M288 263H312" style="stroke-width:6"/>'
- if(lit&&f.has(7))s+='<path stroke="#111c28" d="M410 245H432" style="stroke-width:6"/>'
- if(lit&&f.has(3))s+='<path stroke="#111c28" d="M415 107H439" style="stroke-width:6"/>';if(lit&&f.has(4))s+='<path stroke="#111c28" d="M727 150V172" style="stroke-width:6"/>';if(lit&&!f.has(0)&&installed('F5'))s+=line(0,'M119 107H175')
- if(!lit&&installed('F5'))s+=line(0,'M119 107H175')
+ if(removed.has('K2')||lit&&!edges['K2.coil'].on)s+='<path stroke="#111c28" d="M288 227H312M288 263H312" style="stroke-width:6"/>'
+ if(lit&&!edges.w_85.on)s+='<path stroke="#111c28" d="M410 245H432" style="stroke-width:6"/>'
+ if(lit&&!edges.w_p87.on)s+='<path stroke="#111c28" d="M415 107H439" style="stroke-width:6"/>';if(lit&&!edges.w_pm.on)s+='<path stroke="#111c28" d="M727 150V172" style="stroke-width:6"/>';if(lit&&edges.F5.on)s+=line(8,'M119 107H175')
+ if(!lit&&installed('F5'))s+=line(8,'M119 107H175')
  points.forEach(([x,y],i)=>{s+='<g onclick="pick('+i+')"><circle cx="'+x+'" cy="'+y+'" r="23" fill="transparent"/><circle cx="'+x+'" cy="'+y+'" r="10" stroke="'+color(i)+'" stroke-width="3" fill="'+(i===a?'#ff5252':i===b?'#000':'#182434')+'"/>'+txt(x,y+(i===5?-23:36),['+','30','87','X1/1','X1/2','−','86','85'][i])+'</g>'})
  $('board').innerHTML=s
  $('carState').textContent=$('status').textContent
  $('carRelay').textContent=$('relay').textContent
  $('bar').textContent=$('pressure').textContent.replace('Давление','').trim()
- dashboard(I);renderBox()
+ dashboard(I);renderBox();window.shop?.refresh()
 }
 let scale=1,tx=0,ty=0,spots=false,overview=true
 const units=[
@@ -1769,7 +1865,7 @@ const units=[
  [.82,.49,.16,.18,'АКБ','Источник 12,6 В. Для проверки напряжения относительно кузова выбери COM → АКБ − / G1.'],
  [.166,.5,.13,.19,'ЭБУ','ЭБУ замыкает цепь обмотки K2 на массу через вывод 85. Команду можно переключать на стенде.']
 ]
-function page(id){document.body.classList.toggle("experiment",id==="work");
+function page(id){window.shop?.close();document.dispatchEvent(new Event('viewchange'));document.body.classList.toggle("experiment",id==="work");
  silent()
  restoreBox()
  cancelLift()
@@ -1808,15 +1904,13 @@ function focusPump(){
 }
 function pumpToggle(){
  if(ign)return
- if(linked('PUMP'))disconnected.add('PUMP')
- else disconnected.delete('PUMP')
- draw()
+ operate('plug','PUMP')
 }
 function pumpReadout(){
  $('pumpReading').textContent=reading('PUMP').replace('\n',' · ')
  $('pumpKey').textContent=ign?'Ключ → 0':'Ключ → I'
- $('pumpPlug').disabled=ign
- $('pumpPlug').textContent=linked('PUMP')?'Отключить':'Подключить'
+ $('pumpPlug').disabled=ign||stock.vacant('PUMP')
+ $('pumpPlug').textContent=!disconnected.has('PUMP')?'Отключить':'Подключить'
 }
 function view(){
  const world=$('world'),scene=$('scene')
@@ -1853,9 +1947,10 @@ function view(){
   el.style.left=100*(tx+scale*x/1672)+'%'
   el.style.top=100*(ty+scale*y/941)+'%'
  }
- blockPosition();layoutDevices()
+ blockPosition();layoutDevices();window.shop?.markers()
 }
 function focusPart(i){
+ if(i===2&&window.shop)return shop.open('ECU')
  if(i===0)return inlineBox()
  let [x,y,,,label,info]=units[i]
  scale=3;tx=.5-x*scale;ty=.5-y*scale;spots=$('meter').hidden;view()
@@ -1866,36 +1961,66 @@ function zoom(step,x=.5,y=.5){
  tx=x-(x-tx)*next/scale;ty=y-(y-ty)*next/scale;scale=next;view()
 }
 function drawer(open){
+ probes66.queue()
+ if(open)window.shop?.close()
  $('rack').hidden=!open
  $('picker').setAttribute('aria-expanded',String(open))
  if(open){
+  document.dispatchEvent(new Event('viewchange'))
   $('car').append($('rack'))
   $('menuDash').setAttribute('aria-pressed',String(!$('dash').hidden))
   $('menuMeter').setAttribute('aria-pressed',String(!$('meter').hidden))
+  for(const b of $('rack').querySelectorAll('[data-float]'))b.setAttribute('aria-pressed',String(!tools.get(b.dataset.float).el.hidden))
   $('menuSpots').textContent=spots?'Скрыть узлы':'Показать узлы'
   $('rack').scrollTop=0
   $('rack').querySelector('button').focus({preventScroll:true})
  }else $('picker').focus({preventScroll:true})
 }
 function camera(scene){
+ // У одного жеста один владелец, даже если следующий палец попал на фон.
+ const controls='#probeRig,.shopPoint,#repairDock,#partTray,.device,.floater,#carWin,#pumpBar,#picker,.z,#rack,#minis,#box,#service,.point,#shelf,#mDialog'
+ const held=new Set()
+ document.addEventListener('pointerdown',e=>{
+  if(e.target.closest(controls))held.add(e.pointerId)
+ },true)
+ // При потере захвата за пределами страницы pointerup может не прийти.
+ // Не снимаем блокировку при передаче захвата дочерней кнопки корпусу.
+ for(const type of ['pointerup','pointercancel','lostpointercapture']){
+  document.addEventListener(type,e=>{
+   if(e.type==='lostpointercapture'&&e.composedPath().some(el=>el.hasPointerCapture?.(e.pointerId)))return
+   held.delete(e.pointerId)
+  },true)
+ }
+ for(const type of ['gesturestart','gesturechange','gestureend','wheel']){
+  document.addEventListener(type,e=>{
+   if(!$('car').hidden&&(type!=='wheel'||e.ctrlKey))e.preventDefault()
+  },{passive:false,capture:true})
+ }
  scene.addEventListener('wheel',e=>{
-  if(selectedUnit||!$('rack').hidden||e.target.closest('.device,#pumpBar,#service,#tray,#wiring'))return
+  if(selectedUnit||!$('rack').hidden||held.size||e.target.closest(controls))return
   if(inline&&e.deltaY>0)restoreBox()
   e.preventDefault()
   const b=$('world').getBoundingClientRect()
   zoom(-Math.max(-.45,Math.min(.45,e.deltaY*(e.deltaMode===1?.06:.0025))),(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height)
  },{passive:false})
- const fingers=new Map()
+ const fingers=new Map(),captures=new Map()
  let base=null,skip=false,part=false,wasOpen=false
  function sample(){
   const [a,b=a]=fingers.values(),r=$('world').getBoundingClientRect()
   return {x:((a.x+b.x)/2-r.left)/r.width,y:((a.y+b.y)/2-r.top)/r.height,d:Math.hypot(a.x-b.x,a.y-b.y)}
  }
  function anchor(){base=fingers.size?{...sample(),scale,tx,ty}:null}
- function reset(){fingers.clear();base=null;skip=false}
+ function reset(){
+  // Сброс после потери фокуса или поворота не должен порождать клик.
+  for(const [id,target] of captures)if(target.hasPointerCapture(id))target.releasePointerCapture(id)
+  captures.clear();fingers.clear();held.clear();base=null;skip=true;part=false
+  cancelLift();endMove()
+  document.dispatchEvent(new Event('cancelgestures'))
+  document.dispatchEvent(new Event('cancelcable'))
+ }
  scene.addEventListener('pointerdown',e=>{
   if(!fingers.size){skip=false;part=!!e.target.closest('[data-cyl]');wasOpen=servicing()}
-  if($('scene').querySelector('.carrying')||!$('rack').hidden||e.button!==0||e.target.closest('.device,#pumpBar,#picker,.z,#rack,#minis,#box')||fingers.size>=2)return
+  if(held.size||!$('rack').hidden||e.button!==0||e.target.closest(controls)||fingers.size>=2)return
   fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
   if(fingers.size===2){
    if(inline)restoreBox()
@@ -1905,10 +2030,16 @@ function camera(scene){
    e.stopPropagation()
   }
   anchor()
+  captures.set(e.pointerId,e.target)
   e.target.setPointerCapture(e.pointerId)
  },true)
  scene.addEventListener('pointermove',e=>{
-  if(part||!fingers.has(e.pointerId)||scene.querySelector('.carrying'))return
+  if(part||!fingers.has(e.pointerId))return
+  // Если второй палец оказался на приборе, заново берём опору для
+  // первого пальца. При отпускании не должно быть скачка камеры.
+  if(held.size||scene.querySelector('.carrying')){
+   fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});anchor();skip=true;return
+  }
   fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
   const p=sample(),r=$('world').getBoundingClientRect()
   if(!skip&&Math.hypot((p.x-base.x)*r.width,(p.y-base.y)*r.height)<6)return
@@ -1920,15 +2051,17 @@ function camera(scene){
  })
  function end(e){
   if(!fingers.delete(e.pointerId))return
-  anchor()
-
+  captures.delete(e.pointerId);anchor()
  }
  for(const event of ['pointerup','pointercancel','lostpointercapture'])scene.addEventListener(event,end)
  scene.addEventListener('click',e=>{
-  if(skip&&e.detail&&!e.target.closest('.device,#pumpBar,#picker,.z,#minis,#box')){e.preventDefault();e.stopPropagation()}
+  if(skip&&e.detail&&!e.target.closest(controls)){e.preventDefault();e.stopPropagation()}
  },true)
  window.addEventListener('blur',reset)
+ window.addEventListener('pagehide',reset)
+ document.addEventListener('viewchange',reset)
  window.addEventListener('resize',reset)
+ window.addEventListener('orientationchange',reset)
  document.addEventListener('visibilitychange',reset)
 }
 function mount(){
@@ -1966,11 +2099,18 @@ function hintWire(){
  first=i*2;renderKit('Соедини '+pins[first][2]+' и '+pins[first+1][2])
 }
 function solveKit(list,key,ecu,ok,r,R){
- const has=i=>list.includes(i)
- const closed=key&&ecu&&has(4)&&has(5)
- const path=ok&&closed&&has(0)&&has(1)&&has(2)&&has(3)
- const current=path?12.6/(R+r):0
- return {closed,current,voltage:current*R,loss:closed?current*r:ok&&has(0)&&has(1)&&has(2)&&has(3)?12.6:null}
+ // Конструктор — независимый учебный стенд с тем же узловым решателем.
+ const has=i=>list.includes(i),e=[]
+ const link=(a,b,r,on=true)=>{if(on)e.push({a,b,r})}
+ link(0,1,.01,has(0));link(1,2,.01,ok);link(2,3,.01,has(1))
+ link(4,5,.01,has(2));link(5,6,R);link(6,7,.01,has(3))
+ link(0,8,.01,key&&has(4));link(8,9,80);link(9,7,.06,ecu&&has(5))
+ const calc=()=>solve([0,1,2,3,4,5,6,7,8,9],e,{0:12.6,7:0})
+ const u=calc(),closed=u[8]!=null&&u[9]!=null&&u[8]-u[9]>=8
+ link(3,4,r||.006,closed)
+ const v=calc(),delta=(a,b)=>v[a]==null||v[b]==null?null:v[a]-v[b]
+ const voltage=delta(5,6),current=voltage/R
+ return {closed,current,voltage,loss:delta(3,4)}
 }
 function renderKit(note){
  const select=$('loadType'),R=[2,1.4,6][select.selectedIndex],ok=!$('linkF').selectedIndex
@@ -1998,49 +2138,61 @@ function renderKit(note){
  $('kit').innerHTML=s
 }
 
-let engine=0,starterTimer=0,ready=false,frontZ=8
+let engine=0,starterTimer=0,ready=false
 const contacts=[
  [.888,.427,'+'],null,null,null,null,[.766,.435,'−'],null,null,null,null
 ]
 function stopMotor(){
+ machine.stop()
  clearTimeout(starterTimer);engine=0;$('launch').textContent=''
  if(ready)$('gas').value=0
 }
 function setKey(n){if(window.lab)window.lab.stopTest();
  cancelLift()
  endMove()
- if(n===0)commands.clear()
+ if(n===0||n===2&&!engine){order.run++;order.stable=0;network.scale=1}
+ if(n===0){commands.clear();fuel.until=fuel.override=0;test=true}
+ if(n===1&&!ign)fuel.prime()
  if(n===2&&engine||n===1&&engine===2)return
+ if(n===2){test=true;fuel.until=0}
  stopMotor();ign=n!==0
  $('msg').textContent=''
  $('notice').textContent=''
- if(n===2&&!canCrank()){draw();$('launch').textContent='Стартер не вращается. Проверь цепь запуска.';return}
+ if(n===2){engine=1;evidence.crank()}
+ if(n===2&&!canCrank()){engine=0;draw();$('launch').textContent='Стартер не вращается. Проверь цепь запуска.';return}
  if(n===2){
   engine=1
-  starterTimer=setTimeout(()=>{
-   engine=ign&&canRun(model().I)?2:0
-   draw()
-   if(!engine)$('launch').textContent='Запуск не удался. Проверь подачу топлива и зажигание.'
-  },1100)
+  starterTimer=setTimeout(finishCranking,electrical().next.cmp?1100:1650)
  }
  draw()
 }
-function speed(stage){const gas=Math.min(actualGas(),linked(airMode)?100:35);return stage===1?240:stage===2?820+Math.round(gas*51.8):0}
+function finishCranking(){
+   clearTimeout(starterTimer)
+   if(engine!==1)return
+   if(machine.elapsed<1)network.tick(1-machine.elapsed)
+   engine=ign&&canCrank()&&machine.rpm>=115&&canRun(model().I)?2:0
+   draw()
+   if(!engine)machine.stop()
+   if(!engine)$('launch').textContent='Запуск не удался. Проверь подачу топлива и зажигание.'
+}
+function speed(){return electrical().rpm}
 function dashboard(I){
  if(!ready)return
  renderEngine()
  if(!ign||engine===2&&!canRun(I))stopMotor()
  if(canRun(I)&&canCrank())$('launch').textContent=''
- const r=speed(engine)
+ const r=panelOn()?speed():0
  $('turnKey').className=!ign?'off':engine===1?'starting':''
- $('lampShade').hidden=ign&&engine!==2
+ $('lampShade').hidden=panelOn()&&engine!==2
  $('needle').style.transform='rotate('+(-118+r/8000*236)+'deg)'
- $('cluster').classList.toggle('lit',ign&&engine!==2)
+ const alarms=electrical().warnings
+ $('cluster').classList.toggle('lit',alarms.some(Boolean))
+ Array.from($('lamps').children).forEach((lamp,i)=>lamp.style.opacity=alarms[i]?1:.13)
  $('gas').style.setProperty('--fill',$('gas').value+'%')
  temperature()
  refreshUnit()
  updateScene()
- $('rpm').textContent=r;$('carRpm').textContent=r+' об/мин'
+ $('rpm').textContent=panelOn()?r:'';$('carRpm').textContent=speed()+' об/мин'
  $('motorState').textContent=['Двигатель заглушён','Стартер…',firing()<4?'Пропуски зажигания':'Двигатель запущен'][engine]
  $('pedal').textContent=$('gas').value+' %';$('gas').disabled=engine!==2
  ;['offKey','key','crank'].forEach((el,i)=>$(el).classList.toggle('active',i===(engine===1?2:+ign)))
@@ -2051,19 +2203,18 @@ function dashboard(I){
 function instrument(id){
  let el=$(id);$('mini'+id).hidden=true;el.hidden=!el.hidden
  $('rack').hidden=true
- el.style.zIndex=++frontZ
+ tools.get(id).toggle()
  paint66();layoutDevices()
  if(id==='meter'&&!el.hidden){
   spots=false;view()
-  $('desc').textContent='На АКБ доступны + и −. Открой блок реле для доступа к контрольным точкам. Контакты насоса X1 доступны в списке щупов.'
+  $('desc').textContent='Перетащите щуп за рукоятку к контакту. На свободном месте щуп отсоединится. Коснитесь экрана M66, чтобы свести щупы.'
  }
 }
-function pinSelect(which,k){probe=which;pick(k)}
+function pinSelect(which,k){kit.select='';probe=which;pick(k)}
 function jumper(){
  if(!ready||$('car').hidden)return
  const scene=$('scene'),meter=$('meter'),w=scene.clientWidth,h=scene.clientHeight
  $('vlead').classList.toggle('chosen',probe===0);$('clead').classList.toggle('chosen',probe===1)
- const wires=[]
  const nodes=[$('pos').selectedIndex,$('neg').selectedIndex]
  contacts.forEach((v,i)=>{
   if(!v)return
@@ -2075,120 +2226,177 @@ function jumper(){
   if(el.hidden)return
   el.style.left=x+'px';el.style.top=y+'px'
   el.style.background=nodes[0]===i?'#ce2921':nodes[1]===i?'#070a0e':'#254257'
-  nodes.forEach((node,j)=>{
-   if(node!==i||meter.parentNode!==scene)return
-   const rect=$('meterView').getBoundingClientRect(),root=scene.getBoundingClientRect()
-   const x0=rect.left-root.left+rect.width*(j?.60:.20+mm.j*.2),y0=rect.bottom-root.top-3
-   const bow=Math.min(h-6,Math.max(y0,y)+w*.09)
-   const d='M'+x0+' '+y0+' C '+x0+' '+bow+' '+(x-60)+' '+bow+' '+x+' '+y
-   wires.push('<path d="'+d+'" stroke="#8c96a0" style="stroke-width:6"/><path d="'+d+'" stroke="'+(j?'#101318':'#f13c35')+'"/>')
-  })
  })
- if(inline&&!meter.hidden)nodes.forEach((n,j)=>{
-  const id=pinOwner[n]
-  if(!id||blockedPin(n))return
-  const root=scene.getBoundingClientRect(),r=$('cell'+id).getBoundingClientRect(),m=$('meterView').getBoundingClientRect()
-  const [u,v]=parts[id].amp?[[.154,.5],[.846,.5]][fusePins[id].indexOf(n)]:socketPoints[relayPins[id].indexOf(n)]
-  const x=r.left-root.left+r.width*u,y=r.top-root.top+r.height*v,a=m.left-root.left+m.width*(j?.60:.20+mm.j*.2),b=m.bottom-root.top-3
-  const color=j?'#15171a':'#e32c22'
-  wires.push('<path d="M'+a+' '+b+' Q '+a+' '+(b+60)+' '+(x-28)+' '+(y+32)+'" stroke="'+color+'"/><path stroke="'+color+'" style="stroke-width:8" d="M'+(x-28)+' '+(y+32)+'l18 -20"/><path stroke="#eee" style="stroke-width:2" d="M'+x+' '+y+'l-10 12"/>')
- })
- $('leads').innerHTML=wires.join('')
+ probes66.queue()
 }
-const positions=new Map()
-function bound(n){return Math.min(1,Math.max(0,n))}
-function freeHeight(){return $('scene').clientHeight-(inline?$('tray').offsetHeight+4:0)-(servicing()?$('service').offsetHeight+4:0)}
-function panelRoom(el){
- const s=$('scene'),r=el.getBoundingClientRect()
- return [Math.max(0,s.clientWidth-r.width),Math.max(0,freeHeight()-r.height)]
+// Все приборы и обе схемы находятся в одном слое сцены. Переставляем
+// только их, чтобы даже после долгой работы не перекрыть меню и лоток.
+const surfaces=[],tools=new Map()
+function liftPanel(el){
+ const i=surfaces.indexOf(el)
+ if(i>=0)surfaces.splice(i,1)
+ surfaces.push(el)
+ surfaces.forEach((item,index)=>item.style.zIndex=100+index)
 }
-function locate(el,x,y){
- const [w,h]=panelRoom(el)
- const safeLeft=$('picker').offsetLeft,safeRight=parseFloat(getComputedStyle($('scene').querySelector('.z')).right)||0
- el.style.left=Math.min(w,Math.max(safeLeft,Math.min(w-safeRight,bound(x)*w)))+'px'
- const button=$('picker')
- const minY=0
- el.style.top=Math.min(h,Math.max(minY,bound(y)*h))+'px'
- el.style.bottom='auto'
+function clampTo(n,min,max){return Math.max(min,Math.min(max,n))}
+function readLayout(id){
+ try{return JSON.parse(localStorage.getItem('autolab.v1.'+id))}catch{return null}
 }
+function saveLayout(id,data){
+ try{localStorage.setItem('autolab.v1.'+id,JSON.stringify(data))}catch{}
+}
+// Безопасные отступы берём из CSS, в том числе после поворота iPhone.
+// Под машиной остаётся весь экран. Приборы не попадают под нижний лоток.
+function room(){
+ const scene=$('scene'),safe=$('safeArea').getBoundingClientRect()
+ const left=safe.left+parseFloat(getComputedStyle($('picker')).width)
+ // Учитываем реальный размер кнопок. На узком экране M66 закрывал
+ // правый ряд масштаба, свёрнутую панель и управление бензонасосом.
+ const zoom=scene.querySelector('.z').getBoundingClientRect()
+ const right=zoom.width?Math.min(safe.right,zoom.left):safe.right
+ const shelf=$('shelf')
+ let edge=safe.bottom-26
+ if(shelf?.classList.contains('expanded'))edge=safe.bottom-shelf.offsetHeight
+ for(const id of ['minis','pumpBar','repairDock','service','tray']){
+  const bar=$(id)
+  if(!bar||!bar.offsetHeight||getComputedStyle(bar).visibility==='hidden')continue
+  if(id==='tray'&&!inline)continue
+  if(id==='service'&&!servicing())continue
+  edge=Math.min(edge,bar.getBoundingClientRect().top)
+ }
+ return {x:left+5,y:safe.top+6,w:Math.max(1,right-left-11),
+  h:Math.max(1,edge-safe.top-12)}
+}
+let lastRoom=''
 function layoutDevices(){
- if(!ready||$('car').hidden)return
- const s=$('scene')
- for(const el of [$('meter'),$('dash')]){
-  if(el.hidden)continue
-  const margin=26
-  const factor=Math.min(sizes.get(el)||1,(freeHeight()-8-margin)/el.offsetHeight,(s.clientWidth-8)/el.offsetWidth)
-  el.style.transform='scale('+factor+')'
-  const portrait=s.clientHeight>s.clientWidth
-  const left=!portrait&&!$('meter').hidden?($('meter').getBoundingClientRect().width+14)/Math.max(1,panelRoom(el)[0]):.01
-  const pos=positions.get(el)|| (el.id==='dash'?[.99,.012]:portrait?[.98,.98]:[.02,.99])
-  locate(el,...pos)
+ if(!ready||$('car').hidden||selectedUnit)return
+ const area=room()
+ for(const panel of tools.values())panel.layout(area)
+ // Схема подчиняется тем же границам, в том числе при открытии
+ // мастерской и расширении лотка без события resize.
+ const key=[area.x,area.y,area.w,area.h].join(',')
+ if(lastRoom!==key){
+  lastRoom=key
+  document.dispatchEvent(new Event('roomchange'))
  }
  jumper()
 }
-const sizes=new Map()
-function savePanel(el){
- try{localStorage.setItem('autolab.v1.'+el.id,JSON.stringify([sizes.get(el)||1,positions.get(el)]))}catch{}
+function resetTools(){
+ for(const p of tools.values())p.reset()
+ document.dispatchEvent(new Event('restorelayout'))
+ layoutDevices()
 }
 function fold(id){
  const el=$(id)
  el.hidden=!el.hidden
  $('mini'+id).hidden=!el.hidden
- if(!el.hidden)el.style.zIndex=++frontZ
+ tools.get(id).toggle()
  paint66();layoutDevices()
 }
-function dragPanel(el){
+function dragPanel(el,id=el.id){
+ // Доли доступного хода сохраняют привязку к углу на экранах разной формы.
+ const stored=readLayout(id)
+ let size=Number.isFinite(stored?.[0])?clampTo(stored[0],.38,2):1
+ let pos=Array.isArray(stored?.[1])&&stored[1].length===2&&stored[1].every(Number.isFinite)?stored[1]:null
  const pts=new Map()
- let anchor,lastTap=null,multi=false
- try{
-  const [size,pos]=JSON.parse(localStorage.getItem('autolab.v1.'+el.id))
-  if(Number.isFinite(size))sizes.set(el,Math.max(.8,Math.min(1.7,size)))
-  if(Array.isArray(pos)&&pos.length===2&&pos.every(Number.isFinite))positions.set(el,pos.map(bound))
- }catch{}
+ let anchor,lastTap,pending,multi=false,actual=1
+ const save=()=>saveLayout(id,[size,pos])
+ function layout(area=room(),point=null){
+  if(el.hidden||!el.offsetWidth||!el.offsetHeight)return
+  const portrait=area.h>area.w
+  const defaults={meter:portrait?[.98,.98]:[.01,.98],dash:[.99,.01],scanTab:[.98,.24],scopeDev:[.02,.22],circuit:[.98,.32],...extras.positions}
+  actual=Math.min(size,area.w/el.offsetWidth,area.h/el.offsetHeight)
+  const w=el.offsetWidth*actual,h=el.offsetHeight*actual
+  const dx=area.w-w,dy=area.h-h
+  const [x,y]=pos||defaults[id]
+  if(point)pos=[dx>1?clampTo((point.x-area.x-point.rx*w)/dx,0,1):x,
+                 dy>1?clampTo((point.y-area.y-point.ry*h)/dy,0,1):y]
+  const [u,v]=pos||defaults[id]
+  Object.assign(el.style,{left:area.x+dx*clampTo(u,0,1)+'px',top:area.y+dy*clampTo(v,0,1)+'px',
+   bottom:'auto',transform:'scale('+actual+')'})
+ }
  function sample(){
   const [a,b=a]=pts.values()
   return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}
  }
  function begin(){
   const p=sample(),r=el.getBoundingClientRect()
-  anchor={...p,rx:(p.x-r.left)/r.width,ry:(p.y-r.top)/r.height,size:sizes.get(el)||1,time:performance.now(),moved:false}
+  anchor={...p,rx:(p.x-r.left)/r.width,ry:(p.y-r.top)/r.height,size:actual,time:performance.now(),moved:false}
  }
+ function stop(){
+  const ids=[...pts.keys()]
+  pts.clear();multi=false;pending=null;el.classList.remove('carrying')
+  for(const k of ids)if(el.hasPointerCapture(k))el.releasePointerCapture(k)
+ }
+ function reset(){stop();lastTap=null;size=1;pos=null;save();layout();jumper()}
+ function toggle(){
+  stop();lastTap=null
+  if(!el.hidden){liftPanel(el);layout()}
+  else el.dispatchEvent(new Event('panelhide'))
+ }
+ const panel={el,layout,reset,toggle,
+  place(x,y){layout(room(),{x,y,rx:.12,ry:.05});save()},
+  resize(step){size=clampTo(actual+step,.38,2);layout();save();jumper()}}
+ tools.set(id,panel)
+ if(window.ResizeObserver)new ResizeObserver(()=>{if(!el.hidden&&!pts.size&&!selectedUnit)layout()}).observe(el)
+ liftPanel(el)
+ // Захват до Shadow DOM нужен и при нажатии на гнёзда M66.
  el.addEventListener('pointerdown',e=>{
-  if(e.button!==0||pts.size>=2)return
-  el.style.zIndex=++frontZ
-  if(e.target.closest('button,input,select,label,option')||e.composedPath()[0].closest('.port,.glass,button'))return
+  if(e.button!==0||!$('rack').hidden)return
+  liftPanel(el)
+  if(pts.size>=2||id==='circuit'&&!e.target.closest('.handle'))return
+  const target=e.composedPath()[0]
+  // Один палец по экрану сканера прокручивает список, второй переводит
+  // жест на корпус. Перехват до pointerup исключает запуск кнопки под пальцем.
+  if(e.isPrimary)pending=null
+  if(pending&&e.pointerType==='touch'){
+   pts.set(pending.id,pending)
+   el.setPointerCapture(pending.id)
+   pending=null
+  }
+  if(!pts.size&&target.closest('button,input,select,label,option,.port,.glass,.tabBody,.tabNav,.menu,[data-nav]')){
+   if(e.pointerType==='touch'&&(target.closest('.xPort')||!target.closest('input,select,option,.port,button')))
+    pending={id:e.pointerId,x:e.clientX,y:e.clientY}
+   return
+  }
+  if(pts.size){multi=true;lastTap=null;e.stopPropagation()}
   pts.set(e.pointerId,{x:e.clientX,y:e.clientY})
-  if(pts.size===2){multi=true;lastTap=null}
-  begin();anchor.control=e.composedPath()[0].closest('.legend');el.setPointerCapture(e.pointerId);el.classList.add('carrying')
- })
+  begin();anchor.control=target.closest('.legend');el.setPointerCapture(e.pointerId);el.classList.add('carrying')
+ },true)
  el.addEventListener('pointermove',e=>{
+  if(pending?.id===e.pointerId){pending.x=e.clientX;pending.y=e.clientY}
   if(!pts.has(e.pointerId))return
   pts.set(e.pointerId,{x:e.clientX,y:e.clientY})
   const p=sample()
   if(!anchor.moved&&pts.size===1&&Math.hypot(p.x-anchor.x,p.y-anchor.y)<4)return
   anchor.moved=true
-  if(pts.size===2&&anchor.d){
-   sizes.set(el,Math.min(1.7,Math.max(.8,anchor.size*p.d/anchor.d)))
-   layoutDevices()
-  }
-  const r=$('scene').getBoundingClientRect(),box=el.getBoundingClientRect(),[w,h]=panelRoom(el)
-  const pos=[bound((p.x-r.left-anchor.rx*box.width)/(w||1)),bound((p.y-r.top-anchor.ry*box.height)/(h||1))]
-  positions.set(el,pos);locate(el,...pos);jumper()
+  // Точка под серединой жеста остаётся на месте и при одновременном переносе.
+  if(pts.size===2&&anchor.d>1)size=clampTo(anchor.size*p.d/anchor.d,.38,2)
+  layout(room(),{...p,rx:anchor.rx,ry:anchor.ry})
+  if(id==='meter'||id==='aux-box')jumper()
  })
- function stop(){pts.clear();multi=false;el.classList.remove('carrying')}
  function end(e){
+  if(e.type==='lostpointercapture'&&e.target!==el&&el.hasPointerCapture(e.pointerId))return
+  if(pending?.id===e.pointerId)pending=null
   if(!pts.delete(e.pointerId))return
+  if(e.type!=='pointerup'){stop();lastTap=null;save();return}
   if(pts.size){begin();return}
   const now=performance.now()
   if(!multi&&!anchor.moved&&e.type==='pointerup'&&now-anchor.time<300){
-   if(lastTap&&now-lastTap.time<380&&Math.hypot(anchor.x-lastTap.x,anchor.y-lastTap.y)<30){
-    sizes.delete(el);layoutDevices();lastTap=null
-   }else {lastTap={...anchor,time:now};anchor.control?.click()}
+   if(anchor.control){lastTap=null;anchor.control.click()}
+   else if(lastTap&&now-lastTap.time<380&&Math.hypot(anchor.x-lastTap.x,anchor.y-lastTap.y)<30)reset()
+   else lastTap={...anchor,time:now}
   }else lastTap=null
-  stop();savePanel(el)
+  stop();save()
  }
  for(const event of ['lostpointercapture','pointerup','pointercancel'])el.addEventListener(event,end)
- for(const event of ['resize','blur','pagehide'])window.addEventListener(event,stop)
+ el.addEventListener('wheel',e=>{
+  if(id==='circuit'||!e.ctrlKey&&e.target.closest('.tabBody,.menu'))return
+  e.preventDefault();liftPanel(el)
+  panel.resize(-Math.sign(e.deltaY)*.1)
+ },{passive:false})
+ document.addEventListener('cancelgestures',()=>{if(pts.size)save();stop();lastTap=null})
+ return panel
 }
 function setupCabin(){
  for(let [which,id] of ['hot','cold'].entries()){
@@ -2205,91 +2413,51 @@ function setupCabin(){
  buildMeter();ready=true
  if(innerHeight>innerWidth&&!$('dash').hidden)fold('dash')
  fitCar();layoutDevices();draw()
- const refresh=()=>{if(!$('car').hidden){if(inline)focusBlock();else if(overview)fitCar();else view()}}
+ const refresh=()=>{if(!$('car').hidden&&!selectedUnit){if(inline)focusBlock();else if(overview)fitCar();else view()}}
  addEventListener('resize',refresh)
- if(window.ResizeObserver)new ResizeObserver(refresh).observe($('scene'))
+ // На iOS высота видимой области и отступы могут меняться в разных
+ // кадрах при скрытии адресной строки или возвращении из фона.
+ let next=0
+ function reflow(){
+  if(!next)next=requestAnimationFrame(()=>{next=0;refresh()})
+ }
+ window.visualViewport?.addEventListener('resize',reflow)
+ for(const event of ['pageshow','orientationchange'])window.addEventListener(event,reflow)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)reflow()})
+ if(window.ResizeObserver){
+  const observer=new ResizeObserver(reflow)
+  for(const id of ['scene','safeArea'])observer.observe($(id))
+ }
 }
 
-function solve(nodes,edges,fixed={},inject=null){
- const free=nodes.filter(n=>!(n in fixed)),ui=new Map(free.map((n,i)=>[n,i])),n=free.length;
- const G=Array.from({length:n},()=>new Float64Array(n)),b=new Float64Array(n);
- for(let i=0;i<n;i++)G[i][i]+=1e-12;
- for(const{a,b:c,r}of edges){const g=1/Math.max(r,1e-9),ia=ui.get(a),ic=ui.get(c);
-  if(ia!==undefined)G[ia][ia]+=g;if(ic!==undefined)G[ic][ic]+=g;
-  if(ia!==undefined&&ic!==undefined){G[ia][ic]-=g;G[ic][ia]-=g;}
-  if(ia!==undefined&&c in fixed)b[ia]+=g*fixed[c];if(ic!==undefined&&a in fixed)b[ic]+=g*fixed[a];}
- const seeds=new Set(Object.keys(fixed));
- if(inject){if(ui.has(inject.a))b[ui.get(inject.a)]+=inject.amp;if(ui.has(inject.b))b[ui.get(inject.b)]-=inject.amp;seeds.add(inject.a);seeds.add(inject.b);}
- for(let col=0;col<n;col++){let p=col;for(let r=col+1;r<n;r++)if(Math.abs(G[r][col])>Math.abs(G[p][col]))p=r;
-  [G[col],G[p]]=[G[p],G[col]];[b[col],b[p]]=[b[p],b[col]];
-  for(let r=col+1;r<n;r++){const f=G[r][col]/G[col][col];if(!f)continue;for(let k=col;k<n;k++)G[r][k]-=f*G[col][k];b[r]-=f*b[col];}}
- const V={...fixed};
- for(let i=n-1;i>=0;i--){let s=b[i];for(let k=i+1;k<n;k++)s-=G[i][k]*V[free[k]];V[free[i]]=s/G[i][i];}
- const reach=new Set(seeds);let grew=true;
- while(grew){grew=false;for(const{a,b:c}of edges){if(reach.has(a)&&!reach.has(c)){reach.add(c);grew=true;}if(reach.has(c)&&!reach.has(a)){reach.add(a);grew=true;}}}
- for(const nd of nodes)if(!reach.has(nd))V[nd]=null;
- return V;
-}
-
-// Voltages and currents for the training harness. The node numbers are M66 point indices.
-function electrical(){
- const U=busVoltage(), bridged=series(),cmd=ecuOn()&&test&&!f.has(7)
- const closed=cmd&&sound('K2')&&!f.has(1), feed=keyFeed()
- if(closed&&!f.has(3)&&f.has(5)&&sound('F5')&&!f.has(0)){
-  f.add(0);$('msg').textContent='Сработала защита F5. Проверь цепь перед заменой.'
- }
- const good=bridged||sound('F5')&&!f.has(0)
- const E=[],fixed={0:U,5:0,8:U},N=names.map((_,i)=>String(i))
- const join=(a,b,r=.00001)=>E.push({a:String(a),b:String(b),r})
- if(good)join(8,9)
- join(9,1)
- if(closed)join(1,2,f.has(2)?2:.00001)
- if(!f.has(3))join(2,3)
- if(!f.has(4))join(4,5)
- if(f.has(5))fixed[3]=0
- const motor=linked('PUMP')&&!f.has(6)
- if(motor)join(3,4,2)
- if(feed)fixed[6]=U
- if(cmd)fixed[7]=0
- if(installed('K2')&&!f.has(1))join(6,7,80)
- const loads=[],switches={K2:closed}
- for(const [id,[a,b]] of Object.entries(fusePins)){
-  if(id==='F5')continue
-  const via=parts[id].via
-  if(via==='K1')join(relayPins.K1[3],a)
-  else if(via!=='15'||ign)fixed[a]=U
-  if(sound(id))join(a,b)
- }
- for(const [id,[a,b,c,d]] of Object.entries(relayPins)){
-  if(id==='K2')continue
-  const req=id==='K1'?feed&&sound('F1'):feed&&(commands.has(id)||id==='K3'&&fanRequest()||id==='K4'&&engine===1)
-  if(id==='K1')fixed[a]=U
-  else join(fusePins[related(id)][1],a)
-  if(feed)fixed[c]=U
-  if(req)fixed[b]=0
-  if(sound(id))join(c,b,80)
-  switches[id]=req&&sound(id)
-  if(switches[id])join(a,d)
- }
- function load(name,p,r,active){
-  if(active)join(p,5,r)
-  loads.push({name,p,r,active})
- }
- const run=engine>0&&linked('CKP')&&ecuOn()
- load('ЭБУ',fusePins.F1[1],24,feed)
- load('Вентилятор',relayPins.K3[3],1.5,linked('FAN'))
- load('Втягивающее',relayPins.K4[3],2,linked('SOL')&&linked('START'))
- load('Обогрев λ1',fusePins.F6[1],9,linked('O2A')&&linked('HTR')&&engine===2&&coolant<70)
- load('Адсорбер',fusePins.F12[1],25,linked('EVAP')&&engine===2&&coolant>60)
- for(let i=0;i<4;i++){
-  load('Форсунка '+(i+1),fusePins.F3[1],12,run&&linked('INJ'+(i+1)))
-  load('Катушка '+(i+1),fusePins.F4[1],3,run&&cylinders[i].coil&&cylinders[i].connected)
- }
- const volt=solve(N,E,fixed)
- const V=N.map(k=>volt[k]==null?null:Math.round(volt[k]*1000)/1000)
- const I=motor&&V[3]!=null&&V[4]!=null?(V[3]-V[4])/2:0
- for(const l of loads)l.i=l.active?(V[l.p]||0)/l.r:0
- return {result:{closed,I,V},switches,loads,fan:loads[1].i}
+// Все представления используют один и тот же снимок графа.
+function electrical(){return network.read()}
+startClock()
+function startClock(){
+ // Внешние модули загружаются до объявления $ и сборки интерфейса.
+ // Запускаем обновление экранов здесь, даже при медленном HTTP.
+ setInterval(()=>machine.update(),250)
+ setInterval(()=>kit.update(),300)
+ setInterval(()=>desk.readPins(),200)
+ setInterval(()=>{
+  const now=performance.now(),elapsed=Math.min(1,(now-network.clock)/1000)
+  network.clock=now
+  if(document.hidden||!ready)return
+  const previous=electrical(),before=network.trips.length,s=network.tick(elapsed*network.scale)
+  if(network.trips.length!==before)$('msg').textContent='Сработала защита · '+network.trips.at(-1)
+  // Не перестраиваем DOM лотка во время переноса или нажатия.
+  if(!hold&&!lifted){
+   if(previous.result.closed!==s.result.closed||before!==network.trips.length||s.panel!==previous.panel||s.ecu!==previous.ecu||s.warnings.join()!==previous.warnings.join()||engine===2&&!canRun(s.result.I)||!$('work').hidden)draw()
+   else {paint66();if(engine)dashboard(s.result.I);else updateScene()}
+  }
+  if(!$('pumpBar').hidden)pumpReadout()
+  if(order.list.length){
+   // Быстрый прогрев доступен только на работающем двигателе.
+   if(engine!==2||coolant>=95)network.scale=1
+   order.progress()
+  }
+  extras.update();window.refreshPower?.()
+ },250)
 }
 
 start()
@@ -2297,6 +2465,7 @@ if(document.createElement)mount()
  $('meter').querySelectorAll('label').forEach(l=>$('probeOptions').append(l))
  $('picker').before(Object.assign(document.createElement('button'),{hidden:true}));document.body.append($('picker'))
  $('picker').style.display='block'
+const hybridTitle=document.title
 try{
 const gdEngine=new Engine({canvas:$('gd'),canvasResizePolicy:0,executable:'lab',focusCanvas:false,ensureCrossOriginIsolationHeaders:false,persistentPaths:[],onProgress:(a,b)=>{if(b)$('bootText').textContent='Godot · '+Math.round(100*a/b)+'%'}})
 gdEngine.startGame().catch(bootError)
@@ -2371,6 +2540,16 @@ body #car #rack h4{letter-spacing:.1em;text-transform:uppercase;font-size:12px}
 .floater{position:fixed;transform-origin:top left;box-sizing:border-box;font:14px system-ui;color:#e4edf5;filter:drop-shadow(0 10px 20px #0008);background:#16222d;border:1px solid #506172;border-radius:15px;overflow:hidden}
 .floater[hidden],.experiment .floater,.experiment #shelf,#shelf[hidden],#tipHybrid[hidden]{display:none!important}
 .floater *{box-sizing:border-box}
+#scene .floater.aux{background:linear-gradient(135deg,#3b4650,#151a22)!important;border:5px solid #e88b22!important;border-radius:20px!important;padding:10px;width:263px;font:600 14px system-ui;cursor:grab;touch-action:none;box-shadow:0 6px 16px #0007!important}
+.aux>header{display:flex;position:static;align-items:center;justify-content:space-between;color:#fff;background:none}
+.aux output{display:block;color:#182820;background:#c8d8ba;border:3px inset #495056;padding:9px 5px;text-align:center;font:bold 16px monospace;margin:7px 0}
+.aux button,.aux select{max-width:100%;margin:2px;color:white;background:#2c3545}
+.aux [data-contact]{text-overflow:ellipsis;overflow:hidden;white-space:nowrap;max-width:48%}
+.aux [data-contact="0"]{background:#a62222}
+#scene #aux-gauge{border-color:#b6bcc6!important;border-radius:50px!important;padding:18px}
+#scene #aux-boost{border-color:#b73939!important}
+#aux-lamp output:before{content:'●';color:rgba(255,244,118,var(--glow));text-shadow:0 0 9px rgba(255,172,26,var(--glow));margin-right:5px}
+
 .floater button,.floater select,#shelf button{font:600 13px system-ui;padding:6px 9px;border-radius:7px;min-height:28px;cursor:pointer}
 .floater .handle{display:flex;align-items:center;gap:4px;padding:5px 8px;cursor:grab;background:#223344;touch-action:none;user-select:none}
 .handle b{flex:1;font-size:14px;color:#ffcd70}
@@ -2464,15 +2643,33 @@ body #car #scene #meter #meterView,body #meter #meterView{width:100%;margin:0;ba
 #carWin .ph{touch-action:none;cursor:grab}
 #carWin .rz{z-index:2;touch-action:none}
 #carWin .ph .x{font-size:18px}
+/* Области перетаскивания исключаем из нативного выделения Safari.
+   Сохраняем ввод и редактирование текста в формах. */
+:is(#scene,#shelf,#rack,#garage,#desk button,#probeRig){
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none
+}
+:is(#scene,#shelf,#rack,#garage,#desk) :is(input,textarea,[contenteditable]){
+ -webkit-user-select:text;user-select:text
+}
+#car #scene #dash:not(:hover):not(:focus-within) .grip{pointer-events:none}
+#shelf:not(.expanded):not(:hover) #bins{pointer-events:none}
+#scene:has(#pumpBar:not([hidden])) #minis{bottom:calc(32px + env(safe-area-inset-bottom))}
+#desk :is(select,input,textarea){font-size:16px}
+
 #carWinSvg text{font-family:system-ui,sans-serif}
-</style><div class="panel" id="carWin"><div class="ph"><span class="dot" style="background:var(--cyan)"></span>Схема подключения<span class="x">✕</span></div><div class="pb"><svg id="carWinSvg" viewBox="0 0 1400 1000" preserveAspectRatio="xMidYMid meet"></svg><div class="rz"></div></div></div>
+</style><div class="panel" id="carWin"><div class="ph"><span class="mapTitle" title="GL-16 · нумерация автомобиля доступна в «Листах AutoLab»">Схема подключения</span>
+<button data-zoom="0.8" aria-label="Уменьшить схему">−</button>
+<button data-zoom="fit" aria-label="Вписать схему">⛶</button>
+<button data-zoom="1.25" aria-label="Увеличить схему">+</button>
+<button class="x" aria-label="Закрыть схему">×</button></div><div class="pb"><svg id="carWinSvg" viewBox="0 0 1400 1000" preserveAspectRatio="xMidYMid meet"></svg><div class="rz"></div></div></div>
 <div id="scopeDev"><div class="holster"><div class="body" id="scopeBody">
  <div class="brand"><span>OSCILLOSCOPE</span><span style="color:#8ba3b8">2CH · AutoLab</span></div>
  <div class="lcdwrap">
   <div class="readout"><span id="scRead">0.00 Vdc</span><small id="scRead2"></small></div>
-  <canvas id="scopeCv" width="640" height="300"></canvas>
+  <div id="scMetrics" style="white-space:pre-line;font:10px/13px monospace;height:39px;overflow:auto;color:#b9d8e6"></div><canvas id="scopeCv" width="640" height="300"></canvas>
   <div class="meas"><span id="scMeas1"></span><span id="scMeas2"></span><span id="scMeas3"></span></div>
  </div>
+ <div id="scPins" class="btnrow"><button id="pinch1" style="background:#af282b"></button><button id="pinch2" style="background:#196ac0"></button><button id="pingnd" style="background:#141418"></button><button onclick="kit.options()">AC / ΔT</button></div>
  <div class="btnrow"><button id="scCh1">CHANNEL 1</button><button id="scTrig">TRIGGER</button><button id="scCh2">CHANNEL 2</button></div>
  <div class="mid">
   <div class="vslider red"><button id="v1p">+</button><button id="v1m">−</button></div>
@@ -2496,9 +2693,9 @@ body #car #scene #meter #meterView,body #meter #meterView{width:100%;margin:0;ba
  </div>
 </div>
 <div id="circuit">
-<div class="opts"><select id="sheet" aria-label="Система"><option>Бензонасос</option><option>Питание ЭБУ</option><option>Впрыск и зажигание</option><option>Вентилятор</option><option>Стартер</option><option>Подогрев и продувка</option></select>
+<div class="opts"><select id="sheet" aria-label="Система"><option>Бензонасос</option><option>Питание ЭБУ</option><option>Впрыск и зажигание</option><option>Вентилятор</option><option>Стартер</option><option>Подогрев и продувка</option><option>Резерв и OBD</option><option>Приборы и розетка</option><option>Звуковой сигнал</option><option>Обогрев стекла</option><option>Стеклоочиститель</option><option>Фары</option></select>
 <button id="zOut">−</button><button id="fit">Вписать</button><button id="zIn">+</button></div>
-<div class="opts"><button id="redPin">V</button><button id="blackPin">COM</button><button id="flow">Ток ●</button><span id="diagramV"></span></div>
+<div class="opts"><button id="redPin">V</button><button id="blackPin">COM</button><button id="flow">Ток ●</button><button id="wireFind" onclick="loom.search()">Поиск</button><span id="diagramV"></span></div>
 <div id="paper"><svg id="diagSvg" xmlns="http://www.w3.org/2000/svg"></svg></div>
 <div id="cap"></div>
 </div>
@@ -2508,59 +2705,30 @@ body #car #scene #meter #meterView,body #meter #meterView{width:100%;margin:0;ba
 <script>
 window.lab=(()=>{
  const panels={},codes=new Map(),history=[],things=['scanTab','scopeDev','circuit']
- let z=24000,last='',flow=true,screen='home',ident=false,forceUntil=0,forced='',frame=null
+ let last='',flow=true,screen='home',ident=false,forceUntil=0,forced='',frame=null
  function toast(s){$('tipHybrid').hidden=false;$('tipHybrid').textContent=s;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('tipHybrid').hidden=true,2400)}
- function bound(p){
-  const k=Math.min(p.k,(innerWidth-12)/p.el.offsetWidth,(innerHeight-38)/p.el.offsetHeight)
-  p.el.style.transform='scale('+k+')'
-  p.x=Math.max(2,Math.min(innerWidth-p.el.offsetWidth*k-2,p.x))
-  p.y=Math.max(3,Math.min(innerHeight-p.el.offsetHeight*k-29,p.y))
-  p.el.style.left=p.x+'px';p.el.style.top=p.y+'px'
- }
  function open(id,show){
   const p=panels[id];p.el.hidden=show===undefined?!p.el.hidden:!show
-  if(!p.el.hidden){p.el.style.zIndex=++z;bound(p);last='';if(id==='scanTab')renderTab();if(id==='circuit')paint()}
- }
- for(const [id,title,w,x,y] of [['circuit','Электросхема',532,innerWidth-550,78],['scanTab','GREBEN SCAN G1',420,34,72],['scopeDev','Осциллограф',365,48,62]]){
-  const el=document.createElement('section');el.className='floater';el.style.width=w+'px';el.hidden=true
-  el.innerHTML='<div class="handle"><b>⠿　'+title+'</b><button title="Уменьшить окно">−</button><button title="Увеличить окно">+</button><button title="Закрыть">×</button></div>'
-  el.append($(id));document.body.append(el)
-  const p=panels[id]={el,x:id==='scanTab'?Math.max(4,innerWidth-w-16):x,y,k:1}
-  el.addEventListener('pointerdown',()=>el.style.zIndex=++z,true)
-  const h=el.firstChild
-  if(id!=='circuit'){
-   el.classList.add('bare')
-   h.remove()
-   const contacts=new Map()
-   const sample=()=>{const [a,b=a]=contacts.values();return [(a.x+b.x)/2,(a.y+b.y)/2,Math.hypot(a.x-b.x,a.y-b.y)]}
-   el.addEventListener('pointerdown',e=>{
-    if(e.target.closest('button,select,input,.tabScreen,.menu,.tabNav')||contacts.size>=2)return
-    el.setPointerCapture(e.pointerId);contacts.set(e.pointerId,{x:e.clientX,y:e.clientY})
-   })
-   el.onpointermove=e=>{
-    if(!contacts.has(e.pointerId))return
-    const [x,y,d]=sample()
-    contacts.set(e.pointerId,{x:e.clientX,y:e.clientY})
-    const [u,v,l]=sample()
-    if(d>5&&l>5)p.k=Math.min(1.6,Math.max(.38,p.k*l/d))
-    p.x+=u-x;p.y+=v-y;bound(p)
-   }
-   el.onpointerup=el.onlostpointercapture=el.onpointercancel=e=>contacts.delete(e.pointerId)
-   el.ondblclick=e=>{if(!e.target.closest('button,.tabScreen,.menu')){p.k=p.k>.8?.65:1;bound(p)}}
-   continue
-  }
-  h.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(i===2)return open(id,false);p.k=Math.min(1.7,Math.max(.45,p.k+(i?.1:-.1)));bound(p)})
-  for(const handle of [h,el.querySelector('.tabHandle,.brand')].filter(Boolean)){
-   handle.onpointerdown=e=>{
-    if(e.target.closest('button'))return
-    const a=e.clientX-p.x,b=e.clientY-p.y;handle.setPointerCapture(e.pointerId)
-    handle.onpointermove=v=>{p.x=v.clientX-a;p.y=v.clientY-b;bound(p)}
-    handle.onlostpointercapture=()=>handle.onpointermove=null
-   }
+  p.toggle()
+  if(!p.el.hidden){
+   if(id==='scopeDev'&&kit.sc?.run)traces.clear()
+   last=''
+   if(id==='scanTab')renderTab()
+   if(id==='circuit')paint()
+   p.layout()
   }
  }
- addEventListener('resize',()=>{for(const p of Object.values(panels))if(!p.el.hidden)bound(p)})
- // Drag tools out of the side menu without transferring touches to the Godot camera.
+ for(const [id,w] of [['circuit',532],['scanTab',420],['scopeDev',365]]){
+  const el=document.createElement('section')
+  el.className='floater';el.style.width=w+'px';el.hidden=true
+  if(id==='circuit'){
+   el.innerHTML='<div class="handle"><b>⠿　Листы AutoLab</b><button title="Уменьшить окно">−</button><button title="Увеличить окно">+</button><button title="Закрыть">×</button></div>'
+   el.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>i===2?open(id,false):panels[id].resize(i?.1:-.1))
+  }else el.classList.add('bare')
+  el.append($(id));$('scene').append(el)
+  panels[id]=dragPanel(el,id)
+ }
+ // Вытягивание прибора из меню не должно сдвигать камеру Godot.
  for(const btn of $('rack').querySelectorAll('button[data-float]')){
   let drag=null,skip=false
   btn.style.touchAction='pan-y'
@@ -2570,9 +2738,10 @@ window.lab=(()=>{
    if(!skip&&e.clientX-drag[0]<20)return
    const id=btn.dataset.float,p=panels[id]
    if(!skip){open(id,true);skip=true}
-   p.x=e.clientX-48;p.y=e.clientY-20;bound(p)
+   p.place(e.clientX,e.clientY)
   }
-  btn.onpointerup=btn.onpointercancel=()=>{drag=null;if(skip)drawer(false)}
+  btn.onpointerup=btn.onpointercancel=btn.onlostpointercapture=()=>{if(drag&&skip)drawer(false);drag=null}
+  document.addEventListener('cancelgestures',()=>{drag=null})
   btn.onclick=e=>{if(skip&&e.detail){skip=false;return}open(btn.dataset.float)}
  }
  const svg=$('diagSvg'),paper=$('paper'),touch=new Map()
@@ -2596,8 +2765,9 @@ window.lab=(()=>{
  paper.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.002),e.clientX,e.clientY)}
  let tap=null
  paper.onpointerdown=e=>{
+  if(e.button!==0||touch.size>=2)return
   paper.setPointerCapture(e.pointerId);touch.set(e.pointerId,[e.clientX,e.clientY])
-  tap=touch.size===1?[e.clientX,e.clientY,e.target.closest('[data-pin]')]:null
+  tap=touch.size===1?[e.clientX,e.clientY,e.target.closest('[data-pin],[data-route]')]:null
  }
  paper.onpointermove=e=>{
   if(!touch.has(e.pointerId))return
@@ -2609,98 +2779,133 @@ window.lab=(()=>{
   touch.set(e.pointerId,[e.clientX,e.clientY])
  }
  paper.onpointerup=e=>{
-  touch.delete(e.pointerId)
+  if(!touch.delete(e.pointerId))return
   if(tap&&tap[2]){
+   if(tap[2].dataset.route){wiring.show(tap[2].dataset.route);tap=null;return}
    const i=+tap[2].dataset.pin
    if(blockedPin(i))toast('Сними реле для доступа к колодке')
-   else{pick(i);if($('meter').hidden)instrument('meter');paint()}
+   else{desk.connect(i);paint()}
   }tap=null
  }
- paper.onpointercancel=paper.onlostpointercapture=e=>{touch.delete(e.pointerId);tap=null}
+ paper.onpointercancel=paper.onlostpointercapture=e=>{if(touch.delete(e.pointerId))tap=null}
+ function stopPaper(){
+  for(const id of touch.keys())if(paper.hasPointerCapture(id))paper.releasePointerCapture(id)
+  touch.clear();tap=null
+ }
+ panels.circuit.el.addEventListener('panelhide',stopPaper)
+ document.addEventListener('cancelgestures',stopPaper)
+ document.addEventListener('restorelayout',()=>{stopPaper();$('fit').onclick()})
  function paint(){
   if(panels.circuit.el.hidden)return
-  const {result:{V,I,closed},loads,switches}=electrical(),page=$('sheet').selectedIndex
+  const {result:{V,I,closed},loads,switches,edges}=electrical(),page=$('sheet').selectedIndex
   const a=$('pos').selectedIndex,b=$('neg').selectedIndex
   $('diagramV').textContent=V[a]==null||V[b]==null?'—':(V[a]-V[b]).toFixed(2)+' В'
   $('redPin').style.background=probe===0?'#b32c30':'#344454';$('blackPin').style.background=probe===1?'#070a10':'#344454'
-  const hash=JSON.stringify([V,loads.map(l=>l.i),closed,switches,a,b,page,flow,strict(),I])
+  const hash=JSON.stringify([V,loads.map(l=>l.i),closed,switches,a,b,page,flow,strict(),I,loom.selected])
   viewport();if(hash===last)return;last=hash
   let s='',dots=''
   const text=(x,y,n)=>s+='<text x="'+x+'" y="'+y+'">'+n+'</text>'
-  const col=i=>V[i]==null?'#718295':V[i]>.2?'#ffbf55':'#66bcff'
+  const col=i=>strict()?'#a6b4c3':V[i]==null?'#718295':V[i]>.2?'#ffbf55':'#66bcff'
   function line(d,n,amps){
    s+='<path d="'+d+'" stroke="'+col(n)+'" stroke-width="4" fill="none"/>'
-   if(flow&&amps>.001&&!strict())s+='<path class="amps" d="'+d+'" stroke="#fff" stroke-width="3" fill="none"/>'
+   if(flow&&amps&&!strict())s+='<path style="'+wiring.motion(amps,flow)+'" class="amps"  d="'+d+'" stroke="#fff" stroke-width="3" fill="none"/>'
   }
   function dot(x,y,i,tag){dots+='<g data-pin="'+i+'"><circle cx="'+x+'" cy="'+y+'" r="20" fill="transparent"/><circle cx="'+x+'" cy="'+y+'" r="10" stroke="'+col(i)+'" stroke-width="4" fill="'+(i===a?'#ff504c':i===b?'black':'#162434')+'"/><text x="'+x+'" y="'+(y+32)+'">'+tag+'</text></g>'}
   function row(y,fid,k,desc,amps,ret=5){
-   const [u,v]=fusePins[fid],r=relayPins[k],ok=sound(fid)&&!(fid==='F5'&&f.has(0)),sw=switches[k]
+   const [u,v]=fusePins[fid],r=relayPins[k],ok=edges[fid].on,sw=!strict()&&switches[k]
    text(40,y-24,parts[fid].via==='15'?'Кл.15':parts[fid].via==='K1'?'K1/87':'АКБ +')
-   line('M40 '+y+'H122',u,amps)
+   line('M40 '+y+'H122',u,edges[fid].i)
    s+='<rect x="122" y="'+(y-12)+'" width="72" height="24" fill="none" stroke="#afbdc9" stroke-width="3"/>'
-   if(ok)line('M122 '+y+'H194',u,amps)
+   if(ok||strict())line('M122 '+y+'H194',u,edges[fid].i)
    text(158,y-24,partLabel(fid));dot(122,y,u,'вх');dot(194,y,v,'вых')
    const contact=k&&k!=='K1'
-   line('M194 '+y+'H300',v,amps)
+   line('M194 '+y+'H300',v,edges[fid].i)
    if(contact){
-    text(357,y-38,k);line('M300 '+y+(sw?'H414':'l104 -30'),r[0],amps)
+    text(357,y-38,k);line('M300 '+y+(sw?'H414':'l104 -30'),r[0],edges[k].i)
     dot(300,y,r[0],'30');dot(414,y,r[3],'87')
    }else line('M300 '+y+'H414',v,amps)
    const output=contact?r[3]:v
-   if(fid!=='F5'||!f.has(3))line('M414 '+y+'H536',output,amps)
+   if(strict()||fid!=='F5'||edges.w_p87.on)line('M414 '+y+'H536',output,fid==='F5'?edges.w_p87.i:amps)
    else line('M468 '+y+'H536',3,0)
    text(580,y-38,desc)
    s+='<rect x="536" y="'+(y-20)+'" width="90" height="40" rx="9" stroke="#7ee8c2" stroke-width="2" fill="#203545"/>'
-   text(581,y+5,amps.toFixed(2)+' А')
-   line('M626 '+y+'H700',ret,amps)
-   if(ret!==4||!f.has(4))line('M700 '+y+'v15m-14 0h28m-21 7h14',5,amps)
+   text(581,y+5,strict()?fid:amps.toFixed(2)+' А')
+   line('M626 '+y+'H700',ret,fid==='F5'?edges.w_pm.i:amps)
+   if(fid!=='F7'&&(strict()||ret!==4||edges.w_pm.on))line('M700 '+y+'v15m-14 0h28m-21 7h14',5,amps)
    if(fid==='F5'){dot(40,y,0,'30');dot(488,y,3,'X1/1');dot(663,y,4,'X1/2');dot(700,y+29,5,'31')}
   }
   
   switch(page){
    case 0:row(110,'F5','K2','Бензонасос',I,4);break
-   case 1:row(105,'F1',null,'ЭБУ',loads[0].i);row(218,'F2',null,'Зажигание',0);break
-   case 2:row(115,'F3',null,'Форсунки ×4',loads.filter(l=>l.name.startsWith('Форс')).reduce((n,l)=>n+l.i,0));row(270,'F4',null,'Катушки ×4',loads.filter(l=>l.name.startsWith('Кат')).reduce((n,l)=>n+l.i,0));break
-   case 3:row(110,'F8','K3','Вентилятор',loads[1].i);break
-   case 4:row(110,'F11','K4','Втягивающее',loads[2].i);break
-   case 5:row(115,'F6',null,'Подогрев λ1',loads[3].i);row(265,'F12',null,'Адсорбер',loads[4].i)
+   case 1:row(105,'F1',null,'ЭБУ',edges.F1.i);row(218,'F2',null,'Зажигание',electrical().edges.F2.i);break
+   case 2:row(115,'F3',null,'Форсунки ×4',edges.F3.i);row(270,'F4',null,'Катушки ×4',edges.F4.i);break
+   case 3:row(110,'F8','K3','Вентилятор',edges.FAN.i);break
+   case 4:row(110,'F11','K4','Втягивающее',edges.SOL.i);break
+   case 5:row(115,'F6',null,'Подогрев λ1',edges.HTR.i);row(265,'F12',null,'Адсорбер',edges.EVAP.i);break
+   case 6:row(110,'F7',null,'Резерв',edges.F7.i);row(260,'F9',null,'OBD',edges.OBD.i);break
+   case 7:row(110,'F10',null,'Приборы',edges.DASH.i);row(260,'F15',null,'Розетка',edges.SOCKET.i);break
+   case 8:row(110,'F13','K5','Сигнал',edges.HORN.i);break
+   case 9:row(110,'F14','K6','Стекло',edges.HEAT.i);break
+   case 10:row(110,'F16',null,'Дворники',edges.WIPER.i);break
+   case 11:row(110,'F17',null,'Левая фара',edges.LEFT.i);row(260,'F18',null,'Правая фара',edges.RIGHT.i)
   }
-  const k=['K2','K1',null,'K3','K4'][page]
+  const k=['K2','K1',null,'K3','K4',null,null,null,'K5','K6'][page]
   if(k){
    const [,minus,plus]=relayPins[k],on=switches[k],y=page===1?310:270
-   const ic=on?busVoltage()/80:0
+   const ic=edges[k+'.coil'].i
    line('M105 '+y+'H310',plus,ic);line('M420 '+y+'H620',minus,ic)
-   text(105,y-16,'Кл.15');text(620,y-16,'Управление')
+   text(105,y-16,'F2 · 15');text(620,y-16,'Управление')
    s+='<rect x="310" y="'+(y-20)+'" width="110" height="40" fill="#192835" stroke="'+col(plus)+'" stroke-width="3"/>'
-   text(365,y+6,k+' · '+(on?'ВКЛ':'ВЫКЛ'));dot(261,y,plus,'86');dot(472,y,minus,'85')
+   text(365,y+6,strict()?k:k+' · '+(on?'ВКЛ':'ВЫКЛ'));dot(261,y,plus,'86');dot(472,y,minus,'85')
+   if(page===1){
+    const [a,,,b]=relayPins.K1
+    line('M70 329'+(!strict()&&on?'H175':'l95 -24'),a,edges.K1.i)
+    dot(70,329,a,'30');dot(175,329,b,'87')
+    text(120,286,'K1')
+   }
    if(page!==1)s+='<path d="M365 116V250" stroke="#85929c" stroke-dasharray="6 6" stroke-width="2"/>'
   }
-  $('cap').textContent=strict()?'Экзамен · анимация скрыта':page===2?'Ток при включении нагрузки · условная одновременная работа':'Выберите щуп и контакт · колесо или два пальца для масштаба'
-  svg.innerHTML=s+dots
+  $('cap').textContent=page>=12?'Контакты — щупы · линия — свойства и замена':strict()?'Экзамен · анимация скрыта':page===2?'Ток при включении нагрузки · условная одновременная работа':'Выберите щуп и контакт · колесо или два пальца для масштаба'
+  svg.innerHTML=page>=12?wiring.page(page-12,edges,flow):s+dots
  }
- const NL={},NODES=['ДПКВ','ДПРВ','АКБ','Насос','Лямбда 1','Дроссель',...Array.from({length:4},(_,i)=>'Форсунка '+(i+1)),...Array.from({length:4},(_,i)=>'Катушка '+(i+1))]
+ const NL={},NODES=['Генератор','ДПКВ','ДПРВ','АКБ','Насос','Лямбда 1','Дроссель',...Array.from({length:4},(_,i)=>'Форсунка '+(i+1)),...Array.from({length:4},(_,i)=>'Катушка '+(i+1))]
  let data=null
- function sig(id,t){
-  const {r,U,p,gas,enabled}=data
-  if(id==='АКБ')return U
-  if(id==='Насос')return p
-  if(id==='Дроссель')return enabled&&linked('TPS')?.5+gas*.04:0
-  if(!r)return 0
-  const rev=t*r/60,slot=rev%1*60
-  if(id==='ДПКВ')return linked('CKP')&&slot<58?Math.min(18,r/180)*Math.sin(2*Math.PI*slot):0
-  if(!enabled)return 0
-  if(id==='ДПРВ')return linked('CMP')&&rev%2<.8?5:0
-  if(id==='Лямбда 1')return linked('O2A')&&coolant>60?.45+.36*Math.sin(7*t):0
-  const i=+id.at(-1),inject=id.startsWith('Ф'),c=cylinders[i-1]
-  if(!linked('CKP')||!sound(inject?'F3':'F4')||(inject?!linked('INJ'+i):!c.coil||!c.connected))return 0
-  const phase=(rev+2-[1,3,4,2].indexOf(i)*.5)%2*60/r
-  return phase<(inject?.0025+.00006*gas:.0035)?.2:U
- }
- const sc={on:true,run:true,ch1:'ДПКВ',ch2:'ДПРВ',v1:3,v2:3,s:3,t0:0,trigCh:1,slope:1,level:2,mem:[],menu:null,c1:true,c2:true};
+ function sig(id,t){return kit.scope(data,id,t)}
+ const sc={on:true,run:true,ch1:'ДПКВ',ch2:'ДПРВ',v1:3,v2:2,s:5,t0:0,trigCh:2,slope:1,level:2,mem:[],menu:null,c1:true,c2:true};
+kit.init(sc)
+NODES.push(...Object.keys(kit.aliases).filter(k=>!NODES.includes(k)))
 const VDIV=[.5,1,2,5,10,20,50,100],SDIV=[.0005,.001,.002,.005,.01,.02,.05];
-function scopeAuto(){sc.v1=/^EC/.test(sc.ch1)?6:3;sc.v2=/^EC/.test(sc.ch2)?6:3;const T=120/Math.max(speed(engine),240),tg=T/5;let b=0;for(let i=0;i<SDIV.length;i++)if(Math.abs(SDIV[i]-tg)<Math.abs(SDIV[b]-tg))b=i;sc.s=b;sc.level=2;}
-function drawScope(){if(sc.on&&!sc.run)return;
- 
+traces.divisions=SDIV
+function scopeAuto(){
+ // AUTO оценивает размах каждой трассы и выбирает уровень запуска внутри
+ // сигнала, в том числе при обратной полярности и смещённой массе.
+ data=electrical()
+ const target=120/Math.max(data.rpm,240)/5
+ sc.s=SDIV.reduce((best,v,i)=>Math.abs(v-target)<Math.abs(SDIV[best]-target)?i:best,0)
+ for(const [i,id] of [sc.ch1,sc.ch2].entries()){
+  const a=Array.from({length:640},(_,x)=>sig(id,network.time+10*SDIV[sc.s]*x/640))
+  if(a[0]==null)continue
+  const dc=kit.ac[i]?a.reduce((x,y)=>x+y,0)/a.length:0
+  const lo=Math.min(...a)-dc,hi=Math.max(...a)-dc
+  const scale=VDIV.findIndex(v=>(hi-lo)/v<=6)
+  const index=scale<0?VDIV.length-1:scale
+  sc[i?'v2':'v1']=index
+  const middle=(lo+hi)/2
+  kit.zero[i]=Math.max(-5,Math.min(3,middle/VDIV[index]))
+  if(sc.trigCh===i+1)sc.level=middle
+ }
+}
+let heldView=''
+function drawScope(){
+ // При STOP не перерисовываем тот же график до изменения настроек.
+ const key=sc.run?'':JSON.stringify([sc.s,sc.v1,sc.v2,sc.on,sc.level,sc.trigCh,sc.c1,sc.c2,
+  kit.ac,kit.zero,kit.cursors,kit.cursor,traces.total,traces.key,traces.names,traces.offset,traces.inv,traces.mult,traces.y,traces.overlay,traces.ref?.title,traces.loaded])
+ if(key&&key===heldView)return
+ heldView=key
+ $('runBtn').textContent=sc.run?'HOLD/RUN':'RUN'
+ $('runBtn').classList.toggle('on',sc.run)
+ $('scPower').classList.toggle('on',sc.on)
+
  const cv=$('scopeCv'),ctx=cv.getContext('2d'),Wd=cv.width,H=cv.height;
  if(!sc.on){ctx.fillStyle='#0a0d10';ctx.fillRect(0,0,Wd,H);$('scRead').textContent='';$('scRead2').textContent='';$('scMeas1').textContent='';$('scMeas2').textContent='';$('scMeas3').textContent='';return;}
  ctx.fillStyle='#eef2f5';ctx.fillRect(0,0,Wd,H);
@@ -2708,36 +2913,13 @@ function drawScope(){if(sc.on&&!sc.run)return;
  for(let i=0;i<=10;i++){ctx.beginPath();ctx.moveTo(i*Wd/10,0);ctx.lineTo(i*Wd/10,H);ctx.stroke();}
  for(let j=0;j<=8;j++){ctx.beginPath();ctx.moveTo(0,j*H/8);ctx.lineTo(Wd,j*H/8);ctx.stroke();}
  ctx.strokeStyle='#9aa4ad';ctx.beginPath();ctx.moveTo(Wd/2,0);ctx.lineTo(Wd/2,H);ctx.moveTo(0,H/2);ctx.lineTo(Wd,H/2);ctx.stroke();
- const win=10*SDIV[sc.s];const tch=sc.trigCh===1?sc.ch1:sc.ch2;
- if(sc.run){const now=performance.now()/1000;let t0=now,prev=sig(tch,now);
-  for(let k=1;k<=1200;k++){const t=now+win*k/1200,v=sig(tch,t);
-   const cross=sc.slope>0?(prev<sc.level&&v>=sc.level):(prev>sc.level&&v<=sc.level);
-   if(cross){t0=t;break;}prev=v;}sc.t0=t0;}
- const base=H*(sc.ch1==='ДПКВ'?.5:.79),dh=H/8;
- let vmax=-1e9,vmin=1e9,cross=0,prev=sig(sc.ch1,sc.t0);
- const trace=(nd,vd,col,on)=>{if(!on)return;ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();
-  for(let px=0;px<Wd;px++){const v=sig(nd,sc.t0+win*px/Wd);
-   if(col==='#e03131'){vmax=Math.max(vmax,v);vmin=Math.min(vmin,v);const c=sc.slope>0?(prev<sc.level&&v>=sc.level):(prev>sc.level&&v<=sc.level);if(c)cross++;prev=v;}
-   const y=Math.max(-40,Math.min(H+40,base-v/VDIV[vd]*dh));px?ctx.lineTo(px,y):ctx.moveTo(px,y);}ctx.stroke();};
- trace(sc.ch2,sc.v2,'#1971c2',sc.c2);trace(sc.ch1,sc.v1,'#e03131',sc.c1);
- // trigger marker
- const ty=Math.max(0,Math.min(H,base-sc.level/VDIV[sc.trigCh===1?sc.v1:sc.v2]*dh));
- ctx.strokeStyle='#f5a623';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(0,ty);ctx.lineTo(Wd,ty);ctx.stroke();ctx.setLineDash([]);
- const freq=cross/win;
- const vnow=sig(sc.ch1,sc.t0+win/2);
- $('scRead').textContent=vnow.toFixed(2)+' Vdc';
- $('scRead2').textContent='CH2 '+(sig(sc.ch2,sc.t0+win/2)).toFixed(2)+' V';
- $('scMeas1').textContent='max '+vmax.toFixed(1)+' / min '+vmin.toFixed(1);
- $('scMeas2').textContent='f≈'+freq.toFixed(0)+' Гц';
- $('scMeas3').textContent=SDIV[sc.s]*1000+' мс/дел · '+(sc.run?'RUN':'HOLD');
- $('runBtn').textContent=sc.run?'HOLD/RUN':'RUN';$('runBtn').classList.toggle('on',sc.run);
- $('scPower').classList.toggle('on',sc.on);
+ traces.draw(ctx,Wd,H,[VDIV[sc.v1],VDIV[sc.v2]])
 }
 function openScMenu(kind){
  const m=$('scMenu');sc.menu=kind;
  if(kind==='ch1'||kind==='ch2'){
   m.innerHTML='<div style="color:#8ba3b8;font-size:11px;margin-bottom:4px">Канал '+(kind==='ch1'?'1':'2')+' — источник:</div>'+NODES.map(n=>'<button data-node="'+n+'" class="'+((kind==='ch1'?sc.ch1:sc.ch2)===n?'on':'')+'">'+(NL[n]||n)+'</button>').join('');
-  m.querySelectorAll('[data-node]').forEach(b=>b.onclick=()=>{if(kind==='ch1')sc.ch1=b.dataset.node;else sc.ch2=b.dataset.node;closeScMenu();});
+  m.querySelectorAll('[data-node]').forEach(b=>b.onclick=()=>{if(kind==='ch1')sc.ch1=b.dataset.node;else sc.ch2=b.dataset.node;kit.labels();closeScMenu();});
  } else if(kind==='trig'){
   m.innerHTML='<div style="color:#8ba3b8;font-size:11px">Триггер:</div>'+
    '<button data-t="ch" class="'+(sc.trigCh===1?'on':'')+'">Канал 1</button><button data-t="ch2" class="'+(sc.trigCh===2?'on':'')+'">Канал 2</button>'+
@@ -2761,69 +2943,94 @@ $('dL').onclick=()=>sc.s=Math.max(0,sc.s-1);$('dR').onclick=()=>sc.s=Math.min(6,
 $('dOK').onclick=closeScMenu;
 
  const memories=[]
- $('scMem').onclick=()=>{
-  const canvas=$('scopeCv')
-  const im=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height)
-  memories.unshift({im,labels:['scRead','scRead2','scMeas1','scMeas2','scMeas3'].map(id=>$(id).textContent)})
-  memories.splice(3);sc.run=false
-  $('scMenu').style.display='block';$('scMenu').innerHTML=memories.map((_,i)=>'<button>Снимок '+(i+1)+'</button>').join('')+'<button>Закрыть</button>'
-  $('scMenu').querySelectorAll('button').forEach((el,i)=>el.onclick=()=>{
-   if(memories[i]){canvas.getContext('2d').putImageData(memories[i].im,0,0);['scRead','scRead2','scMeas1','scMeas2','scMeas3'].forEach((id,j)=>$(id).textContent=memories[i].labels[j])}
-   closeScMenu()
-  })
- }
- $('scPower').onclick=()=>{sc.on=!sc.on;sc.run=sc.on}
- $('runBtn').onclick=()=>{sc.run=!sc.run;$('runBtn').textContent=sc.run?'HOLD/RUN':'RUN'}
- $('autoBtn').onclick=()=>{scopeAuto();sc.run=true}
+ $('scMem').onclick=()=>{traces.hold();drawScope();traces.save();kit.options()}
+ $('scPower').onclick=()=>{sc.on=!sc.on;traces.clear();sc.run=sc.on;if(!sc.on)$('scMetrics').textContent=''}
+ $('runBtn').onclick=()=>{if(sc.run)traces.hold();else traces.start();drawScope();$('scMeas3').textContent=SDIV[sc.s]*1000+' мс/дел · '+(sc.run?'RUN':'HOLD');$('runBtn').textContent=sc.run?'HOLD/RUN':'RUN'}
+ $('autoBtn').onclick=()=>{scopeAuto();traces.start()}
  const TILES=[['diag','🔧','Интеллектуальная диагностика'],['live','📊','Live Data'],['act','⚙️','Тест актуаторов'],['info','🚗','Информация об авто'],['sch','🗺','Схема подключения'],['rep','🖨','Отчёт / печать']];
-const TILES2=[['dtc','📕','Коды'],['clear','🧽','Стереть'],['freeze','❄️','Freeze Frame'],['set','⚙️','Настройки']];
+const TILES2=[['dtc','📕','Коды'],['clear','🧽','Стереть'],['freeze','❄️','Freeze Frame'],['blocks','🔌','Блоки'],['graphs','📈','Графики'],['history','🕘','История'],['set','⚙️','Настройки']];
 
- const connected=()=>ecuOn()&&sound('F9')
- function live(){
-  const {result:{I},fan}=electrical()
-  return [['Обороты',speed(engine)+' об/мин'],['Температура ОЖ',linked('ECT')?Math.round(coolant)+' °C':'—'],['Напряжение',busVoltage()+' В'],['Давление топлива',(Math.min(1,I/6.3)*3.5).toFixed(2)+' бар'],['Ток насоса',I.toFixed(2)+' А'],['Вентилятор',fan.toFixed(2)+' А'],['Дроссель',reading('TPS')],[airMode,reading(airMode)],['Лямбда 1',reading('O2A')],['ДПКВ',reading('CKP')],['ДПРВ',reading('CMP')]]
- }
+ const connected=()=>g1.link()
+ const live=()=>g1.live()
  function faultsNow(){
-  if(!ecuOn())return
+  g1.begin(electrical())
   const {result:{I},fan}=electrical()
-  function check(k,x,txt){if(x&&!codes.has(k)){if(!codes.size)frame=live();codes.set(k,txt)}}
-  check('P0230',test&&I<.1,'Нет тока бензонасоса')
-  check('P0231',test&&I>=.1&&I<5,'Низкий ток насоса')
-  check('P0335',engine&&!linked('CKP'),'Нет сигнала ДПКВ')
-  check('P0340',engine&&!linked('CMP'),'Нет сигнала ДПРВ')
-  check('P0118',!linked('ECT'),'Цепь ДТОЖ')
+  function check(k,x,txt){
+   diag.check(k,x,txt,codes)
+
+  }
+  if(ign&&engine!==1)for(const [id,n,p,g,code] of busCAN.units)check(code,!electrical().online[id],'Потеря связи · '+n)
+  if(!ecuOn()){
+   // Обесточенный ЭБУ не продолжает отсчёт времени подтверждения.
+   for(const [k,w] of diag.watch)if(k.startsWith('P')){
+    w.active=false;w.status=w.confirmed?'Stored':'Intermittent';w.mil=false
+    w.since=null
+    if(!w.confirmed)codes.delete(k)
+    else if(codes.has(k))codes.set(k,codes.get(k).replace('активная','сохранённая'))
+   }
+   return
+  }
+  check('P0562',engine!==1&&busVoltage()<10,'Низкое напряжение питания')
+  check('P0620',engine===2&&electrical().edges.ALT.i<.1,'Нет отдачи генератора')
+  check('P0230',fuel.request()&&I<.1,'Нет тока бензонасоса')
+  check('P0231',engine!==1&&fuel.request()&&I>=.1&&I<5,'Низкий ток насоса')
+  check('P0335',engine&&!electrical().next.ckp,'Нет сигнала ДПКВ')
+  check('P0171',mix.closed&&mix.ratio>1.12,'Бедная смесь')
+  check('P0172',mix.closed&&mix.ratio<.87,'Богатая смесь')
+  check('P0016',engine&&electrical().next.cmp&&timing.offset(),'Рассогласование валов')
+  check('P0340',engine&&!electrical().next.cmp,'Нет сигнала ДПРВ')
+  check('P0118',!linked('ECT')||electrical().param.ECT==null,'Цепь ДТОЖ')
   check('P0480',(fanRequest()||commands.has('K3'))&&fan<1,'Цепь вентилятора')
-  check(airMode==='MAF'?'P0102':'P0107',!linked(airMode),'Впуск · '+airMode)
-  check('P0120',!linked('TPS'),'Цепь дросселя')
+  check(airMode==='MAF'?'P0102':'P0107',!electrical().next.air,'Впуск · '+airMode)
+  check('P0120',!linked('TPS')||electrical().param.TPS==null,'Цепь дросселя')
   cylinders.forEach((c,i)=>{
-   check('P020'+(i+1),engine&&(!linked('INJ'+(i+1))||!sound('F3')),'Цепь форсунки '+(i+1))
-   check('P030'+(i+1),engine&&!runningCyl(c,i),'Пропуски · цилиндр '+(i+1))
+   check('P020'+(i+1),engine&&electrical().edges['INJ'+(i+1)].i<.25,'Цепь форсунки '+(i+1))
+   check('P030'+(i+1),engine===2&&!runningCyl(c,i),'Пропуски · цилиндр '+(i+1))
   })
  }
  function stopTest(){
-  if(forced==='pump')test=history.pop()
-  if(forced==='fan'&&!history.pop())commands.delete('K3')
+  if(forced==='pump'){fuel.override=0;test=history.pop()}
+  if(forced&&forced!=='pump'&&!history.pop())commands.delete(g1.tests[forced][1])
+  if(forced)g1.note('Завершён тест · '+g1.tests[forced][0])
   forced='';forceUntil=0
  }
+ function expire(){
+  if(!forced||network.time+1e-8<forceUntil&&ign&&!engine&&connected())return false
+  stopTest()
+  return true
+ }
  function action(id){
-  if(!connected()||engine||!ign)return toast('Включите зажигание и заглушите двигатель')
-  stopTest();forced=id;forceUntil=Date.now()+3000
-  if(id==='pump'){history.push(test);test=true}else{history.push(commands.has('K3'));commands.add('K3')}
-  draw();renderTab()
+  if(!g1.allowed(id)||!connected()||engine||!ign)return toast('Включите зажигание и заглушите двигатель')
+  stopTest();forced=id;forceUntil=network.time+3
+  if(id==='pump'){history.push(test);fuel.override=network.time+3;test=true}else{const k=g1.tests[id][1];history.push(commands.has(k));commands.add(k)}
+  g1.note('Тест · '+g1.tests[id][0]);draw();renderTab()
  }
  const table=rows=>'<table class="sTable">'+rows.map(([k,v])=>'<tr><th>'+k+'</th><td>'+v+'</td></tr>').join('')+'</table>'
  const btn=(id,label)=>'<button class="sBtn" data-t="'+id+'">'+label+'</button>'
  function go(id){
+  if(['dtc','live','network','freeze'].includes(id))faultsNow()
+  if(g1.unit==='01'&&['dtc','live','network'].includes(id)&&diag.cable&&electrical().obd&&(id==='network'||connected()))
+   order.observe('Сканер G1',{codes:[...codes.keys()],screen:id})
+  if(id==='stopAct'){stopTest();id='act'}
   if(id==='close')return open('scanTab',false)
   if(id==='back')id='home'
   if(id==='report')id='rep'
   if(id==='sch'){full();return}
+  if(id==='cable'){diag.cable=!diag.cable;ident=false;stopTest();id='home'}
+  if(id.startsWith('unit-')){stopTest();g1.select(id.slice(5));id='module'}
+  if(id==='pause'){g1.paused=!g1.paused;g1.stopped=live();id='graphs'}
+  if(['dtc','live','network','freeze','graphs'].includes(id)&&connected())g1.note(([...TILES,...TILES2].find(i=>i[0]===id)||[0,0,'Автопоиск'])[2])
+  if(id.startsWith('row')){const i=+id.slice(3);if(diag.selected.has(i))diag.selected.delete(i);else diag.selected.add(i);id='graphs'}
+  if(id==='learn'&&connected()){diag.learn();id='act'}
+  if(id==='unlearn'&&connected()){diag.bias=0;diag.learned=false;mix.lt=mix.st=0;id='act'}
   if(id==='identify'){ident=true;id='diag'}
-  if(['pump','fan'].includes(id))return action(id)
-  if(id==='erase'&&connected()){codes.clear();frame=null;id='dtc'}
-  if(id==='export'){
-   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['AutoLab • GREBEN SCAN G1\n'+[...codes,...live()].map(r=>r.join('   ')).join('\n')],{type:'text/plain;charset=utf-8'}));a.download='AutoLab-G1.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);return
+  if(Object.hasOwn(g1.tests,id))return action(id)
+  if(id==='erase'&&connected()){
+   faultsNow();g1.erase()
+   if(g1.unit==='01'){diag.clear();codes.clear();frame=null}
+   faultsNow();id='dtc'
   }
+  if(id==='export'&&connected())return g1.report(codes)
   screen=id;renderTab()
  }
  function renderTab(){
@@ -2832,17 +3039,29 @@ const TILES2=[['dtc','📕','Коды'],['clear','🧽','Стереть'],['free
   t.textContent=([...TILES,...TILES2].find(i=>i[0]===screen)||[0,0,'GREBEN SCAN · G1'])[2]
   let html=''
   const tiles=(arr,cls)=>'<div class="'+cls+'">'+arr.map(([id,icon,label])=>'<div class="tile '+(cls==='tileGrid'?'big':'')+'" data-t="'+id+'"><span class="ti">'+icon+'</span><span class="tl">'+label+'</span></div>').join('')+'</div>'
-  if(screen==='home')html=tiles(TILES,'tileGrid')+tiles(TILES2,'tileRow')+'<div class="sCard">AutoLab · 1.6 MPI · '+(connected()?'Связь с ЭБУ':'Нет связи')+'</div>'
+  const blocks=()=>busCAN.units.map(([id,n])=>btn('unit-'+id,id+' · '+n+(g1.link(id)?' ✓':' —'))).join('')
+  const memory=g1.rows(codes)
+  if(screen!=='home')t.textContent=g1.unit+' · '+t.textContent
+  if(screen==='home')html=btn('cable',diag.cable?'Отключить OBD-II':'Подключить OBD-II')+btn('network','Автопоиск CAN')+tiles(TILES,'tileGrid')+tiles(TILES2,'tileRow')+'<div class="sCard">AutoLab · 1.6 MPI · '+(connected()?'Связь с ЭБУ':'Нет связи')+'</div>'
+  else if(screen==='blocks')html=blocks()
+  else if(screen==='history')html=g1.history.length?table(g1.history):'В этом сеансе ещё нет проверок'
   else if(screen==='info')html=table([['Автомобиль','AutoLab 1.6 MPI'],['Цилиндры','4 · 16V'],['Впуск',airMode],['Питание OBD','F9']])
   else if(screen==='set')html=btn('toggle','Анимация тока · '+(flow?'вкл':'выкл'))
+  else if(screen==='network')html=diag.cable&&electrical().obd?table(busCAN.rows())+table([...codes].filter(([key])=>key.startsWith('U'))):'Проверьте кабель и F9'
   else if(!connected())html='<div class="sCard bad">Нет связи. Проверьте зажигание, F9 и питание ЭБУ.</div>'
-  else if(screen==='diag')html=ident?tiles(TILES2,'tileRow')+btn('live','Параметры')+btn('act','Тесты'):btn('identify','Определить автомобиль')
-  else if(screen==='live')html=table(live())
-  else if(screen==='freeze')html=frame?table(frame):'Нет сохранённых данных'
+  else if(screen==='diag')html=ident?table(busCAN.rows())+tiles(TILES2,'tileRow')+btn('live','Параметры')+btn('act','Тесты'):btn('identify','Определить автомобиль')
+  else if(screen==='module')html=table(g1.identity())+btn('dtc','Коды')+btn('live','Параметры')+btn('freeze','Стоп-кадр')+(['01','09'].includes(g1.unit)?btn('act','Тесты'):'')
+  else if(screen==='live')html=btn('graphs','Выбор параметров и графики')+table(live())
+  else if(screen==='graphs')html=g1.graph(live(),btn)
+  else if(screen==='freeze')html=g1.freeze().length?table(g1.freeze()):'Нет сохранённых данных'
   else if(screen==='clear')html=btn('erase','Подтвердить удаление кодов и стоп-кадра')
-  else if(screen==='act')html='<div class="sCard">Зажигание включено, двигатель остановлен. Команда на 3 секунды.</div>'+btn('pump','Бензонасос')+btn('fan','Вентилятор')+table(live().slice(3,6))+(forced?'Тест выполняется':'')
-  else if(screen==='rep')html=btn('export','Сохранить отчёт')+table([...codes,...live()])
-  else html=(codes.size?table([...codes]):'<p>Ошибок нет</p>')+btn('clear','Стереть ошибки')
+  else if(screen==='act'){
+   const tests=Object.entries(g1.tests).filter(([id])=>g1.allowed(id))
+   html=tests.length?'<div class="sCard">Ключ I, двигатель остановлен · 3 с</div>'+(forced?table(g1.testRows(forced))+btn('stopAct','Остановить'):'')+tests.map(([k,[label]])=>btn(k,label)).join('')+
+    (g1.unit==='01'?btn('learn',diag.learned?'Заслонка обучена':'Базовая установка заслонки')+btn('unlearn','Сброс адаптации'):''): 'Для этого блока тестов нет. '+btn('blocks','Выбрать блок')
+  }
+  else if(screen==='rep')html=btn('export','Сохранить отчёт')+table([...g1.identity(),...memory,...live()])
+  else html=(memory.length?table(memory):'<p>Ошибок нет</p>')+btn('clear','Стереть ошибки')
   if(body._html!==html){const pos=body.scrollTop;body.innerHTML=body._html=html;body.scrollTop=body._screen===screen?pos:0;body._screen=screen}
  }
  $('tabBody').onclick=e=>{const el=e.target.closest('[data-t]');if(!el)return;if(el.dataset.t==='toggle'){$('flow').onclick();renderTab()}else go(el.dataset.t)}
@@ -2852,42 +3071,54 @@ const TILES2=[['dtc','📕','Коды'],['clear','🧽','Стереть'],['free
  const {full,refreshMap}=(()=>{
 const WC={rd:'#e03131',br:'#8a5a2b',sw:'#20242a',ge:'#ffd43b',gn:'#2f9e44',bl:'#1971c2',ws:'#eef2f5',gy:'#8d99a6',or:'#f76707',vi:'#7048e8'};
 const WNAME={rd:'красный',br:'коричневый',sw:'чёрный',ge:'жёлтый',gn:'зелёный',bl:'синий',ws:'белый',gy:'серый',or:'оранжевый',vi:'фиолетовый'};
-const NODES=['B+','B-','BUS','F2a','F2b','F5a','F5b','KL15','F3a','FEED','F1a','F1b','F4a','F4b','A30','A87','A86','A85','P+','P-','G1','B30','B87','B86','B85','FAN+','FAN-','G2','EPWR','EGND','SGND','VREF','ECP','ECF','ECT','MAF','O2','O2HA','O2HB','TPS','HALL','VRP','VRM','OIL'];
-for(let i=1;i<=4;i++)NODES.push('C'+i+'+','C'+i+'-','EC'+i,'I'+i+'+','I'+i+'-','EI'+i);
-const NL={'B+':'АКБ + (30)','B-':'АКБ − (31)','BUS':'Шина +','F2a':'F2 вх','F2b':'F2 вых','F5a':'F5 вх','F5b':'F5 вых','KL15':'Кл.15','F3a':'F3 вх','FEED':'Питание','F1a':'F1 вх','F1b':'F1 вых','F4a':'F4 вх','F4b':'F4 вых','A30':'K2·30','A87':'K2·87','A86':'K2·86','A85':'K2·85','P+':'Насос +','P-':'Насос −','G1':'Масса G1','B30':'K3·30','B87':'K3·87','B86':'K3·86','B85':'K3·85','FAN+':'Вент. +','FAN-':'Вент. −','G2':'Масса G2','EPWR':'ЭБУ пит.','EGND':'ЭБУ масса','SGND':'Масса датч.','VREF':'5В опора','ECP':'ЭБУ·85','ECF':'ЭБУ·вент','ECT':'Датчик ОЖ','MAF':'ДМРВ','O2':'Лямбда','O2HA':'O2 подогр.+','O2HB':'O2 подогр.−','TPS':'Дроссель','HALL':'Датчик Холла','VRP':'ДПКВ +','VRM':'ДПКВ −','OIL':'Датчик масла'};
-for(let i=1;i<=4;i++){NL['C'+i+'+']='Кат.'+i+' +';NL['C'+i+'-']='Кат.'+i+' −';NL['EC'+i]='ЭБУ·кат'+i;NL['I'+i+'+']='Форс.'+i+' +';NL['I'+i+'-']='Форс.'+i+' −';NL['EI'+i]='ЭБУ·форс'+i;}
-const GRP={w_bat:'power',w_b2:'power',w_b5:'power',w_b1:'power',w_15f:'power',w_154:'power',w_pwr:'power',w_p30:'pump',w_p87:'pump',w_pm:'pump',w_86:'pump',w_85:'pump',w_f30:'fan',w_f87:'fan',w_fm:'fan',w_386:'fan',w_385:'fan',w_g1a:'gnd',w_g1b:'gnd',w_g2:'gnd',w_sgnd:'gnd',w_o2h:'sens',w_o2g:'sens'};
-for(let i=1;i<=4;i++){GRP['w_c'+i+'p']='ign';GRP['w_c'+i]='ign';GRP['w_i'+i+'p']='inj';GRP['w_i'+i]='inj';}
+// Номера выводов задаёт общая модель. В SVG хранятся только геометрия и цвета.
+const NL=Object.fromEntries(Object.entries(network.pin).map(([id,n])=>[id,names[n]]))
 const WIRES={
- w_bat:{a:'B+',b:'BUS',r0:.01,sec:'Силовой',c:'rd',s:null,mm:2.5},w_b2:{a:'BUS',b:'F2a',r0:.01,sec:'Силовой',c:'rd',s:null,mm:1.5},
- w_b5:{a:'BUS',b:'F5a',r0:.01,sec:'Силовой',c:'rd',s:null,mm:1.5},w_b1:{a:'BUS',b:'F1a',r0:.01,sec:'Силовой',c:'rd',s:null,mm:2.5},
- w_15f:{a:'KL15',b:'F3a',r0:.01,sec:'Силовой',c:'sw',s:'ge',mm:1.0},w_154:{a:'KL15',b:'F4a',r0:.01,sec:'Силовой',c:'sw',s:'ge',mm:.75},
- w_86:{a:'KL15',b:'A86',r0:.01,sec:'Жгут ЭБУ',c:'sw',s:'ge',mm:.75},w_85:{a:'A85',b:'ECP',r0:.01,sec:'Жгут ЭБУ',c:'gn',s:'ws',mm:.5},
- w_p30:{a:'F5b',b:'A30',r0:.01,sec:'Силовой',c:'rd',s:null,mm:1.5},w_p87:{a:'A87',b:'P+',r0:.01,sec:'Моторный',c:'rd',s:'gn',mm:1.5},
- w_pm:{a:'P-',b:'G1',r0:.01,sec:'Моторный',c:'br',s:null,mm:1.5},w_g1a:{a:'G1',b:'G2',r0:.01,sec:'Силовой',c:'br',s:null,mm:2.5},
- w_g1b:{a:'G2',b:'B-',r0:.01,sec:'Силовой',c:'br',s:null,mm:2.5},w_g2:{a:'EGND',b:'G2',r0:.01,sec:'Жгут ЭБУ',c:'br',s:null,mm:1.0},
- w_sgnd:{a:'SGND',b:'G2',r0:.01,sec:'Жгут ЭБУ',c:'br',s:'ws',mm:.5},w_pwr:{a:'KL15',b:'EPWR',r0:.01,sec:'Жгут ЭБУ',c:'sw',s:'ge',mm:1.0},
- w_f30:{a:'F1b',b:'B30',r0:.01,sec:'Силовой',c:'rd',s:null,mm:2.5},w_f87:{a:'B87',b:'FAN+',r0:.01,sec:'Моторный',c:'rd',s:'bl',mm:2.5},
- w_fm:{a:'FAN-',b:'G2',r0:.01,sec:'Моторный',c:'br',s:null,mm:2.5},w_386:{a:'KL15',b:'B86',r0:.01,sec:'Жгут ЭБУ',c:'sw',s:'ge',mm:.75},
- w_385:{a:'B85',b:'ECF',r0:.01,sec:'Жгут ЭБУ',c:'gn',s:'bl',mm:.5},w_o2h:{a:'F4b',b:'O2HA',r0:.01,sec:'Моторный',c:'ws',s:null,mm:.75},
- w_o2g:{a:'O2HB',b:'G2',r0:.01,sec:'Моторный',c:'br',s:null,mm:.75}};
+ w_bat:{a:'B+',b:'BUS',sec:'Силовой',c:'rd',s:null,mm:2.5},w_b2:{a:'KL15',b:'F2a',sec:'Силовой',c:'rd',s:null,mm:1.5},
+ w_b5:{a:'BUS',b:'F5a',sec:'Силовой',c:'rd',s:null,mm:1.5},w_b8:{a:'BUS',b:'F8a',sec:'Силовой',c:'rd',s:null,mm:2.5},
+ w_b3:{a:'K1.87',b:'F3a',sec:'Силовой',c:'sw',s:'ge',mm:1.0},w_b4:{a:'K1.87',b:'F4a',sec:'Силовой',c:'sw',s:'ge',mm:.75},
+ w_86:{a:'F2b',b:'A86',sec:'Жгут ЭБУ',c:'sw',s:'ge',mm:.75},w_85:{a:'A85',b:'ECP',sec:'Жгут ЭБУ',c:'gn',s:'ws',mm:.5},
+ w_p30:{a:'F5b',b:'A30',sec:'Силовой',c:'rd',s:null,mm:1.5},w_p87:{a:'A87',b:'P+',sec:'Моторный',c:'rd',s:'gn',mm:1.5},
+ w_pm:{a:'P-',b:'G1',sec:'Моторный',c:'br',s:null,mm:1.5},w_g1a:{a:'G1',b:'G2',sec:'Силовой',c:'br',s:null,mm:2.5},
+ w_g1b:{a:'G2',b:'B-',sec:'Силовой',c:'br',s:null,mm:2.5},w_g2:{a:'EGND',b:'G2',sec:'Жгут ЭБУ',c:'br',s:null,mm:1.0},
+ w_sgnd:{a:'31S',b:'31int',sec:'Жгут ЭБУ',c:'br',s:'ws',mm:.5},w_pwr:{a:'F1b',b:'EPWR',sec:'Жгут ЭБУ',c:'sw',s:'ge',mm:1.0},
+ w_f30:{a:'F8b',b:'B30',sec:'Силовой',c:'rd',s:null,mm:2.5},w_f87:{a:'B87',b:'FAN+',sec:'Моторный',c:'rd',s:'bl',mm:2.5},
+ w_fm:{a:'FAN-',b:'G2',sec:'Моторный',c:'br',s:null,mm:2.5},w_386:{a:'F2b',b:'B86',sec:'Жгут ЭБУ',c:'sw',s:'ge',mm:.75},
+ w_385:{a:'B85',b:'ECF',sec:'Жгут ЭБУ',c:'gn',s:'bl',mm:.5},w_o2h:{a:'F6b',b:'O2HA',sec:'Моторный',c:'ws',s:null,mm:.75},
+ w_o2g:{a:'O2HB',b:'31int',sec:'Моторный',c:'br',s:null,mm:.75}};
 const CWC=[['ge','gn'],['bl','rd'],['br','gy'],['or','bl']],CWC2=[['gn','ws'],['gn','bl'],['gn','ge'],['gn','rd']];
 const IWC=[['rd','gn'],['rd','gy'],['rd','bl'],['rd','ws']],IWC2=[['bl','ws'],['bl','gn'],['bl','ge'],['bl','rd']];
 for(let i=1;i<=4;i++){
- WIRES['w_c'+i+'p']={a:'FEED',b:'C'+i+'+',r0:.01,sec:'Моторный',c:CWC[i-1][0],s:CWC[i-1][1],mm:1.0};
- WIRES['w_c'+i]={a:'C'+i+'-',b:'EC'+i,r0:.01,sec:'Жгут ЭБУ',c:CWC2[i-1][0],s:CWC2[i-1][1],mm:.5};
- WIRES['w_i'+i+'p']={a:'FEED',b:'I'+i+'+',r0:.01,sec:'Моторный',c:IWC[i-1][0],s:IWC[i-1][1],mm:1.0};
- WIRES['w_i'+i]={a:'I'+i+'-',b:'EI'+i,r0:.01,sec:'Жгут ЭБУ',c:IWC2[i-1][0],s:IWC2[i-1][1],mm:.5};}
+ WIRES['w_c'+i+'p']={a:'F4b',b:'C'+i+'+',sec:'Моторный',c:CWC[i-1][0],s:CWC[i-1][1],mm:1.0};
+ WIRES['w_c'+i]={a:'C'+i+'-',b:'EC'+i,sec:'Жгут ЭБУ',c:CWC2[i-1][0],s:CWC2[i-1][1],mm:.5};
+ WIRES['w_i'+i+'p']={a:'FEED',b:'I'+i+'+',sec:'Моторный',c:IWC[i-1][0],s:IWC[i-1][1],mm:1.0};
+ WIRES['w_i'+i]={a:'I'+i+'-',b:'EI'+i,sec:'Жгут ЭБУ',c:IWC2[i-1][0],s:IWC2[i-1][1],mm:.5};}
 const NS='http://www.w3.org/2000/svg';
 function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
 function txt(x,y,s,size,col,p,anchor){const t=el('text',{x,y,'font-size':size||11,fill:col||'#8ba3b8','text-anchor':anchor||'middle','pointer-events':'none'},p);t.textContent=s;return t;}
-const SC={'B+':[90,90],'B-':[90,200],'BUS':[170,90],'F2a':[250,90],'F2b':[330,90],'F5a':[250,170],'F5b':[330,170],'F1a':[250,250],'F1b':[330,250],'F4a':[250,330],'F4b':[330,330],
-'KL15':[330,430],'F3a':[420,430],'FEED':[500,430],'A30':[560,150],'A87':[660,150],'A86':[560,215],'A85':[660,215],'P+':[790,150],'P-':[880,150],'G1':[960,150],
-'B30':[560,300],'B87':[660,300],'B86':[560,365],'B85':[660,365],'FAN+':[790,300],'FAN-':[880,300],'EPWR':[420,700],'EGND':[470,700],'SGND':[520,700],'VREF':[570,700],'ECP':[640,700],'ECF':[700,700],
+const SC={'F6b':[375,740],'F1b':[405,675],'B+':[90,90],'B-':[90,200],'BUS':[170,90],'F2a':[250,90],'F2b':[330,90],'F5a':[250,170],'F5b':[330,170],'F8a':[250,250],'F8b':[330,250],'F4a':[250,330],'F4b':[330,330],
+'KL15':[222,90],'K1.87':[170,330],'F3a':[420,430],'FEED':[500,430],'A30':[560,150],'A87':[660,150],'A86':[560,215],'A85':[660,215],'P+':[790,150],'P-':[880,150],'G1':[960,150],
+'B30':[560,300],'B87':[660,300],'B86':[560,365],'B85':[660,365],'FAN+':[790,300],'FAN-':[880,300],'EPWR':[420,700],'EGND':[470,700],'SGND':[520,700],'31S':[520,734],'31int':[470,734],'VREF':[570,700],'ECP':[640,700],'ECF':[700,700],
 'ECT':[120,560],'MAF':[120,640],'O2':[120,720],'TPS':[260,560],'HALL':[260,640],'VRP':[260,720],'VRM':[320,720],'OIL':[260,800],'O2HA':[340,760],'O2HB':[400,760],'G2':[470,900]};
+// Координата на корпусе датчика ведёт на H, контакт на ЭБУ — на J.
+const sensorMap={ECT:'ECT',MAF:'MAF',O2:'O2A',TPS:'TPS',HALL:'CMP',VRP:'CKP',OIL:'OIL'}
+const mappedId=key=>key==='MAF'?airMode:sensorMap[key]
+const signalPin=key=>inputs.pins[mappedId(key)].find(p=>p.key==='S')
 const CXs=[620,720,820,920],IXs=[1030,1120,1210,1300];
 for(let i=1;i<=4;i++){SC['C'+i+'+']=[CXs[i-1],500];SC['C'+i+'-']=[CXs[i-1],590];SC['EC'+i]=[CXs[i-1],700];SC['I'+i+'+']=[IXs[i-1],500];SC['I'+i+'-']=[IXs[i-1],590];SC['EI'+i]=[IXs[i-1],700];}
-function route(a,b){const[x1,y1]=SC[a],[x2,y2]=SC[b];if(y1===y2||x1===x2)return`M${x1} ${y1} L${x2} ${y2}`;return`M${x1} ${y1} L${x2} ${y1} L${x2} ${y2}`;}
+// Разносим шины впрыска, зажигания и управления обмотками.
+function route(a,b){
+ const [x1,y1]=SC[a],[x2,y2]=SC[b]
+ if(a==='BUS'||a==='K1.87')return 'M'+x1+' '+y1+'V'+y2+'H'+x2
+ if(a==='F2b')return 'M330 90H445V'+y2+'H'+x2
+ if(a==='F4b')return 'M330 330H375V405H'+x2+'V'+y2
+ if(a==='F8b')return 'M330 250H480V300H560'
+ if(a==='F5b')return 'M330 170H480V150H560'
+ if(a==='G1')return 'M960 150H1370V900H470'
+ if(a==='FAN-')return 'M880 300H1348V900H470'
+ if(a==='G2')return 'M470 900V850H50V200H90'
+ if(a==='A85'||a==='B85')return 'M'+x1+' '+y1+'H'+(a==='A85'?740:765)+'V655H'+x2+'V'+y2
+ if(y1===y2||x1===x2)return`M${x1} ${y1} L${x2} ${y2}`;return`M${x1} ${y1} L${x2} ${y1} L${x2} ${y2}`;}
 function buildCarInto(svg,id){
  svg.innerHTML='';
  const d=el('defs',{},svg);const f=el('filter',{id:'cg'+id,x:'-60%',y:'-60%',width:'220%',height:'220%'},d);el('feGaussianBlur',{stdDeviation:4,result:'b'},f);const m=el('feMerge',{},f);el('feMergeNode',{in:'b'},m);el('feMergeNode',{in:'SourceGraphic'},m);
@@ -2897,29 +3128,28 @@ function buildCarInto(svg,id){
  for(let y=0;y<=1000;y+=50)el('line',{x1:0,y1:y,x2:1400,y2:y,stroke:'#e3e9ee','stroke-width':1},grid);
  txt(700,34,'СХЕМА ПОДКЛЮЧЕНИЯ · GL-16 1.6 MPFI',18,'#41525f',R);
  txt(700,56,'Нажмите на провод, чтобы заменить его. Тяните — панорама, щипок — масштаб.',12,'#7d8b96',R);
+ txt(375,732,partLabel('F6'),10,'#25313d',R);txt(405,667,partLabel('F1'),10,'#25313d',R);
  const wg=el('g',{},R);
- for(const k in WIRES){const w=WIRES[k],d2=route(w.a,w.b);const g=el('g',{'data-wire':k,style:'cursor:pointer'},wg);
+ for(const k in WIRES){const w=WIRES[k];wiring.specs[k]=w;const d2=route(w.a,w.b);const g=el('g',{'data-wire':k,style:'cursor:pointer'},wg);
   refs.wires[k]=el('path',{d:d2,stroke:WC[w.c],'stroke-width':3.4,fill:'none','stroke-linecap':'round'},g);
   refs.stripe[k]=w.s?el('path',{d:d2,stroke:WC[w.s],'stroke-width':1.5,'stroke-dasharray':'6 6',fill:'none'},g):null;
   refs.flow[k]=el('path',{d:d2,stroke:'#111','stroke-width':1.6,fill:'none',opacity:0,class:'flow'},g);
   el('path',{d:d2,stroke:'transparent','stroke-width':14,fill:'none'},g);
   el('title',{},g).textContent=w.sec+' · '+k+' · '+w.c+(w.s?'/'+w.s:'')+' '+w.mm+'мм²';
   const[x1,y1]=SC[w.a],[x2,y2]=SC[w.b];refs.labels[k]=txt((x1+x2)/2,(y1+y2)/2-7,w.c+(w.s?'/'+w.s:'')+' '+w.mm,9,'#6b7b8a',g);}
- el('path',{d:'M500 430 L1300 430',stroke:WC.sw,'stroke-width':3.4,fill:'none'},R);
- el('path',{d:'M500 430 L1300 430',stroke:WC.ge,'stroke-width':1.5,'stroke-dasharray':'6 6',fill:'none'},R);
+ txt(170,311,'K1 · 87',12,'#25313d',R);
  const pg=el('g',{},R);
  const bat=el('g',{'data-part':'BAT',style:'cursor:pointer'},pg);refs.parts.BAT=bat;
  el('path',{d:'M60 90 L120 90 M75 110 L105 110 M60 130 L120 130 M75 150 L105 150',stroke:'#25313d','stroke-width':4},bat);
  el('path',{d:'M90 90 L90 60 M90 150 L90 200',stroke:WC.rd,'stroke-width':4},bat);
- txt(140,120,'G1 · 12В 60Ач',12,'#41525f',bat,'start');
- const fuseSym=(fid,x,y,amp,col)=>{const g=el('g',{'data-part':fid,style:'cursor:pointer'},pg);refs.parts[fid]=g;
+ refs.batText=txt(220,129,'АКБ',12,'#41525f',bat);
+ const fuseSym=(fid,x,y)=>{const col=ink[parts[fid].amp],g=el('g',{'data-part':fid,style:'cursor:pointer'},pg);refs.parts[fid]=g;
   el('rect',{x:x-28,y:y-11,width:56,height:22,rx:3,fill:'#fff',stroke:col,'stroke-width':2},g);
-  el('path',{d:`M${x-28} ${y} L${x+28} ${y}`,stroke:col,'stroke-width':2.4},g);txt(x,y-16,fid+'·'+amp+'A',10,'#25313d',g);};
- fuseSym('F2',290,90,10,'#1971c2');fuseSym('F5',290,170,15,'#f59e0b');fuseSym('F1',290,250,30,'#f59e0b');fuseSym('F4',290,330,10,'#e03131');fuseSym('F3',460,430,20,'#2f9e44');
- const ks=el('g',{},pg);el('path',{d:'M330 90 L330 430',stroke:WC.sw,'stroke-width':3.4,fill:'none'},ks);
- el('path',{d:'M330 90 L330 430',stroke:WC.ge,'stroke-width':1.5,'stroke-dasharray':'6 6',fill:'none'},ks);
- el('circle',{cx:330,cy:250,r:5,fill:'#25313d'},ks);el('circle',{cx:330,cy:300,r:5,fill:'#25313d'},ks);
- refs.keyBlade=el('path',{d:'M330 250 L330 300',stroke:'#2f9e44','stroke-width':4},ks);txt(300,275,'15',12,'#b07d0a',ks);
+  el('path',{d:`M${x-28} ${y} L${x+28} ${y}`,stroke:col,'stroke-width':2.4},g);txt(x,y-16,fid+'·'+parts[fid].amp+'A',10,'#25313d',g);};
+ fuseSym('F2',290,90);fuseSym('F5',290,170);fuseSym('F8',290,250);fuseSym('F4',290,330);fuseSym('F3',460,430);
+ const ks=el('g',{},pg)
+ refs.keyBlade=el('path',{d:'M170 90H222',stroke:'#2f9e44','stroke-width':4},ks)
+ txt(196,68,'15',12,'#b07d0a',ks)
  const relaySym=(rid,x,y,l1)=>{const g=el('g',{'data-part':rid,style:'cursor:pointer'},pg);refs.parts[rid]=g;
   el('rect',{x:x-60,y:y-45,width:160,height:110,rx:6,fill:'#fff',stroke:'#5a6b7a','stroke-width':1.6,'stroke-dasharray':'5 4'},g);
   txt(x+20,y-52,l1,12,'#25313d',g);el('rect',{x:x-30,y:y+30,width:60,height:22,fill:'none',stroke:'#5a6b7a','stroke-width':1.6},g);
@@ -2944,23 +3174,40 @@ function buildCarInto(svg,id){
   el('path',{d:`M${IXs[i-1]-11} 540 L${IXs[i-1]+11} 540 M${IXs[i-1]} 528 L${IXs[i-1]} 552`,stroke:'#1971c2','stroke-width':2},ig);txt(IXs[i-1],505,'Фор.'+i,11,'#25313d',ig);}
  const sens=(sid,x,y,l,sym)=>{const g=el('g',{'data-part':sid,style:'cursor:pointer'},pg);refs.parts[sid]=g;
   el('rect',{x:x-32,y:y-20,width:64,height:40,rx:5,fill:'#fff',stroke:'#5a6b7a','stroke-width':1.6},g);txt(x,y+5,sym,12,'#25313d',g);txt(x,y-26,l,10,'#5a6b7a',g);};
- sens('ECT',120,560,'ОЖ','NTC');sens('MAF',120,640,'ДМРВ','MAF');sens('O2',120,720,'Лямбда','O2');
+ sens('ECT',120,560,'ОЖ','NTC');sens('MAF',120,640,'Впуск','MAF / MAP');sens('O2',120,720,'Лямбда','O2');
  sens('TPS',260,560,'Дроссель','TPS');sens('HALL',260,640,'Холла','HALL');sens('VR',260,720,'ДПКВ','VR');sens('OIL',260,800,'Масло','OIL');
- const stub=(x,y,c,s,l)=>{el('path',{d:`M${x+32} ${y} L390 ${y}`,stroke:WC[c],'stroke-width':2.6,fill:'none'},R);
-  if(s)el('path',{d:`M${x+32} ${y} L390 ${y}`,stroke:WC[s],'stroke-width':1.2,'stroke-dasharray':'5 5',fill:'none'},R);txt((x+32+390)/2,y-5,l,8,'#6b7b8a',R);};
- stub(120,560,'gn','br','gn/br');stub(120,640,'or','gn','or/gn');stub(120,720,'ws','br','ws/br');
- stub(260,560,'bl','ws','bl/ws');stub(260,640,'gn','ws','gn/ws');stub(260,720,'bl','br','bl/br');stub(260,800,'gy',null,'gy');
+ // Семь линий общей схемы подключены к тем же ветвям, что подробные листы.
+ const colors=[['gn','br'],['or','gn'],['ws','br'],['bl','ws'],['gn','ws'],['bl','br'],['gy',null]]
+ for(const [j,key] of Object.keys(sensorMap).entries()){
+  const [x,y]=SC[key],[c,band]=colors[j],a='sig.'+key
+  const px=[600,545,490,655,710,765,820][j]
+  const lane=[360,350,340,370,380,365,355][j]
+  SC['ECU.'+key]=[px,790]
+  const d='M'+px+' 790V'+(740+j*6)+'H'+lane+'V'+(x===120?y-35:y)+(x===120?'H181V'+y:'')+'H'+(x+32)
+  const g=el('g',{'data-wire':a,style:'cursor:pointer'},wg)
+  refs.wires[a]=el('path',{d,stroke:WC[c],'stroke-width':3,fill:'none'},g)
+  if(band)el('path',{d,stroke:WC[band],'stroke-width':1.4,'stroke-dasharray':'5 5',fill:'none'},g)
+  refs.flow[a]=el('path',{d,stroke:'#111','stroke-width':1.5,fill:'none',class:'flow'},g)
+  el('path',{d,stroke:'transparent','stroke-width':12,fill:'none'},g)
+  for(const unit of key==='MAF'?['MAF','MAP']:[mappedId(key)]){
+   const pin=inputs.pins[unit].find(p=>p.key==='S')
+   wiring.specs['X.'+pin.name]={c,s:band,mm:.5,sec:'Датчики'}
+  }
+  txt(px,812,key==='MAF'?'Впуск':sensorMap[key],11,'#385780',R)
+ }
  const ec=el('g',{'data-part':'ECU',style:'cursor:pointer'},pg);refs.parts.ECU=ec;
- el('rect',{x:390,y:700,width:940,height:170,rx:10,fill:'#fff',stroke:'#2f9e44','stroke-width':2},ec);
+ el('rect',{x:390,y:700,width:940,height:170,rx:10,fill:'none',stroke:'#2f9e44','stroke-width':2},ec);
  txt(860,845,'ЭБУ · ENGINE MANAGEMENT',18,'#2f9e44',ec).setAttribute('font-weight','bold');
- [['EPWR','15'],['EGND','31'],['SGND','31S'],['VREF','5V'],['ECP','85P'],['ECF','85F']].forEach(p=>{const[x,y]=SC[p[0]];txt(x,y+20,p[1],10,'#b07d0a',ec);});
+ [['EPWR','30'],['EGND','31'],['SGND','31S'],['VREF','5V'],['ECP','85P'],['ECF','85F']].forEach(p=>{const[x,y]=SC[p[0]];txt(x,y+20,p[1],10,'#b07d0a',ec);});
  for(let i=1;i<=4;i++){txt(CXs[i-1],720,'C'+i,10,'#b07d0a',ec);txt(IXs[i-1],720,'I'+i,10,'#b07d0a',ec);}
  const gndSym=(x,y,l)=>{el('path',{d:`M${x} ${y} L${x} ${y+14} M${x-16} ${y+14} L${x+16} ${y+14} M${x-10} ${y+21} L${x+10} ${y+21} M${x-4} ${y+28} L${x+4} ${y+28}`,stroke:WC.br,'stroke-width':3},R);txt(x,y+42,l,10,'#5a6b7a',R);};
  gndSym(90,200,'31');gndSym(960,150,'G1');gndSym(470,900,'G2');
- el('path',{d:'M90 200 L470 900',stroke:WC.br,'stroke-width':3,fill:'none',opacity:.45},R);
+
  const ptg=el('g',{},R);
  for(const nd in SC){const[x,y]=SC[nd];const g=el('g',{'data-node':nd,style:'cursor:crosshair'},ptg);
-  el('circle',{cx:x,cy:y,r:12,fill:'transparent'},g);refs['pt_'+nd]=el('circle',{cx:x,cy:y,r:5,fill:'#fff',stroke:'#5a6b7a','stroke-width':2},g);
+  el('circle',{cx:x,cy:y,r:12,fill:'transparent',class:'hitPin'},g);refs['pt_'+nd]=el('circle',{cx:x,cy:y,r:5,fill:'#fff',stroke:'#5a6b7a','stroke-width':2},g);
+  // У справочных обозначений датчиков не заслоняем текст кружком.
+  if(['ECT','MAF','O2','TPS','HALL','VRP','OIL'].includes(nd))g.setAttribute('transform','translate(32 0)')
   el('title',{},g).textContent=NL[nd]||nd;}
  const lg=el('g',{transform:'translate(60,880)'},R);el('rect',{x:-20,y:-24,width:330,height:104,rx:8,fill:'#fff',stroke:'#d6dee6'},lg);
  txt(140,-6,'МАРКИРОВКА ПРОВОДОВ',11,'#41525f',lg);
@@ -2968,43 +3215,86 @@ function buildCarInto(svg,id){
   el('rect',{x,y:y-8,width:20,height:8,rx:3,fill:WC[k],stroke:'#c6cfd7','stroke-width':.6},lg);txt(x+28,y,k,10,'#25313d',lg,'start');});
  return refs;}
  const win=$('carWin'),map=$('carWinSvg'),refs=buildCarInto(map,'winRoot')
- const links={'B+':0,'B-':5,BUS:0,F5a:8,F5b:9,A30:1,A87:2,A85:7,A86:6,'P+':3,'P-':4,G1:5,G2:5,B30:relayPins.K3[0],B85:relayPins.K3[1],B86:relayPins.K3[2],B87:relayPins.K3[3],'FAN+':relayPins.K3[3],'FAN-':5}
- const repairsMap={w_p87:3,w_pm:4,w_85:7}
+ // Точки на границе ЭБУ ведут на жгут J, а не через разомкнутый
+ // переходник на внутренний узел. Сигнальная масса внутри выделена отдельно.
+ const links={...network.pin, '31S':network.pin.SGND,'31int':network.pin.EGND}
+ for(const id of inputs.ecu)if(id in SC)links[id]=network.pin['J.'+id]
+ const wireEdge=k=>k.startsWith('sig.')?'X.'+signalPin(k.slice(4)).name:k
+
  function refreshMap(){
-  const {result:{closed,I,V},switches,fan,loads}=electrical()
-  refs.keyBlade.setAttribute('d',ign?'M330 250 L330 300':'M330 250 L302 292')
-  refs.K2_blade.setAttribute('d',closed?'M560 150 L660 150':'M560 150 L648 128')
-  refs.K3_blade.setAttribute('d',switches.K3?'M560 300 L660 300':'M560 300 L648 278')
+  const {edges,V,switches,result:{closed}}=electrical()
+  refs.batText.textContent='АКБ · '+network.battery.capacity+' А·ч'
+  for(const key in sensorMap){
+   links[key]=network.pin[signalPin(key).h]
+   links['ECU.'+key]=network.pin['J.'+mappedId(key)]
+  }
+  refs.keyBlade.setAttribute('d',edges.KEY.on?'M170 90H222':'M170 90L215 74')
+  refs.K2_blade.setAttribute('d',!strict()&&closed?'M560 150 L660 150':'M560 150 L648 128')
+  refs.K3_blade.setAttribute('d',!strict()&&switches.K3?'M560 300 L660 300':'M560 300 L648 278')
+  for(const [id,g] of Object.entries(refs.parts)){
+   if(fusePins[id])g.querySelector('path').setAttribute('visibility',edges[id].on||strict()&&installed(id)?'visible':'hidden')
+  }
   for(const [key,path] of Object.entries(refs.flow)){
-   const group=GRP[key]
-   const n=Number(key[3])-1
-   let active=group==='pump'?I>0:group==='fan'?fan>0:group==='ign'?loads[6+n]?.i>0:group==='inj'?loads[5+n]?.i>0:group==='gnd'?I+fan>0:group==='power'&&ecuOn()
-   if(['w_86','w_85'].includes(key))active=closed
-   if(['w_386','w_385'].includes(key))active=switches.K3
-   if(key==='w_b5')active=I>0
-   if(key==='w_b1')active=fan>0
-   path.setAttribute('opacity',flow&&!strict()&&active?.6:0)
-   refs.wires[key].setAttribute('stroke-dasharray',!strict()&&f.has(repairsMap[key])?'7 7':'none')
+   const branch=edges[wireEdge(key)]
+   const group=path.parentNode
+   group.dataset.edge=branch.id
+   group.dataset.from=branch.a;group.dataset.to=branch.b
+   path.style.cssText=wiring.motion(branch.i,flow)
+   refs.wires[key].setAttribute('stroke-dasharray',!strict()&&!branch.on?'7 7':'none')
   }
   for(const [k,i] of Object.entries(links)){
-   const p=refs['pt_'+k];if(!p)continue;p.parentNode.setAttribute('data-map-pin',i)
-   p.setAttribute('stroke',V[i]==null?'#8191a0':V[i]>1?'#e79a15':'#3183cd')
+   const p=refs['pt_'+k];if(!p)continue
+   p.parentNode.setAttribute('data-map-pin',i)
+   const ref=blockedPin(i)
+   const g=p.parentNode
+   g.dataset.reference=ref?'1':'0'
+   g.style.cursor=ref?'help':'crosshair'
+   p.setAttribute('stroke-dasharray',ref?'2 2':'none')
+   g.querySelector('title').textContent=names[i]+(ref?' · снимите реле для измерения':'')
+   p.setAttribute('stroke',strict()?'#758599':V[i]==null?'#8191a0':V[i]>1?'#e79a15':'#3183cd')
    p.setAttribute('fill',i===$('pos').selectedIndex?'#ed5353':i===$('neg').selectedIndex?'#111':'white')
   }
  }
+ // Координаты GL-16 — в единицах SVG. Учитываем поля preserveAspectRatio
+ // и сдвиг середины жеста, чтобы щуп оставался на том же контакте.
  const fingers=new Map()
- let scale=1,x=0,y=0,tap
- function transform(){refs.root.setAttribute('transform','translate('+x+' '+y+') scale('+scale+')')}
- function zoomAt(f,a,b){
+ let scale=1,x=0,y=0,tap,drag=null
+ $('scene').append(win)
+ function transform(){
+  const k=map.getScreenCTM()?.a
+  if(!k)return
+  const limit=(v,d,visible)=>{
+   const edge=Math.max(0,(d*scale-visible)/2)
+   const center=d*(1-scale)/2
+   return clampTo(v,center-edge,center+edge)
+  }
+  x=limit(x,1400,map.clientWidth/k);y=limit(y,1000,map.clientHeight/k)
+  // Диаметр захвата сохраняется при отдалении. Соседние точки
+  // расположены не ближе 50 единиц, поэтому радиус ограничен.
+  const radius=clampTo(11/(k*scale),10,24)
+  for(const pin of map.querySelectorAll('[data-map-pin] .hitPin'))pin.setAttribute('r',radius)
+  refs.root.setAttribute('transform','translate('+x+' '+y+') scale('+scale+')')
+ }
+ function zoomAt(f,a,b,dx=0,dy=0){
+  const matrix=map.getScreenCTM()
+  if(!matrix?.a)return
   const pt=map.createSVGPoint();pt.x=a;pt.y=b
-  const p=pt.matrixTransform(map.getScreenCTM().inverse()),old=scale
-  scale=Math.max(1,Math.min(9,old*f));x=p.x-(p.x-x)*scale/old;y=p.y-(p.y-y)*scale/old
-  if(scale===1)x=y=0
+  const p=pt.matrixTransform(matrix.inverse()),old=scale
+  scale=clampTo(old*f,1,9)
+  x=p.x-(p.x-x)*scale/old+dx/matrix.a
+  y=p.y-(p.y-y)*scale/old+dy/matrix.a
   transform()
  }
+ function fit(){x=y=0;scale=1;transform()}
+ for(const b of win.querySelectorAll('[data-zoom]'))b.onclick=()=>{
+  const r=map.getBoundingClientRect()
+  if(b.dataset.zoom==='fit')fit()
+  else zoomAt(Number(b.dataset.zoom),r.left+r.width/2,r.top+r.height/2)
+ }
  map.onwheel=e=>{e.preventDefault();zoomAt(Math.exp(-e.deltaY*.002),e.clientX,e.clientY)}
- map.ondblclick=()=>{x=y=0;scale=1;transform()}
+ map.ondblclick=e=>{if(!e.target.closest('[data-node],[data-wire]'))fit()}
  map.onpointerdown=e=>{
+  if(e.button!==0||fingers.size>=2||drag)return
   fingers.set(e.pointerId,[e.clientX,e.clientY]);map.setPointerCapture(e.pointerId)
   tap=fingers.size===1?[e.clientX,e.clientY,e.target.closest('[data-node],[data-wire],[data-part]')]:null
  }
@@ -3012,77 +3302,114 @@ function buildCarInto(svg,id){
   if(!fingers.has(e.pointerId))return
   const [a,b]=fingers.get(e.pointerId),other=[...fingers].find(([k])=>k!==e.pointerId)
   if(tap&&Math.hypot(e.clientX-tap[0],e.clientY-tap[1])>5)tap=null
-  if(other){const [u,v]=other[1];zoomAt(Math.hypot(e.clientX-u,e.clientY-v)/Math.max(1,Math.hypot(a-u,b-v)),(u+e.clientX)/2,(v+e.clientY)/2)}
-  else if(!tap){const k=map.getScreenCTM().a;x+= (e.clientX-a)/k;y+=(e.clientY-b)/k;transform()}
+  if(other){
+   const [u,v]=other[1]
+   zoomAt(Math.hypot(e.clientX-u,e.clientY-v)/Math.max(1,Math.hypot(a-u,b-v)),(u+a)/2,(v+b)/2,(e.clientX-a)/2,(e.clientY-b)/2)
+  }else if(!tap)zoomAt(1,a,b,e.clientX-a,e.clientY-b)
   fingers.set(e.pointerId,[e.clientX,e.clientY])
  }
  map.onpointerup=e=>{
-  fingers.delete(e.pointerId);const d=tap?.[2]?.dataset;tap=null;if(!d)return
+  if(!fingers.delete(e.pointerId))return
+  const d=tap?.[2]?.dataset;tap=null;if(!d)return
   if(d.node){const i=links[d.node];if(i==null)return toast(NL[d.node]||d.node)
    if(blockedPin(i))return toast('Снимите реле для доступа к колодке')
-   pick(i);if($('meter').hidden)instrument('meter');refreshMap();return}
-  if(d.wire){
-   const w=WIRES[d.wire],j=repairsMap[d.wire]
-   const desc=w.sec+' · '+w.a+' → '+w.b+' · '+w.mm+' мм²'
-   if(j===undefined)return toast(desc)
-   if(ign)return toast(desc+' · для ремонта выключите зажигание')
-   if(confirm(desc+'\nЗаменить провод?')){f.delete(j);if(j===3)f.delete(5);draw();refreshMap()}
-  }else if(d.part)toast(d.part)
+   desk.connect(i);refreshMap();return}
+  if(d.wire){wiring.show(wireEdge(d.wire))}else if(d.part){const unit=mappedId(d.part==='VR'?'VRP':d.part);if(unit)inputs.menu(unit);else toast(parts[d.part]?partLabel(d.part)+' · '+parts[d.part].title:d.part)}
  }
- map.onpointercancel=map.onlostpointercapture=e=>{fingers.delete(e.pointerId);tap=null}
- const clamp=(n,m)=>Math.max(0,Math.min(n,m))
- function constrain(){if(!fullOpened)return;win.style.left=clamp(win.offsetLeft,innerWidth-win.offsetWidth)+'px';win.style.top=clamp(win.offsetTop,innerHeight-win.offsetHeight-28)+'px'}
- for(const grip of [win.querySelector('.ph'),win.querySelector('.rz')]){
-  grip.onpointerdown=e=>{
-   if(e.target.closest('.x'))return
-   const r=win.getBoundingClientRect(),a=e.clientX,b=e.clientY
-   grip.setPointerCapture(e.pointerId)
-   grip.onpointermove=m=>{
-    if(grip.classList.contains('rz')){
-     win.style.width=Math.max(230,Math.min(innerWidth-r.left,r.width+m.clientX-a))+'px'
-     win.style.height=Math.max(155,Math.min(innerHeight-r.top-26,r.height+m.clientY-b))+'px'
-    }else{win.style.left=r.left+m.clientX-a+'px';win.style.top=r.top+m.clientY-b+'px'}
-    constrain()
-   }
-   grip.onlostpointercapture=()=>grip.onpointermove=null
+ map.onpointercancel=map.onlostpointercapture=e=>{if(fingers.delete(e.pointerId))tap=null}
+ // Размер окна хранится отдельно от масштаба чертежа. При временной
+ // нехватке места оставляем прежние настройки для обратного поворота.
+ // Первое открытие оставляет место под панель справа и M66 слева.
+ // Выбранный пользователем прямоугольник всегда имеет приоритет.
+ function initialMap(a){
+  const portrait=a.h>a.w
+  const dash=$('dash').getBoundingClientRect()
+  if(portrait){
+   const h=Math.min(a.h*.75,a.w*.715+48)
+   const top=dash.height&&dash.top<a.y+a.h*.2?dash.bottom+8-a.y:0
+   return [0,top/Math.max(1,a.h-h),a.w,h]
+  }
+  const left=Math.min(a.w*.26,Math.max(a.w*.18,$('meter').offsetWidth)+24)
+  const right=Math.min(a.w*.29,dash.width+24)
+  const gap=a.w-left-right
+  if(gap>=500){
+   const w=Math.min(760,gap)
+   return [(left+(gap-w)/2)/(a.w-w),.35,w,Math.min(a.h*.92,w*.715+48)]
+  }
+  return [.14,.18,Math.min(640,a.w*.78),a.h*.84]
+ }
+ const saved=readLayout('carWin')
+ let rect=Array.isArray(saved)&&saved.length===4&&saved.every(Number.isFinite)?saved:null
+ function constrain(){
+  if(!fullOpened||$('car').hidden||selectedUnit)return
+  const a=room(),[u,v,width,height]=rect||initialMap(a)
+  const w=Math.min(a.w,Math.max(248,width)),h=Math.min(a.h,Math.max(170,height))
+  Object.assign(win.style,{width:w+'px',height:h+'px',left:a.x+clampTo(u,0,1)*(a.w-w)+'px',top:a.y+clampTo(v,0,1)*(a.h-h)+'px'})
+  transform()
+ }
+ function cancel(){
+  const ids=[...fingers.keys()]
+  fingers.clear();tap=null
+  for(const id of ids)if(map.hasPointerCapture(id))map.releasePointerCapture(id)
+  if(drag){
+   const {grip,id}=drag
+   drag=null
+   if(grip.hasPointerCapture(id))grip.releasePointerCapture(id)
+   saveLayout('carWin',rect)
   }
  }
- win.addEventListener('pointerdown',()=>win.style.zIndex=++z,true)
- addEventListener('resize',constrain)
+ for(const grip of [win.querySelector('.ph'),win.querySelector('.rz')]){
+  grip.onpointerdown=e=>{
+   if(e.button!==0||drag||fingers.size||e.target.closest('button'))return
+   drag={grip,id:e.pointerId,r:win.getBoundingClientRect(),x:e.clientX,y:e.clientY}
+   grip.setPointerCapture(e.pointerId)
+  }
+  grip.onpointermove=e=>{
+   if(drag?.id!==e.pointerId)return
+   const a=room(),{r}=drag,dx=e.clientX-drag.x,dy=e.clientY-drag.y
+   const resize=grip.classList.contains('rz')
+   const left=r.left-a.x+(resize?0:dx),top=r.top-a.y+(resize?0:dy)
+   const w=resize?clampTo(r.width+dx,Math.min(248,a.w),a.w-left):r.width
+   const h=resize?clampTo(r.height+dy,Math.min(170,a.h),a.h-top):r.height
+   rect=[clampTo(left/Math.max(1,a.w-w),0,1),clampTo(top/Math.max(1,a.h-h),0,1),w,h]
+   constrain()
+  }
+  grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=e=>{if(drag?.id===e.pointerId)cancel()}
+ }
+ win.addEventListener('pointerdown',()=>liftPanel(win),true)
+ document.addEventListener('cancelgestures',cancel)
+ // Пересчёт нужен при изменении рабочей области, но не при каждом кадре камеры.
+ if(window.ResizeObserver){
+  const observer=new ResizeObserver(constrain)
+  for(const id of ['scene','safeArea','tray','service'])observer.observe($(id))
+ }
+ window.addEventListener('resize',constrain)
+ document.addEventListener('roomchange',constrain)
+ document.addEventListener('restorelayout',()=>{cancel();rect=null;saveLayout('carWin',null);constrain();fit()})
  function full(on=true){
-  fullOpened=on;win.classList.toggle('open',on)
-  if(on){win.style.zIndex=++z;constrain();refreshMap();toast('GL-16 · для нумерации предохранителей автомобиля откройте «Листы AutoLab»')}
+  cancel();fullOpened=on;win.classList.toggle('open',on)
+  if(on){liftPanel(win);refreshMap();constrain()}
  }
  win.querySelector('.x').onclick=()=>full(false)
  return {full,refreshMap}
 
  })()
- function bins(){
-  const items=[]
-  for(const id of looseSensors)items.push([sensors[id][0],()=>inspectUnit(id)])
-  for(const id of removed)items.push([partLabel(id),()=>{inlineBox();selectPart(id)}])
-  cylinders.forEach((c,i)=>{for(const key of ['plug','coil'])if(!c[key])items.push([(key==='plug'?'Свеча ':'Катушка ')+(i+1),()=>{enterEngine();cyl=i;task=key;renderEngine()}])})
-  const box=$('bins'),tag=items.map(x=>x[0]).join(',')
-  if(box._tag===tag)return
-  box._tag=tag;box.textContent=items.length?'':'Перетащите удалённые компоненты сюда.'
-  for(const [name,fn] of items){const el=document.createElement('button');el.className='titem';el.innerHTML='<div class="ic">'+(name.startsWith('Свеча')?'🕯':name.startsWith('Катушка')?'🔌':name.startsWith('F')?'🟧':name.startsWith('K')?'🔲':'⚙')+'</div><div class="nm"></div>';el.lastChild.textContent=name;el.onclick=()=>{$('shelf').classList.remove('expanded');fn()};box.append(el)}
-  if(items.length)$('shelf').hidden=false
- }
- function tray(){$('shelf').hidden=false;$('shelf').classList.toggle('expanded');bins()}
+ function bins(){window.shop?.bins()}
+ function tray(){$('shelf').hidden=false;$('shelf').classList.toggle('expanded');bins();layoutDevices()}
  $('shelfBtn').onclick=tray
  $('shelf').hidden=false
  function update(){
-  if(fullOpened)refreshMap();if(forced&&(Date.now()>=forceUntil||!ign||engine)){stopTest();draw()}
-  faultsNow();bins();paint()
+  if(fullOpened)refreshMap();if(expire())draw()
+  faultsNow();g1.log();bins();paint()
   if(!panels.scanTab.el.hidden){$('tabClock').textContent=new Date().toTimeString().slice(0,5);renderTab()}
  }
  setInterval(update,300)
  setInterval(()=>{
   if(panels.scopeDev.el.hidden||document.hidden)return
-  const {V}=model();data={r:speed(engine),U:busVoltage(),gas:actualGas(),enabled:ecuOn(),p:V[3]==null||V[4]==null?0:V[3]-V[4]}
+  data=electrical()
   drawScope()
  },66)
- return {open,tray,full,reset(){stopTest();codes.clear();frame=null;ident=false;screen='home'},invalidate(){},stopTest,update,go}
+ return {toast,open,tray,full,codes,connected,expire,deadline:()=>forceUntil,reset(){stopTest();diag.clear();codes.clear();memories.length=0;$('scMenu').style.display='none';frame=null;ident=false;screen='home'},invalidate(){},stopTest,update,go}
 })()
 
-</script></body></html>
+</script><link rel="stylesheet" href="workshop.css?v=090"><script src="workshop.js?v=090"></script><script src="power-panel.js?v=090"></script><script>desk.create();wiring.init();probes66.init()</script></body></html>

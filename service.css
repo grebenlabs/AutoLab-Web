@@ -1,0 +1,59 @@
+#desk{width:min(670px,96vw);max-height:91dvh;background:#142031;color:#eff6ff;border:1px solid #53697c;border-radius:16px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 16px 16px;font:14px/1.5 system-ui}
+#desk::backdrop{background:#040911b8}
+#desk header{display:flex;position:sticky;top:0;align-items:center;background:#142031;padding:11px 0;z-index:3;font-size:18px;border-bottom:1px solid #435265}
+#deskX{margin-left:auto;font-size:20px}
+#desk section{display:block;position:static;background:#203349;padding:10px;border:0;border-radius:10px;margin:10px 0}
+#desk :is(button,input,textarea,select){max-width:100%;margin:3px 1px;padding:8px;font-size:14px;border:1px solid #586f85;border-radius:7px;background:#283e55;color:white;touch-action:manipulation}
+#desk textarea{display:block;width:100%;min-height:60px;font-size:16px}
+#desk button.on,#desk button:active,#desk button:hover{background:#ffc05b;color:#131d2b}
+#desk [data-socket]{border:2px solid #d5ab73;background:#0a1322;border-radius:19px;min-width:40px}
+#desk output{display:block;font:600 16px monospace;color:#69efd1;white-space:pre-wrap;margin:8px 0}
+#desk small{color:#bfd1e2}
+#deskBody{overflow-wrap:anywhere}
+#sheet{min-width:0}
+#diagSvg [data-route]{cursor:pointer}
+#desk > header{display:flex;flex-wrap:nowrap;justify-content:space-between}
+#desk #deskX{min-width:40px;line-height:20px;min-height:40px;font-size:23px}
+#desk button,#desk select{white-space:normal;height:auto}
+#desk textarea{width:100%;resize:vertical}
+#desk summary{cursor:pointer;padding:9px;color:#ffca66}
+#desk select{max-width:98%}
+#scPins button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;touch-action:none}
+#scMetrics{height:42px}
+#scopeDev .meas{min-height:24px}
+#scopeDev .btnrow button{min-width:0}
+
+#desk output{height:auto;min-height:40px;padding:10px 12px;color:#7bf5ce;background:#0a1823;box-shadow:none;text-align:left;overflow-wrap:anywhere;line-height:1.45}
+#desk button:disabled{opacity:.52}
+#desk #probeStrip{background:#142031;padding-top:4px}
+#desk [data-tool].on{color:#152134;background:#ffbc53}
+#desk #pinValue{font-size:14px}
+
+#mDialog[open]{overflow:auto;align-items:safe center}
+#desk #probeStrip button{padding:7px}
+#desk #probeStrip{position:static}
+#desk #probeStrip [data-tool]{vertical-align:middle}
+
+#probeRig{position:fixed;inset:0;width:100%;height:100%;z-index:41001;min-width:0;pointer-events:none;overflow:hidden;user-select:none;touch-action:none}
+#probeRig g[id^=tip]{filter:drop-shadow(1.6px 3px 1.8px #0009)}
+#probeRig g.picked{filter:drop-shadow(4px 8px 4px #000a)}
+#probeRig .grabTip{pointer-events:all;touch-action:none;cursor:grab;outline:none}
+#probeRig .grabTip:focus-visible{stroke:#ffca59;stroke-width:2}
+#probeRig .picked .grabTip{cursor:grabbing}
+
+#desk [data-tool="V"],#desk [data-tool="COM"]{touch-action:none;cursor:grab}
+#desk [data-tool] svg{display:block;width:clamp(42px,12vw,62px);min-width:0;height:14px;pointer-events:none;margin:0 auto 2px}
+#desk #probeRig .grabTip{pointer-events:none}
+#desk [data-socket].redTip{border-color:#ff595c;box-shadow:0 0 0 1px #ff595c}
+#desk [data-socket].blackTip{border-color:#101821;box-shadow:0 0 0 2px #98abbf}
+#desk [data-socket].redTip.blackTip{border-color:#ff595c;box-shadow:0 0 0 2px #101821}
+@media (max-width:440px){#desk #probeStrip button[data-tool]{padding-inline:5px}}
+
+/* В каждой строке один диагноз. Подписи и выбор остаются рядом при повороте. */
+#desk .jobRow{border:1px solid #4d6881;border-radius:10px;padding:12px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));gap:10px;margin:12px 0}
+#desk .jobRow legend{color:#65dfbd;padding:0 6px;font-weight:bold}
+#desk .jobRow label{min-width:0;color:#ccdef0}
+#desk .jobRow select{width:100%;margin:4px 0 0;display:block}
+#desk #jobSeed{width:155px}
+#desk :is(#jobCheck,#jobSubmit){background:#56e0bc;color:#142031;font-weight:bold}
+#jobStatus{scroll-margin-bottom:12px}

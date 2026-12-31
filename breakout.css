@@ -1,0 +1,76 @@
+/* Матовая отливка, рёбра обода и отдельная латунная пружина в каждом гнезде. */
+#scene #aux-box.floater.aux{
+ width:438px;padding:63px 0 7px;border:0!important;background:none!important;
+ box-shadow:none!important;color:#e3e4dd;filter:drop-shadow(1px 8px 7px #0008);
+ font:600 13px Arial,sans-serif;letter-spacing:.03em;cursor:grab
+}
+#aux-box .xHarness{position:absolute;inset:0 0 auto;width:438px;max-width:100%;min-width:0;height:70px;pointer-events:none}
+#aux-box .xCase{
+ position:relative;border-radius:16px;padding:11px 12px;
+ background:linear-gradient(160deg,#494d4b 0%,#252928 43%,#191c1c 88%);
+ box-shadow:inset 1px 2px 2px #ffffff59,inset -2px -2px 3px #070907,0 4px #151716,0 7px 1px #080a09
+}
+#aux-box .xInset{
+ border-radius:10px;padding:7px 11px 9px;background:radial-gradient(ellipse at 28% -25%,#414745,#292d2c 48%,#202423 93%);
+ box-shadow:inset 1px 2px 4px #090b0b,inset -1px -1px #535a58,0 -1px 1px #090c0b,0 1px #515452
+}
+#aux-box .xBrand{display:flex;gap:11px;align-items:center;justify-content:center;padding:4px 0 10px;text-shadow:0 1px #000}
+#aux-box .xBrand b{border:1px solid #b1b3aa;border-radius:15px;font-size:9px;line-height:10px;padding:2px 9px;text-align:center;color:#c9cdc6}
+#aux-box .xBrand small{display:block;letter-spacing:.32em;font-size:8px;color:inherit}
+#aux-box .xBrand strong{font:bold 21px/1 Arial,sans-serif;letter-spacing:.09em;color:#e2e4de}
+#aux-box .xBrand em{font:600 12px monospace;color:#c3c7bc}
+#aux-box .xSockets{display:grid;grid-template-columns:repeat(8,1fr);gap:2px 0}
+#aux-box button{
+ appearance:none;background:none;border:0;box-shadow:none;padding:0;margin:0;min-width:0;min-height:0;
+ color:#e8e8e2;touch-action:none;cursor:pointer;line-height:1;outline-offset:2px
+}
+#aux-box .xPort{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;height:54px;border-radius:7px}
+#aux-box .xPort span{font:700 12px/1 monospace;letter-spacing:.04em;text-shadow:0 1px #080a09}
+#aux-box .xPort i{
+ display:grid;place-items:center;position:relative;width:28px;height:28px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle at 36% 17%,#fc8a7c 0%,#d4493d 15%,#b92627 43%,#91171b 67%,#5a0b0f 77%);
+ box-shadow:0 0 0 1.5px #131513,0 3px 3px 1px #000c,inset 1px 1px 1px #ffa59266,inset -1px -2px 1px #55090d
+}
+#aux-box .xPort i:before,#aux-box .xPort i:after{content:"";position:absolute;border-radius:50%}
+#aux-box .xPort i:before{
+ inset:5px;background:linear-gradient(160deg,#4e0609,#741319 40%,#e75b4a);
+ box-shadow:inset 0 2px 3px #240000,0 .8px #ef8e79
+}
+#aux-box .xPort i:after{
+ inset:7px;background:radial-gradient(ellipse at 50% 80%,#482c1b,#170e0e 49%,#080808 60%);
+ box-shadow:inset 0 -1px 1px #bc826080,inset 1px 2px 3px #090705
+}
+#aux-box .xPort:hover,#aux-box .xPort:focus-visible{background:#ffffff0b;color:#ffdc96}
+#aux-box .xPort:active i{transform:translateY(1px)}
+#aux-box .xPort[data-lead=blue] i{outline:3px solid #70bcff}
+#aux-box .xPort[data-lead=red] i{outline:3px solid #ff9986}
+#aux-box .xPort[data-lead=black] i{outline:3px solid #ced1d1}
+#aux-box .xIndex,#aux-box .xClose{
+ border-radius:50%;width:26px;height:26px;font:500 19px Arial,sans-serif;place-self:center;
+ color:#c7cdc9;background:#272c2a;box-shadow:0 1px #545755,inset 0 1px 3px #050606
+}
+#aux-box .xIndex{font:bold italic 17px Georgia,serif}
+#aux-box .xControls{display:grid;grid-template-columns:76px 1fr 76px;gap:6px;align-items:center;border-top:1px solid #111514;box-shadow:inset 0 1px #414543;padding-top:9px;margin-top:8px}
+#aux-box .xControls button{font:700 12px Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;height:30px;border-radius:5px;background:linear-gradient(#424745,#252827);box-shadow:inset 0 1px #757977,0 2px #0b0d0c,0 2px 2px 2px #090b0b}
+#aux-box [data-link]:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#151918;margin-right:6px;box-shadow:0 1px #515551}
+#aux-box [data-link][aria-pressed=true]:before{background:#92ddb0;box-shadow:0 0 5px #92ddb080}
+#aux-box [data-link]:disabled{opacity:.82;cursor:default}
+#aux-box .xControls output{
+ box-sizing:border-box;display:grid;place-items:center;margin:0;padding:2px;border:none;background:#181b1b;color:#dbdcd4;border-radius:4px;
+ box-shadow:inset 0 1px 3px #0b0d0c,0 1px #434644;font:600 12px/1.15 monospace;min-height:35px;overflow-wrap:anywhere
+}
+
+/* Компактный справочник доступен и без подключения переходника. */
+#desk #boxContacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr));gap:5px}
+#desk #boxContacts>*{padding:7px 8px;line-height:1.28;text-align:left;margin:0;border-radius:8px}
+#desk #boxContacts b,#desk #boxContacts small{display:block}
+#desk #boxContacts small{margin-top:3px;font-size:12px;color:inherit;opacity:.87}
+#desk #boxContacts span{background:#142031}
+/* Накладка не участвует в нажатиях и не перехватывает захват касания. */
+#boxLeads{position:fixed;inset:0;min-width:0;width:100%;height:100%;pointer-events:none;z-index:38990;fill:none;stroke-linecap:round}
+#boxLeads:empty{display:none}
+/* Выбор щупа остаётся рядом с нижними рядами длинной распиновки. */
+@media(min-height:520px){
+ #desk #probeStrip:has(+ #boxContacts){position:sticky;top:62px;z-index:2;padding:4px 0 6px;box-shadow:0 6px 6px #14203180}
+ #boxContacts button{scroll-margin-block:236px 12px}
+}
