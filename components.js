@@ -18,6 +18,7 @@ class ComponentStore {
   }
   for(const [id,p] of Object.entries(block)){
    if(p.amp)add(id,'Предохранитель '+p.amp+' А','FUSE'+p.amp,40,.01,['1','2'],'',false,p.amp)
+   else if(id==='K1')add(id,'Главное реле 87 / 87b','RELAY5',750,80,['85','86','30','87','87b'],'',false)
    else add(id,'Реле 12 В','RELAY',490,80,['85','86','30','87'],'',false)
   }
   // Значения для учебной модели при комнатной температуре. Для активных
@@ -34,15 +35,16 @@ class ComponentStore {
    if(id==='OIL')pins=['1','Корпус']
    if(id==='O2A')pins=['H+','H−','S+','S−']
    add(id,name,['ECT','RAD'].includes(id)?'NTC_COOLANT':id,cost,r,pins,
-    ['O2A','O2B','OIL','IAT'].includes(id)?'Резьба':'Фиксатор')
+    ['O2A','O2B','OIL','IAT'].includes(id)?'Резьба':['CKP','CMP','KS','MAF','MAP','TPS','APP'].includes(id)?'Болт':'Фиксатор')
   }
   for(let i=1;i<=4;i++){
-   add('COIL'+i,'Катушка','COIL',2700,.8,['15','1','31','S'],'Болт')
+   add('COIL'+i,'Катушка','COIL',2700,.8,['1','2','3','4'],'Болт')
    add('SPARK'+i,'Свеча','SPARK',560,5000,['Ввод','Электрод'],'Резьба',false)
    add('INJ'+i,'Форсунка','INJ',3200,12,['1','2'],'Скоба')
   }
   for(const [id,cost,r,lock] of [['EVAP',1600,25,'Скоба'],['EGR',6300,16,'Болты'],['PUMP',5900,2,'Кольцо']])
    add(id,drives[id][0],id,cost,r,id==='PUMP'?['M+','M−','L1','L2']:['1','2'],lock)
+  add('FAN','Вентилятор','FAN',5100,.31,['1','2'],'Болты')
   add('ECU','ЭБУ','ECU',25000,null,['30','15','31','85'],'Болты')
   for(const sign of ['−','+'])add(sign==='+'?'BATP':'BATN','Клемма '+sign,'CLAMP'+sign,450,.002,['Зажим','Ушко'],'Гайка',false)
   this.reset()
@@ -61,13 +63,13 @@ class ComponentStore {
   const uid='GL'+String(++this.serial).padStart(4,'0')
   const item={uid,type:slot.type,name:slot.name,origin:slot.id,location:slot.id,
    compatible:[...this.slots.values()].filter(s=>s.type===slot.type).map(s=>s.id),
-   electric:{ohms:slot.ohms,pins:[...slot.pins],amp:slot.amp,...(slot.type==="RELAY"?{pickup:8,release:4.5}:{})},
+   electric:{ohms:slot.ohms,pins:[...slot.pins],amp:slot.amp,...(slot.type.startsWith('RELAY')?{pickup:8,release:4.5}:{})},
    mechanical:slot.fastener?'закреплена':'установлена',faultHistory:[],price:slot.price,isNew:fresh,history:[],
    replaces:fresh?slot.vacancy:null}
   const log=(code,active)=>item.faultHistory.push({code,active,at:Date.now(),step:++this.stamp,seat:item.location})
   item.faults=new RecordedFaults(log)
   // Механические и сигнальные отказы также принадлежат экземпляру.
-  for(const key of ['worn','clog','leak','sensorFault']){
+  for(const key of ['jam','worn','clog','leak','sensorFault']){
    let value
    Object.defineProperty(item,key,{enumerable:true,get:()=>value,set:next=>{
     if(value===next)return
@@ -76,7 +78,7 @@ class ComponentStore {
     if(value)log(key==='sensorFault'?value:key,true)
    }})
   }
-  Object.defineProperty(item,'damaged',{get:()=>!!(item.faults.size||item.sensorFault||item.worn||item.leak||item.clog)})
+  Object.defineProperty(item,'damaged',{get:()=>!!(item.faults.size||item.sensorFault||item.jam||item.worn||item.leak||item.clog)})
   this.items.set(uid,item)
   this.record(item,fresh?'Установлена новая':'Заводская установка',slot.id)
   return item
@@ -101,7 +103,7 @@ class ComponentStore {
   return this.faultSet(k)?.delete(k)
  }
  get size(){return this.wiring.size+[...this.slots.values()].filter(s=>s.part?.faults.size).length}
- defect(id){return id.startsWith('F')?0:id.startsWith('K')&&id!=='KS'?1:id==='PUMP'?6:'open'}
+ defect(id){return /^F\d+$/.test(id)?0:id.startsWith('K')&&id!=='KS'?1:id==='PUMP'?6:'open'}
  toggleFault(id){
   const p=this.at(id)
   if(!p)return 'Пустое место'
@@ -190,8 +192,9 @@ class ComponentStore {
   }
   if(ohms===null)return null
   const pair=(x,y)=>(a===x&&b===y)||(a===y&&b===x)
-  if(item.type==='RELAY'){
-   if(pair('30','87'))return item.benchHeld||item.faults.has('weld')?relayContact(item):Infinity
+  if(item.type.startsWith('RELAY')){
+   for(const terminal of ['87','87b'])if(pair('30',terminal))
+    return relayClosed(item,item.benchHeld||item.faults.has('weld'),terminal)?relayContact(item,terminal):Infinity
    if(pair('85','86'))return item.faults.has(1)?Infinity:ohms
   }
   if(!pair(pins[0],pins[1]))return null

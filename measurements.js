@@ -3,6 +3,7 @@
 const measurements={
  rows:[],
  capture(m){
+  if(window.benchLab?.active)return {...m,validForDiagnosis:false,pair:'Электротехнический стенд'}
   const at=k=>names[$(k).selectedIndex]
   const mode=['OFF','AC','DC','Ω','Прозвонка','Диод','мА','10 А','OFF','mV','Hz','Duty'][mm.k]
   const nodes=[probes66.node(0),probes66.node(1)]
@@ -17,6 +18,7 @@ const measurements={
   return row
  },
  save(){
+  if(window.benchLab?.active)return
   const m=measure66()
   const reading=mm.freeze&&!['LIVE','FUSE','LEAd'].includes(m.val)?mm.freeze:this.capture(m)
   if(!reading.val)return

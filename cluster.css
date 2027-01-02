@@ -252,3 +252,14 @@ body #shelf{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
 #car #scene #carWinSvg [data-node]:not([data-map-pin]) circle:last-of-type{fill:#e2e8ee}
 /* До первого отсчёта и в HOLD дисплей не должен менять высоту прибора. */
 #scopeDev .meas{min-height:1.25em}
+
+/* Открытая колодка не перекрывается кнопкой бокового меню. */
+@media(min-width:950px){
+ #car #scene #box #wiring{left:max(46px,calc(env(safe-area-inset-left) + 46px));width:min(18%,220px)}
+}
+
+/* На экранах без hover скрытая ручка раньше пропускала касание на циферблат. */
+@media(hover:none),(pointer:coarse){
+ #car #scene #dash:not(:hover):not(:focus-within) .grip{pointer-events:auto;opacity:1}
+ #car #scene #dash .grip button{height:28px;min-width:28px}
+}

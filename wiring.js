@@ -54,7 +54,7 @@ const wiring={
  ['Генератор и зарядка',/^(altCable|altEarth|ALT|DIODE|BAT|w_bat|w_g1b)/],
  ['Топливная система',/^(w_b5|F5|K2|w_p|w_8|PUMP|LEVEL|X\.LEVEL)/],
  ['Форсунки',/^(F3|w_b3$|INJ|TI|w_i)/],
- ['Зажигание',/^(F4|w_b4$|COIL|TC|w_c)/],
+ ['Зажигание',/^(F4|w_b4$|COIL|Gate|TC|w_c)/],
  ['ДПКВ и ДПРВ',/^(X\.)?(CKP|CMP)/],
  ['Температура',/^(X\.)?(ECT|RAD|IAT)/],
  ['Измерение воздуха',/^(X\.)?(MAP|MAF)/],

@@ -50,8 +50,9 @@ const kit={
  // Ноль вольт и плавающий контакт различаются на обоих приборах.
  node(id){return id.startsWith('@')?+id.slice(1):this.aliases[id]},
  scope(s,id,t){
+  if(window.benchLab?.active)return labDevices.signal(this.node(id))
   const n=this.node(id)
-  if(s.V[n]==null||s.V[this.gnd]==null)return null
+  if(this.gnd==null||s.V[n]==null||s.V[this.gnd]==null)return null
   return this.wave(s,n,t)-this.wave(s,this.gnd,t)
  },
  live(s,a,b){
@@ -92,7 +93,12 @@ const kit={
  labels(){
   for(const k of ['ch1','ch2','gnd']){
    const v=this.sc[k]||'@'+this.gnd
-   $('pin'+k).textContent=(k===this.select?'● ':'')+(v.startsWith('@')?names[+v.slice(1)]:v)
+   const b=$('pin'+k),label=window.benchLab?.active?labDevices.label(this.node(v)):v.startsWith('@')?names[+v.slice(1)]:v
+   b.dataset.channel=k.toUpperCase()
+   b.textContent=label||(k==='gnd'?'Нет опоры':'Свободен')
+   b.title=k.toUpperCase()+' · '+b.textContent
+   b.setAttribute('aria-pressed',String(this.select===k))
+   scopeRig.queue()
   }
  },
  init(sc){
@@ -112,39 +118,6 @@ const kit={
    for(const key of [k+i+'-','E'+k+i,'J.E'+k+i])this.sources[p[key]]={name,edge:'T'+k+i}
   }
   this.labels()
-  for(const k of ['ch1','ch2','gnd']){
-   const b=$('pin'+k)
-   b.onpointerdown=e=>{
-    e.stopPropagation()
-    b.setPointerCapture(e.pointerId)
-    const ghost=$('probe66')
-    const events=new AbortController()
-    const stop=()=>{
-     events.abort()
-     ghost.hidden=true
-     b.onpointermove=b.onpointerup=b.onpointercancel=b.onlostpointercapture=null
-     if(b.hasPointerCapture(e.pointerId))b.releasePointerCapture(e.pointerId)
-    }
-    for(const ev of ['cancelgestures','visibilitychange'])document.addEventListener(ev,stop,{signal:events.signal})
-    $('scopeDev').closest('.floater').addEventListener('panelhide',stop,{signal:events.signal})
-    b.onpointermove=p=>{
-     if(p.pointerId!==e.pointerId)return
-     ghost.hidden=false;ghost.style.cssText='left:'+p.clientX+'px;top:'+p.clientY+'px;background:'+b.style.background
-    }
-    b.onpointercancel=b.onlostpointercapture=stop
-    b.onpointerup=p=>{
-     if(p.pointerId!==e.pointerId)return
-     stop()
-     const t=document.elementFromPoint(p.clientX,p.clientY)?.closest('[data-map-pin],[data-pin],.point,[data-seat]')
-     this.select=this.select===k?'':k
-     if(t){
-      const n=t.dataset.seat?socketAt(t.dataset.seat,p.clientX,p.clientY):Number(t.dataset.mapPin??t.dataset.pin??t.id.slice(2))
-      if(n!=null){this.select=k;pick(n)}
-     }
-     this.labels()
-    }
-   }
-  }
  },
  options(){
   desk.show('Осциллограф · каналы и курсоры',[0,1].map(i=>`<section>CH${i+1} <button onclick="kit.sc.c${i+1}=!kit.sc.c${i+1};kit.options()">${this.sc['c'+(i+1)]?'ON':'OFF'}</button> <button onclick="kit.ac[${i}]=!kit.ac[${i}];kit.options()">${this.ac[i]?'AC':'DC'}</button> Ноль <input type="range" min="-5" max="3" step=".25" value="${this.zero[i]}" oninput="kit.zero[${i}]=+this.value"></section>`).join('')+

@@ -124,7 +124,7 @@ const order={
   fail((clear?lab.codes.size:[...lab.codes.values()].some(t=>!t.endsWith('сохранённая'))),'Проверьте память DTC')
   const k=kit.load
   fail(this.assisted()||[0,1].some(j=>!probes66.loose(probes66.node(j)))||
-   kit.gnd!==5||[kit.sc.ch1,kit.sc.ch2].some(x=>x.startsWith('@'))||inputs.mode!=='direct'||!$('meter').hidden||['scanTab','scopeDev'].some(id=>!$(id).closest('.floater').hidden)||k.lamp||k.jumper||k.gauge||k.boost||diag.cable||mm.k===6||mm.k===7,'Уберите приборы, отсоедините OBD и переключите M66 из режима тока')
+   kit.gnd!=null&&kit.gnd!==5||[kit.sc.ch1,kit.sc.ch2].some(x=>x.startsWith('@')&&x!=='@-1')||inputs.mode!=='direct'||!$('meter').hidden||['scanTab','scopeDev'].some(id=>!$(id).closest('.floater').hidden)||k.lamp||k.jumper||k.gauge||k.boost||diag.cable||mm.k===6||mm.k===7,'Уберите приборы, отсоедините OBD и переключите M66 из режима тока')
   fail(!workForm.complete(),'Сверьте диагноз, метод, записи проверки и выполненные работы')
   const c=this.control
   fail(!c||!c.unassisted||c.stamp!==stock.stamp||c.count!==this.bill.length||

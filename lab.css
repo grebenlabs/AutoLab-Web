@@ -1,0 +1,79 @@
+/* Самостоятельная сцена внутри автомобиля. Родные корпуса приборов остаются
+   в системе координат #scene. У невидимых инструментов нет областей захвата. */
+body.labOn #picker,body.labOn #shelf,body.labOn #minis,body.labOn #scene>:not(#electricLab,#meter,.floater:has(#scopeDev)){display:none!important}
+body.labPanel #meter,body.labPanel .floater:has(#scopeDev),body.labPanel #probeRig,body.labPanel #scopeLeads{visibility:hidden!important}
+#electricLab{
+ --lab-ink:#f0f5ff;--lab-gold:#ffc45c;--lab-edge:#30465e;--lab-deck:#122136;
+ position:absolute;inset:0;z-index:78;display:flex;flex-direction:column;overflow:hidden;
+ background:#0b182b;color:var(--lab-ink);font:14px/1.4 system-ui,sans-serif;letter-spacing:0;
+ touch-action:manipulation;user-select:none;-webkit-user-select:none;text-align:left
+}
+#electricLab[hidden],#electricLab [hidden]{display:none!important}
+#electricLab *{box-sizing:border-box}
+#electricLab .lbBar{display:flex;align-items:center;gap:6px;min-height:52px;background:var(--lab-deck);padding:6px 10px;overflow-x:auto;scrollbar-width:none;flex-shrink:0;touch-action:pan-x}
+#electricLab button,#electricLab input,#electricLab select{
+ display:inline-flex;justify-content:center;align-items:center;margin:0;padding:7px 11px;min-height:38px;min-width:36px;
+ height:auto;width:auto;border:1px solid var(--lab-edge);border-radius:9px;box-shadow:none;white-space:nowrap;
+ color:var(--lab-ink);background:#1b3048;font:600 13px/1.25 system-ui,sans-serif;touch-action:manipulation
+}
+#electricLab button{cursor:pointer;flex:none}
+#electricLab button:active,#electricLab button:hover{border-color:#ffbe54}
+#electricLab button:disabled{opacity:.36}
+#electricLab button.hot{background:var(--lab-gold);color:#09192b;border-color:#ffca67}
+#electricLab button[aria-pressed=true]{background:#163f43;color:#6cffe1;border-color:#3cf4c5}
+#electricLab #lbPower{font-size:14px}
+#electricLab #lbSwatch{width:18px;height:18px;box-shadow:0 0 0 2px #f2f6ff66;border-radius:50%}
+#electricLab .lbLogo{padding:0 12px;font-size:18px;letter-spacing:-.6px}
+#electricLab .lbLogo span,#electricLab h3{color:var(--lab-gold)}
+#electricLab .lbLogo small{display:block;font-size:10px;font-weight:500;color:#abc1d9;white-space:nowrap;letter-spacing:0}
+#lbSheet{flex:1;display:block;width:100%;min-height:0;touch-action:none;cursor:grab}
+#lbSheet:active{cursor:grabbing}
+#lbSheet [data-port]{cursor:crosshair}
+#lbSheet [data-item]{cursor:pointer}
+#electricLab #lbStatus{flex:1;text-align:center;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:13px;min-width:0;color:#bed2eb}
+#electricLab #lbPanel{
+ position:absolute;top:60px;bottom:60px;right:10px;width:min(390px,calc(100% - 20px));
+ background:#132339fa;box-shadow:0 14px 42px #0007;border:1px solid #40546b;border-radius:15px;
+ padding:0 13px 14px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y
+}
+#electricLab #lbPanel.wide{width:min(730px,calc(100% - 20px))}
+#lbPanel .lbTitle{position:sticky;z-index:2;top:0;display:flex;align-items:center;gap:8px;padding:10px 0;background:#132339}
+#lbPanel .lbTitle b{font-size:17px;flex:1}
+#lbPanel .lbRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#lbPanel .lbRows button,#lbPanel button.lbLine{white-space:normal;overflow-wrap:anywhere;padding:9px 5px}
+#lbPanel button.lbLine{display:flex;width:100%;justify-content:flex-start;text-align:left;margin:5px auto;padding:12px}
+#lbPanel .lbCards{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+#lbPanel .lbCards button{display:flex;flex-direction:column;gap:5px;font-weight:500;justify-content:flex-start;min-height:110px}
+#lbPanel .lbCards svg{width:100px;height:62px}
+#lbPanel p{font-size:14px;line-height:1.5;margin:10px 0;color:#c6d9ee}
+#lbPanel h3{margin:15px 0 8px;font-size:13px;letter-spacing:.3px}
+#lbPanel label{display:flex;align-items:center;gap:6px;justify-content:space-between;margin:9px 0;color:#d3e4f9;font-size:14px}
+#lbPanel label input,#lbPanel label select{max-width:58%;font-size:16px;user-select:auto}
+#lbPanel label input[type=checkbox]{min-height:23px;min-width:23px;accent-color:#ffc45c}
+#lbPanel .lbWarn{color:#ff9d93}
+#lbPanel .lbRead{color:#79fbd7;font-size:15px;font-variant-numeric:tabular-nums}
+#lbToast{position:absolute;bottom:63px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;padding:10px 14px;color:#fff;background:#253e58;border:1px solid #547392;border-radius:10px;pointer-events:none}
+@media(max-width:850px){
+ #electricLab .lbBar{gap:4px;padding:4px;min-height:46px}
+ #electricLab .lbLogo,#electricLab .lbLong{display:none}
+ #electricLab .lbBar button,#electricLab .lbBar select{font-size:12px;min-width:28px;padding:7px}
+ #electricLab #lbPanel{top:49px;bottom:49px;right:4px;width:calc(100% - 8px)}
+ #electricLab #lbStatus{position:absolute;top:49px;left:6px;max-width:94%;pointer-events:none;background:#101e31cc;padding:3px 6px;border-radius:4px}
+ #electricLab .lbBar{justify-content:space-between}
+}
+@media(max-width:549px){#lbPanel .lbCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){#electricLab .lbBar button,#electricLab .lbBar select{padding:6px 5px}}
+@media(max-width:380px){#electricLab .lbBar{gap:2px}#electricLab .lbBar button{padding:5px 4px}}
+
+#electricLab .lbBar{padding-inline-start:max(5px,env(safe-area-inset-left));padding-inline-end:max(5px,env(safe-area-inset-right))}
+#electricLab .lbBar:first-child{padding-top:max(4px,env(safe-area-inset-top))}
+#electricLab #lbSheet+.lbBar{padding-bottom:max(4px,env(safe-area-inset-bottom))}
+#electricLab .lbBar button{gap:4px}
+#electricLab .lbBar:first-child button:first-child{font-size:16px}
+#electricLab #lbPower{gap:5px}
+
+body.labOn #handTools,body.labOn #repairDock,body.labOn #handHint{display:none!important}
+
+/* Исключаем минимальную ширину старого чертежа на телефоне. */
+#electricLab svg{min-width:0}
+#lbSheet [data-port]:hover circle:first-child{stroke:#58ffcb;stroke-width:3}

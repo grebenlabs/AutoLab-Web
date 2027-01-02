@@ -2,11 +2,12 @@
 // хранится только в pos/neg, поэтому сдвиг схемы не меняет ветвь измерения.
 const probes66={
  keys:['pos','neg'],motion:null,free:['TIP.R','TIP.B'],pose:[],pending:false,
- node(j){return $(this.keys[j]).selectedIndex},
- loose(n){return n===network.pin['TIP.R']||n===network.pin['TIP.B']},
+ node(j){if(window.benchLab?.active)return labDevices.ports[j];return $(this.keys[j]).selectedIndex},
+ loose(n){if(window.benchLab?.active)return n<0;return n===network.pin['TIP.R']||n===network.pin['TIP.B']},
  joined(){return this.loose(this.node(0))&&this.node(0)===this.node(1)},
- rest(j){$(this.keys[j]).selectedIndex=network.pin[this.free[j]]},
+ rest(j){if(window.benchLab?.active){labDevices.ports[j]=-1-j;labDevices.pending=false;return} $(this.keys[j]).selectedIndex=network.pin[this.free[j]]},
  both(together){
+  if(window.benchLab?.active){this.rest(0);this.rest(1);draw();return}
   window.shop?.clearPins()
   this.rest(0);this.rest(1)
   if(together)$('neg').selectedIndex=this.node(0)
@@ -17,7 +18,7 @@ const probes66={
   this.rest(j)
  },
  art(j){
-  const c=j?['#06070a','#232832','#555b64','#191e26','#090c10']:['#60060f','#b40b19','#ff6563','#ed1d29','#850511']
+  const c=j===3?['#071d50','#114998','#7cceff','#177ae2','#083c76']:j===1||j===4?['#06070a','#232832','#555b64','#191e26','#090c10']:['#60060f','#b40b19','#ff6563','#ed1d29','#850511']
   const grad=(id,list)=>`<linearGradient id="${id}">${list.map((v,i)=>`<stop offset="${i/(list.length-1)}" stop-color="${v}"/>`).join('')}</linearGradient>`
   const body='url(#rubber'+j+')'
   const ridges=Array.from({length:16},(_,i)=>`<path d="M-6.1 ${54+4*i}q6 1.8 12.2 0" fill="none" stroke="#000" opacity=".34" stroke-width="1.6"/><path d="M-5.8 ${55+4*i}q6 1.5 11.6 0" stroke="#fff" opacity=".22" fill="none"/>`).join('')
@@ -44,7 +45,12 @@ const probes66={
   const rig=document.createElementNS('http://www.w3.org/2000/svg','svg')
   rig.id='probeRig'
   rig.innerHTML=this.art(1)+this.art(0)+'<circle id="tipSnap" fill="none" stroke="#ffca59" stroke-width="2.5" r="13" visibility="hidden"/>'
-  document.body.append(rig)
+  const lens=document.createElement('div'),release=document.createElement('button')
+  lens.id='contactLens';release.id='unclip';lens.hidden=release.hidden=true
+  document.body.append(rig,lens,release)
+  for(const name of ['resize','blur','orientationchange','pagehide'])window.addEventListener(name,()=>this.dismiss())
+  document.addEventListener('pointerdown',e=>{if(!release.contains(e.target))this.dismiss()},true)
+  document.addEventListener('visibilitychange',()=>{this.dismiss();this.cancel()})
   // Оба провода должны проходить под рукоятками.
   rig.insertBefore($('lead0'),$('tip1'))
   for(const el of rig.querySelectorAll('.grabTip')){
@@ -97,12 +103,14 @@ const probes66={
   }
  },
  queue(){
+  scopeRig.queue()
   if(this.pending||!$('probeRig'))return
   this.pending=true;requestAnimationFrame(()=>{this.pending=false;this.render()})
  },
  // Колодки, точки обеих схем, контакты монтажного блока и лотка.
  // Возвращаем центр площадки только при доступности с текущей стороны.
  targets(){
+  if(window.benchLab?.active)return labDevices.targets()
   const result=[]
   const add=(el,n,u=.5,v=.5,bench='')=>{
    if(!el||(!bench&&(!Number.isInteger(n)||blockedPin(n))))return
@@ -110,7 +118,7 @@ const probes66={
    if(!r.width||!r.height)return
    const x=r.left+u*r.width,y=r.top+v*r.height
    if(x<0||y<0||x>innerWidth||y>innerHeight)return
-   const top=document.elementsFromPoint(x,y).find(o=>!o.closest('#probeRig'))
+   const top=document.elementsFromPoint(x,y).find(o=>!o.closest('#probeRig,#scopeLeads'))
    if(!top||!el.contains(top)&&!el.parentElement?.matches('[data-pin],[data-map-pin]'))return
    if(el.parentElement?.matches('[data-pin],[data-map-pin]')&&!el.parentElement.contains(top))return
    result.push({x,y,n,bench})
@@ -119,6 +127,7 @@ const probes66={
    for(const el of $('desk').querySelectorAll('[data-socket]'))add(el,+el.dataset.socket)
    return result
   }
+  for(const el of document.querySelectorAll('[data-backpin]'))add(el,+el.dataset.backpin)
   for(const el of document.querySelectorAll('[data-testpin]'))add(el,null,.5,.5,el.dataset.testpin)
   for(const el of document.querySelectorAll('#aux-box:not([hidden]) .xPort'))add(el.querySelector('i'),+el.dataset.pin)
   for(const el of document.querySelectorAll('#carWin.open [data-map-pin],#diagSvg [data-pin]')){
@@ -126,7 +135,7 @@ const probes66={
   }
   if(inline)for(const id of ids){
    const ps=fusePins[id]||relayPins[id]
-   ps.forEach((n,i)=>add($('cell'+id),n,...(fusePins[id]?[[.154,.5],[.846,.5]]:socketPoints)[i]))
+   ps.forEach((n,i)=>add($('cell'+id),n,...(fusePins[id]?[[.154,.5],[.846,.5]]:socketLayout(id))[i]))
   }
   for(const el of document.querySelectorAll('#scene .point:not([hidden])'))add(el,+el.id.slice(2))
   return result
@@ -172,12 +181,12 @@ const probes66={
   const root=$('probeRig')
   const m=$('meterView').getBoundingClientRect()
   const dialog=this.motion?.dialog&&this.motion.active
-  const show=dialog||m.width>0&&!$('meter').hidden&&$('rack').hidden&&!$('car').hidden&&!servicing()&&$('meter').parentNode===$('scene')
+  const show=dialog||m.width>0&&!$('meter').hidden&&$('rack').hidden&&!$('car').hidden&&(!servicing()||window.benchLab?.active)&&$('meter').parentNode===$('scene')
   root.style.display=show?'block':'none'
-  if(!show)return
+  if(!show){this.dismiss();return}
   const size=dialog?.64:Math.max(.68,Math.min(1.34,m.width/218,innerHeight/460))
   const list=this.targets(),drag=this.motion
-  const bench=window.shop?.bench()!==undefined
+  const bench=!window.benchLab?.active&&window.shop?.bench()!==undefined
   const attached=[0,1].map(j=>{
    const pin=bench?document.querySelector('#partInfo .'+(j?'coldPin':'hotPin'))?.dataset.testpin:null
    return list.find(t=>bench?pin&&t.bench===pin:t.n===this.node(j))
@@ -219,8 +228,65 @@ const probes66={
   snap.setAttribute('visibility',drag?.snap?'visible':'hidden')
   if(drag?.snap){snap.setAttribute('cx',drag.x);snap.setAttribute('cy',drag.y)}
  },
+ dismiss(){if($('unclip'))$('unclip').hidden=true},
+ // Палец выбирает рукоятку. Разрыв возможен только отдельной командой.
+ selectTip(j){
+  if(window.benchLab?.active)labDevices.pending=true
+  probe=j;kit.select='';kit.labels();this.queue()
+  const p=this.pose[j],b=$('unclip')
+  if(!p)return
+  b.textContent=(j?'COM':'V')+' · Отсоединить'
+  // WebKit может направить совместимый click кнопке, появившейся под пальцем.
+  let pressed=false
+  b.onpointerdown=()=>pressed=true
+  b.onpointercancel=()=>pressed=false
+  b.onclick=e=>{if(e.detail&&!pressed)return;this.release(j);window.shop?.liftPin(j);this.dismiss();draw();this.queue()}
+  this.place(b,p.x,p.y)
+  // Кнопка не должна перекрывать рукоятку при повторном переносе.
+  const grip=$('tip'+j).querySelector('.grabTip').getBoundingClientRect(),r=b.getBoundingClientRect()
+  if(r.bottom>grip.top&&r.top<grip.bottom&&r.left<grip.right&&r.right>grip.left){
+   b.style.left=(grip.left>innerWidth-grip.right?Math.max(3,grip.left-r.width-9):Math.min(innerWidth-r.width-3,grip.right+9))+'px'
+  }
+ },
+ place(el,x,y){
+  el.hidden=false
+  el.style.left=Math.max(4,Math.min(innerWidth-el.offsetWidth-4,x-el.offsetWidth/2))+'px'
+  el.style.top=(y>el.offsetHeight+55?y-el.offsetHeight-42:Math.min(innerHeight-el.offsetHeight-6,y+45))+'px'
+ },
+ // Координаты центров уже включают масштаб автомобиля или чертежа.
+ // В плотном ряду не допускаем пересечения областей притяжения.
+ nearest(v,x,y,dialog=false,list=this.targets()){
+  const socket=dialog?document.elementFromPoint(x,y)?.closest('[data-socket]')?.dataset.socket:null
+  const touch=v.pointerType==='touch',radius=touch?28:18
+  let nearest=null,best=Infinity
+  for(const t of list){
+   const d=socket===String(t.n)?0:Math.min(Math.hypot(x-t.x,y-t.y),Math.hypot(v.clientX-t.x,v.clientY-t.y)+1)
+   if(d<best){nearest=t;best=d}
+  }
+  const lens=$('contactLens')
+  if(!nearest||best>radius){lens.hidden=true;return null}
+  const pin=nearest
+  const others=list.filter(t=>t!==pin&&(t.n!==pin.n||t.bench!==pin.bench))
+  const spacing=Math.min(Infinity,...others.map(t=>Math.hypot(pin.x-t.x,pin.y-t.y)))
+  if(best>Math.max(4,.47*spacing)){lens.hidden=true;return null}
+  const host=dialog?$('desk'):document.body
+  if(lens.parentNode!==host)host.append(lens)
+  lens.replaceChildren()
+  const pad=document.createElement('div')
+  pad.className='lensField'
+  for(const t of [pin,...others]){
+   const dx=2.2*(t.x-pin.x),dy=2.2*(t.y-pin.y)
+   if(Math.hypot(dx,dy)>43)continue
+   const dot=document.createElement('i')
+   dot.style.transform='translate('+dx+'px,'+dy+'px)'
+   pad.append(dot)
+  }
+  lens.append(pad,pin.label||pin.bench||names[pin.n])
+  this.place(lens,pin.x,pin.y)
+  return pin
+ },
  begin(e,el,j,fromPort=false,onMove=null){
-  if(this.motion||e.button!==0)return
+  if(this.motion||scopeRig.drag||e.button!==0)return
   if(!fromPort)e.preventDefault()
   e.stopPropagation()
   const p=this.pose[j]||{x:e.clientX,y:e.clientY,angle:j?35:-35}
@@ -233,20 +299,11 @@ const probes66={
    if(v.pointerId!==a.id)return
    if(!a.active){
     if(Math.hypot(v.clientX-startX,v.clientY-startY)<4)return
-    a.active=true;onMove?.();this.release(j);probe=j;kit.select=''
-    window.shop?.liftPin(j);draw()
+    a.active=true;onMove?.();probe=j;kit.select=''
    }
    const x=v.clientX+offX,y=v.clientY+offY
    const radius=v.pointerType==='touch'?29:18
-   let nearest=null,best=Infinity
-   const socket=dialog?document.elementFromPoint(x,y)?.closest('[data-socket]')?.dataset.socket:null
-   for(const t of this.targets()){
-    const center=Math.hypot(x-t.x,y-t.y)
-    // Палец может попадать на край широкой кнопки колодки.
-    const d=socket===String(t.n)?0:
-     Math.min(center,Math.hypot(v.clientX-t.x,v.clientY-t.y)+2)
-    if(d<radius&&d<best){nearest=t;best=d}
-   }
+   let nearest=this.nearest(v,x,y,dialog)
    const other=this.pose[1-j]
    if(!dialog&&!nearest&&other&&window.shop?.bench()===undefined&&this.loose(this.node(1-j))&&Math.min(Math.hypot(other.x-x,other.y-y),Math.hypot(other.x-v.clientX,other.y-v.clientY))<radius)
     nearest={x:other.x,y:other.y,join:true}
@@ -259,10 +316,11 @@ const probes66={
    if(a.active)el.onpointermove(v)
    const target=a.snap
    this.cancel()
-   if(!a.active){if(!fromPort){probe=j;kit.select='';this.release(j);window.shop?.liftPin(j);draw()}return}
+   if(!a.active){if(!fromPort)this.selectTip(j);return}
    if(target?.join)this.both(true)
    else if(target?.bench)shop.contact(target.bench,j)
    else if(target)pinSelect(j,target.n)
+   else if(this.joined())this.both(false)
    else draw()
    if(dialog)desk.readPins()
   }
@@ -271,7 +329,7 @@ const probes66={
  cancel(){
   const a=this.motion
   if(!a)return
-  this.motion=null
+  this.motion=null;$('contactLens').hidden=true
   if(a.dialog&&$('probeRig').parentNode===$('desk'))document.body.append($('probeRig'))
   a.el.onpointermove=a.el.onpointerup=a.el.onpointercancel=a.el.onlostpointercapture=null
   if(a.el.hasPointerCapture(a.id))a.el.releasePointerCapture(a.id)

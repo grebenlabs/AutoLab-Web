@@ -32,11 +32,11 @@ const traces={
    const single=this.single
    this.clear();this.single=single;this.key=key;this.names=channels
   }
-  const end=network.time+dt,ti=sc.trigCh-1
-  if(this.next==null||this.next<network.time-1/this.rate)this.next=network.time
+  const start=s.bench?s.time:network.time,end=start+dt,ti=sc.trigCh-1
+  if(this.next==null||this.next<start-1/this.rate)this.next=start
   for(;this.next<end-1e-10;this.next+=1/this.rate){
    const t=this.next,j=this.total%this.capacity
-   this.times[j]=t;this.angle[j]=machine.degrees+(t-network.time)*s.rpm*6
+   this.times[j]=t;this.angle[j]=s.bench?0:machine.degrees+(t-start)*s.rpm*6
    for(let i=0;i<2;i++){
     const v=kit.scope(s,channels[i],t)
     this.raw[i][j]=v==null?NaN:v
@@ -124,7 +124,7 @@ const traces={
   const stats=frame.map(a=>this.analyze(a))
   for(let i=0;i<2;i++){
    const enabled=i?sc.c2:sc.c1,a=frame[i],m=stats[i],v=a[Math.floor(n/2)]
-   $(i?'scRead2':'scRead').textContent=!enabled?'OFF':Number.isFinite(v)?v.toFixed(2)+' V '+(kit.ac[i]?'AC':'DC'):'—'
+   $(i?'scRead2':'scRead').textContent=!enabled?'OFF':kit.sc.run&&(kit.gnd==null||(window.benchLab?.active?labDevices.signal(kit.gnd):electrical().V[kit.gnd])==null)?'Нет GND':Number.isFinite(v)?v.toFixed(2)+' V '+(kit.ac[i]?'AC':'DC'):'—'
    $(i?'scMeas2':'scMeas1').textContent=!enabled?'':m?m.lo.toFixed(2)+'…'+m.hi.toFixed(2)+' В':'Нет опоры'
    if(!enabled)continue
    if(this.overlay&&this.ref){

@@ -48,7 +48,7 @@ const g1={
    ...machine.misses.map((v,i)=>['Пропуски '+(i+1),String(v)]),
    ['Команда вентилятора',yes(s.next.cooling||commands.has('K3'))],['Команда насоса',yes(fuel.request())],
    ['Зарядка по напряжению',yes(engine===2&&u>13)],['Коррекция',mix.closed?'замкнутый контур':'открытый контур'],
-   ['Опорная линия',fmt(s.ref,'В',2)],...(s.substitutes||[])
+   ['Опорная линия',fmt(s.ref,'В',2)],['Выход радиатора G83',sensor('RAD','°C')],...(s.substitutes||[])
   ]
  },
  // Один цикл регистрации начинается при очередном включении зажигания.
@@ -129,7 +129,7 @@ const g1={
   const [name,,edge,min]=this.tests[k],s=electrical()
   const ok=s.edges[edge].i>min&&(k!=='lights'||s.edges.RIGHT.i>min)
   const pause=k==='lights'&&s.flashOff
-  return [['Команда',name+' · вкл'],['Ответ цепи',pause?'пауза':ok?'нагрузка включена':'нет тока нагрузки']]
+  return [['Команда',name+' · вкл'],['Ответ цепи',pause?'пауза':k==='fan'&&s.fan>29?'перегрузка':ok?'нагрузка включена':'нет тока нагрузки']]
  },
  report(codes){
   const report=['AutoLab • GREBEN SCAN G1',...[...this.identity(),...this.rows(codes),...this.live(),...this.freeze(),...this.history].map(r=>r.join('   ')),'История измерений',this.live().map(r=>r[0]).join(';'),...diag.logs.map(row=>row.map(v=>Number.isFinite(v)?v:'').join(';'))]

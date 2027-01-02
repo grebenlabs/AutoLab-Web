@@ -76,7 +76,7 @@ const machine={
  },
  options:{heavy:'Повышенное сопротивление вращению',starter:'Изношенный стартер'},
  fuelButtons(){
-  return [['PUMP','worn','Износ насоса'],...[1,2,3,4].flatMap(n=>[['INJ'+n,'leak','Течь №'+n],['INJ'+n,'clog','Засор №'+n]])].map(([id,f,label])=>{
+  return [['FAN','jam','Клин вентилятора'],['FAN','worn','Износ вентилятора'],['PUMP','worn','Износ насоса'],...[1,2,3,4].flatMap(n=>[['INJ'+n,'leak','Течь №'+n],['INJ'+n,'clog','Засор №'+n]])].map(([id,f,label])=>{
    const p=stock.at(id)
    return p?'<button class="'+(p[f]?'on':'')+'" onclick="const p=stock.at(\''+id+'\');p.'+f+'=!p.'+f+';machine.menu()">'+label+'</button>':''
   }).join('')

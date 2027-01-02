@@ -96,61 +96,7 @@ const breakout={
   if(this.pending)return
   this.pending=requestAnimationFrame(()=>{this.pending=0;this.leads()})
  },
- leads(){
-  const rig=$('boxLeads'),box=$('aux-box'),scope=$('scopeDev').closest('.floater')
-  const visible=!box.hidden&&!scope.hidden&&$('rack').hidden&&!$('car').hidden&&!servicing()
-  const pins=[kit.node(kit.sc.ch1),kit.node(kit.sc.ch2),kit.gnd]
-  if(!visible||!pins.some(n=>kit.bob[n])){rig.replaceChildren();return}
-  const a=scope.getBoundingClientRect(),b=box.getBoundingClientRect()
-  // На узком экране не кладём провод поверх дисплея или ручек другого
-  // прибора. Цветные кольца и адреса при наложении остаются на месте.
-  const side=b.left-a.right>=20?1:a.left-b.right>=20?-1:0
-  if(!side){rig.replaceChildren();return}
-  const scale=b.width/438,src=a.width/365
-  const colors=[['#6f0a12','#da1d28','#ff9591'],['#08285a','#1c6ccc','#86caff'],['#06090d','#20242a','#828c91']]
-  const socket=i=>box.querySelector(`[data-pin="${pins[i]}"] i`)
-  const routes=[]
-  for(let i=0;i<3;i++){
-   const to=socket(i)
-   if(!to)continue
-   const r=to.getBoundingClientRect()
-   const x=r.left+r.width/2,y=r.top+r.height/2
-   // Не тянем шнур поверх скрытого гнезда или постороннего прибора.
-   const top=document.elementsFromPoint(x,y).find(n=>!n.closest('#probeRig'))
-   if(!to.parentElement.contains(top))continue
-   routes.push({i,x,y})
-  }
-  routes.sort((r,t)=>side*(t.x-r.x))
-  let plugs=''
-  const cords=routes.map(({i,x,y})=>{
-   const [base,color,shine]=colors[i]
-   const row=routes.filter(r=>Math.abs(r.y-y)<scale)
-   const level=row.findIndex(r=>r.i===i)-(row.length-1)/2
-   const startX=side>0?a.right:a.left
-   const startY=$('pinch1').getBoundingClientRect().top+(12+[0,-23,23][i])*src
-   const edge=(side>0?b.left:b.right)-side*10*scale
-   const run=Math.abs(edge-startX)
-   const high=y-(23-level*5.2)*scale
-   const bend=Math.min(run*.39,125)
-   const plug=x-side*19*scale
-   const foot=`M${startX} ${startY} C${startX+side*bend} ${startY+run*.48} ${edge-side*bend} ${high} ${edge} ${high} H${plug} Q${x} ${high} ${x} ${y}`
-   // Окантовка, изоляция и блик на каждом из трёх проводов. Наконечник
-   // занимает центр гнезда и оставляет читаемой подпись под ним.
-   const line=(stroke,w,d=0)=>`<path d="${foot}" stroke="${stroke}" stroke-width="${w*scale}" transform="translate(0 ${d*scale})"/>`
-   plugs+=`<g data-lead-channel="${i}" transform="translate(${x} ${y}) scale(${scale})">
-     <circle r="8" fill="#121316"/><circle r="6.3" fill="${color}"/>
-     <rect x="-4.2" y="-14" width="8.4" height="15" rx="3" fill="${color}" stroke="${base}"/>
-     <path d="M-2 -12V2" stroke="${shine}" stroke-width="1.5" opacity=".8"/>
-     <path d="M-4 -9H4M-4 -6H4" stroke="${base}" opacity=".72"/>
-    </g><g transform="translate(${startX} ${startY}) scale(${side*src} ${src})">
-     <rect x="-4" y="-7" width="10" height="14" rx="2" fill="#262931" stroke="#0c0d0e"/>
-     <rect x="-2" y="-5" width="9" height="10" rx="2" fill="${color}"/>
-     <path d="M-1 -3H5" stroke="${shine}"/>
-    </g>`
-   return line('#0006',5.9,1.4)+line(base,5)+line(color,3.8)+line(shine,1,-1)
-  }).join('')
-  rig.innerHTML=cords+plugs
- },
+ leads(){scopeRig.queue()},
  update(el){
   const mode=this.modes.indexOf(inputs.mode)
   for(const b of el.querySelectorAll('[data-link]')){

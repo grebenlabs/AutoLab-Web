@@ -64,20 +64,30 @@ function relayState(item,voltage,held){
  if(item.faults.has('weld'))return true
  return !item.faults.has(1)&&Math.abs(voltage)>=(held?item.electric.release:item.electric.pickup)
 }
-function relayContact(item){
+function relayClosed(item,held,pin){
+ return !!item&&!!held&&!item.faults.has('both')&&!item.faults.has('open'+pin)
+}
+function relayContact(item,pin='87'){
+ if(item.faults.has('wear'+pin))return .35
  return item.faults.has(2)?2:item.faults.has('wear')?.35:.006
 }
 class PowerNetwork{
  constructor(){
   const pin=this.pin={'B+':0,'B-':5,A30:1,A87:2,A86:6,A85:7,'P+':3,'P-':4}
   for(const [id,[a,b]] of Object.entries(fusePins)){pin[id+'a']=a;pin[id+'b']=b}
-  for(const [id,ids] of Object.entries(relayPins))ids.forEach((n,i)=>pin[id+'.'+[30,85,86,87][i]]=n)
+  for(const [id,ids] of Object.entries(relayPins))ids.forEach((n,i)=>pin[id+'.'+[30,85,86,87,'87b'][i]]=n)
   const add=(key,label)=>pin[key]=names.push(label||key)-1
   names[5]='АКБ −'
   for(const k of ['BUS','G1','G2','EGND','SGND','KL15','EPWR','VREF','ECP','ECF','FAN+','FAN-','O2HA','O2HB','D+','START+','ETB+','ETB-'])add(k)
   for(const id in sensors)add(id,sensors[id][0]+' · сигнал')
   for(let i=1;i<=4;i++)for(const k of ['C','I']){
    for(const sign of ['+','-'])add(k+i+sign,(k==='C'?'Катушка ':'Форсунка ')+i+' '+sign)
+   if(k==='C'){
+    add('C'+i+'G','Катушка '+i+' / 2 · силовая масса')
+    add('C'+i+'S','Катушка '+i+' / 4 · сигнальная масса')
+    names[pin['C'+i+'+']]='Катушка '+i+' / 1 · питание'
+    names[pin['C'+i+'-']]='Катушка '+i+' / 3 · управление'
+   }
    add('E'+k+i,'ЭБУ · '+k+i)
   }
   Object.assign(pin,{B30:relayPins.K3[0],B85:relayPins.K3[1],B86:relayPins.K3[2],B87:relayPins.K3[3],
@@ -102,14 +112,16 @@ class PowerNetwork{
  signature(){
   const bad=[]
   for(const [id,s] of stock.slots)if(s.part){
-   const {faults,sensorFault,worn,clog,leak}=s.part
-   if(faults.size||sensorFault||worn||clog||leak)bad.push([id,sensorFault,worn,clog,leak,...faults])
+   const {faults,sensorFault,worn,clog,leak,jam}=s.part
+   if(faults.size||sensorFault||worn||clog||leak||jam)bad.push([id,sensorFault,worn,clog,leak,jam,...faults])
   }
-  return JSON.stringify([loom.bad,loom.temp,loom.until,thermal.rad,fuel.pressure,fuel.until,fuel.override,machine.angle,machine.fault,machine.rpm,kit.load,diag.bias,inputs.cat,inputs.down,busCAN.bad,busCAN.short,busCAN.off,busCAN.fault,inputs.bad,inputs.mode,inputs.fuel,inputs.speed,stock.stamp,bad,[...stock.wiring],[...disconnected],ign,engine,test,[...commands],
+  return JSON.stringify([loom.bad,loom.temp,loom.until,thermal.rad,thermal.fanRpm,fuel.pressure,fuel.until,fuel.override,machine.angle,machine.fault,machine.rpm,kit.load,diag.bias,inputs.cat,inputs.down,busCAN.bad,busCAN.short,busCAN.off,busCAN.fault,inputs.bad,inputs.mode,inputs.fuel,inputs.speed,stock.stamp,bad,[...stock.wiring],[...disconnected],ign,engine,test,[...commands],
    this.battery,this.alternator,[...this.changes],[...this.shunts],coolant,airMode,$('gas').value,
    mm.k,mm.j,mm.sample,mm.fuses,$('pos').selectedIndex,$('neg').selectedIndex,this.time])
  }
  read(){
+  // Фоновая перерисовка автомобиля не подключает шунт M66 со стенда.
+  if(window.benchLab?.active&&labDevices.saved)return labDevices.saved.vehicle
   const key=this.signature()
   if(this.last&&key===this.key)return this.last
   let s,settled=false
@@ -205,7 +217,7 @@ class PowerNetwork{
   add('KEY','BUS','KL15',.004,ign,'замок')
   for(const [id,[a,b]] of Object.entries(fusePins)){
    const via=parts[id].via
-   add('w_b'+id.slice(1),via==='K1'?'K1.87':via==='15'?'KL15':'BUS',a,.004)
+   add('w_b'+id.slice(1),via==='K1'?(['F3','F4'].includes(id)?'K1.87':'K1.87b'):via==='15'?'KL15':'BUS',a,.004)
    add(id,a,b,R(id),stock.good(id),'предохранитель')
   }
   add('w_pwr','F1b','J.EPWR',.01,linked('ECU'),'разъём')
@@ -217,14 +229,19 @@ class PowerNetwork{
   const relayInputs=['BUS','F5b','F8b','F11b','F13b','F14b']
   const request=[st.feed&&linked('ECU'),drive&&fuel.request(st),drive&&(commands.has('K3')||st.cooling),
    engine===1&&!fail.noStart||commands.has('K4'),commands.has('K5'),commands.has('K6')]
-  for(const [id,[a,b,c,d]] of Object.entries(relayPins)){
+  for(const [id,[a,b,c,d,second]] of Object.entries(relayPins)){
    const n=Number(id[1]),part=at(id),ctl=n===2?'ECP':n===3?'ECF':b
    add(n===2?'w_p30':n===3?'w_f30':id+'.30',relayInputs[n-1],a,.005)
    add(n===2?'w_86':n===3?'w_386':id+'.86','F2b',c,.02)
    if(ctl!==b)add(n===2?'w_85':'w_385',b,'J.'+ctl,.015,n!==2||!f.has(7))
    add(id+'.85',ctl,'EGND',.06,request[n-1],'ключ управления')
    add(id+'.coil',c,b,R(id),part&&!part.faults.has(1),'обмотка')
-   switches[id]=!!part&&!!st[id]
+   // Общий привод, два независимых нормально разомкнутых контакта K1.
+   switches[id]=relayClosed(part,st[id],'87')
+   if(second!=null){
+    switches.K1b=relayClosed(part,st[id],'87b')
+    add('K1b',a,second,part?relayContact(part,'87b'):.006,switches.K1b,'контакт')
+   }
    add(id,a,d,part?relayContact(part):.006,switches[id],'контакт')
   }
   add('w_p87',2,3,.008,!f.has(3))
@@ -240,7 +257,9 @@ class PowerNetwork{
    loads.push({name,p:e.a,r,id,active:e.on})
   }
   load('ECU','ЭБУ','EPWR','EGND',ign?24:1200,linked('ECU'))
-  load('FAN','Вентилятор','FAN+','FAN-',1.5,!machine.fault.fan&&linked('FAN'),'электродвигатель')
+  // Эквивалентное сопротивление растёт с оборотами из-за противо-ЭДС.
+  const fanMotor=at('FAN'),fanR=R('FAN')+(fanMotor?.jam?0:thermal.fanRpm/2000)+(fanMotor?.worn?2:0)
+  load('FAN','Вентилятор','FAN+','FAN-',fanR,!machine.fault.fan&&linked('FAN'),'электродвигатель')
   load('SOL','Втягивающее','K4.87','G2',2,!fail.solenoid&&linked('SOL'),'обмотка')
   add('SOL.contact','BUS','START+',fail.contacts?.065:.002,st.sol&&!fail.startCable,'контакт')
   add('START','START+','G2',machine.fault.starter?.13:.056,linked('START'),'электродвигатель')
@@ -251,10 +270,22 @@ class PowerNetwork{
   for(let i=1;i<=4;i++)for(const k of ['I','C']){
    const inj=k==='I',id=(inj?'INJ':'COIL')+i,w='w_'+k.toLowerCase()+i
    add(w+'p',inj?'F3b':'F4b',k+i+'+',.018)
-   // Эквивалент первичной цепи за интервал накопления с ограничителем тока.
-   load(id,(inj?'Форсунка ':'Катушка ')+i,k+i+'+',k+i+'-',R(id)+(inj?0:2.2),linked(id),'обмотка')
-   add(w,k+i+'-','J.E'+k+i,.014)
-   add('T'+k+i,'E'+k+i,'EGND',.045,pulse||drive&&commands.has(id),'транзистор')
+   const command=pulse||drive&&commands.has(id)
+   if(inj){
+    load(id,'Форсунка '+i,k+i+'+',k+i+'-',R(id),linked(id),'обмотка')
+    add(w,k+i+'-','J.E'+k+i,.014)
+    add('T'+k+i,'E'+k+i,'EGND',.045,command,'транзистор')
+   }else{
+    // Встроенный коммутатор получает управляющий импульс относительно
+    // сигнальной земли. Силовой ток не протекает через выход ЭБУ.
+    const c='C'+i
+    add(w,c+'-','J.E'+c,.014)
+    add(w+'g',c+'G','G2',.009)
+    add(w+'s',c+'S','SGND',.018)
+    add('T'+c,'VREF','E'+c,47,command,'ключ управления')
+    add('Gate'+i,c+'-',c+'S',10000,linked(id),'вход коммутатора')
+    load(id,'Катушка '+i,c+'+',c+'G',R(id)+2.2,linked(id)&&!!st['gate'+i],'коммутатор')
+   }
   }
   add('OBD.plus','F9b','OBD16',.016)
   add('OBD.mass','OBD4','G2',.01)
@@ -265,9 +296,9 @@ class PowerNetwork{
    ['HORN','K5.87',3,'сигнал',true],['HEAT','K6.87',1.1,'обогрев',true],
    ['SOCKET','F15b',6,'розетка',commands.has('F15')],['WIPER','F16b',3,'электродвигатель',commands.has('F16')],
    ['LEFT','F17b',3.2,'лампа',!flashOff],['RIGHT','F18b',3.2,'лампа',!flashOff],
-   ['EGR','K1.87',R('EGR'),'обмотка',run&&drive&&linked('EGR')&&coolant>65&&gas>10&&gas<65]
+   ['EGR','K1.87b',R('EGR'),'обмотка',run&&drive&&linked('EGR')&&coolant>65&&gas>10&&gas<65]
   ])load(id,type,a,'G2',r,on,type)
-  add('ETB.feed','K1.87','ETB+',.02,drive)
+  add('ETB.feed','K1.87b','ETB+',.02,drive)
 
   // Скважность ШИМ 200 Гц определяет средний ток привода. Сопротивление
   // ключа и обмотки для расчёта сети приведены к полному периоду.
@@ -302,7 +333,8 @@ class PowerNetwork{
   next.diode=generating&&edges.altCable.on&&edges.altEarth.on&&(st.diode?edges.DIODE.i>=-1e-7:diff('D+','ALT.OUT')>.65)
   next.charge=edges.BAT.i<0
   next.feed=diff('F2b','EGND')>6&&diff('EPWR','EGND')>6
-  next.ecu=!!(next.feed&&linked('ECU')&&diff('K1.87','EGND')>6)
+  // F1 и F2 питают ЭБУ независимо от его выходного реле.
+  next.ecu=!!(next.feed&&linked('ECU'))
   next.sol=edges.SOL.i>(st.sol?2:4)
   next.mafPower=edges['MAF.power'].i>.04
   next.cmp=inputs.check('CMP',edges)&&diff('VREF','SGND')>4&&edges.w_sgnd.on&&!['ground','plus','invalid','offset'].includes(inputs.fault('CMP'))
@@ -332,6 +364,10 @@ class PowerNetwork{
   next.throttle=agreement&&param.APP!=null&&param.TPS!=null&&edges.ETB.i>.25
   next.air=param[airMode]!=null
   next.cooling=run&&(!Number.isFinite(param.ECT)||param.ECT>154||param.RAD==null||param.ECT>=(st.cooling?89:93))
+  for(let i=1;i<=4;i++){
+   const gate=edges['Gate'+i]
+   next['gate'+i]=gate.on&&gate.u>2.5&&gate.i>.0002
+  }
   const cylinders=[1,2,3,4].map(n=>physics.compression(n)>.45&&linked('INJ'+n)&&linked('COIL'+n)&&linked('SPARK'+n)&&
    (!engine||fuel.flow(n)>.4&&edges['INJ'+n].i>.25&&edges['COIL'+n].i>1))
   const startOK=machine.crank(edges.START.i)>=115
@@ -358,6 +394,7 @@ class PowerNetwork{
   if(id==='ДПРВ')return s.next.cmp&&inputs.cam(t,rpm)?.98*diff('VREF','SGND'):0
   if(id==='Лямбда 1')return s.hot&&edges.O2A.on?lambdaWave(t)*1e7/(1e7+edges.O2A.r):0
   const i=+id.at(-1),inj=id.startsWith('Ф'),k=(inj?'I':'C')+i
+  if(!inj)return timing.active(t,s,false,i)?diff(k+'-','EGND')??0:diff(k+'S','EGND')??0
   if(!edges['T'+k]?.i)return 0
   return diff(k+(timing.active(t,s,inj,i)?'-':'+'),'EGND')??0
  }

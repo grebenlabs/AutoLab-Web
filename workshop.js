@@ -25,11 +25,38 @@ window.shop=(()=>{
  <div id="partTray"><div id="trayLabel">ЛОТОК</div><div id="trayList"></div></div>
  <div id="partInfo" hidden></div>`
  document.body.append(dock)
+ // Один DOM-узел и один список экземпляров. При смене режима перемещаем
+ // сам лоток, не клонируя кнопки и не теряя серийный номер детали.
+ const shelf=$('shelf'),home=document.createComment('место лотка')
+ shelf.before(home)
+ dock.insertBefore(shelf,$('partInfo'))
+ shelf.append($('partTray'))
+ $('trayList').append($('bins'))
+ home.after(shelf)
+ // Измеряем полную ширину ряда, чтобы появление стрелок не вызывало
+ // циклический перерасчёт ширины при смене ориентации экрана.
+ const row=$('bins'),rail=$('trayList')
+ const arrows=[-1,1].map(direction=>{
+  const button=document.createElement('button')
+  button.type='button';button.hidden=true;button.className='trayStep'
+  button.textContent=direction<0?'‹':'›'
+  button.setAttribute('aria-label',direction<0?'Предыдущие детали':'Следующие детали')
+  button.onclick=()=>row.scrollBy({left:direction*Math.max(80,row.clientWidth-50),behavior:'smooth'})
+  if(direction<0)row.before(button);else row.after(button)
+  return button
+ })
+ function trayWidth(){
+  if(!rail.clientWidth)return
+  const full=row.children.length>0&&row.firstElementChild.matches('[data-uid]')&&
+    (row.lastElementChild.offsetLeft+row.lastElementChild.offsetWidth-row.firstElementChild.offsetLeft+6>rail.clientWidth)
+  for(const a of arrows)a.hidden=!full
+ }
+ if(window.ResizeObserver)new ResizeObserver(trayWidth).observe(rail)
  const ghost=document.createElement('div')
  ghost.id='partFloat';ghost.hidden=true;document.body.append(ghost)
  const groups=[
   ['Катушки','COIL'],['Свечи','SPARK'],['Форсунки','INJ'],
-  ['Датчики',Object.keys(sensors)],['Клапаны',['EVAP','EGR']],
+  ['Датчики',Object.keys(sensors)],['Клапаны',['EVAP','EGR']],['Охлаждение',['FAN']],
   ['Насос',['PUMP']],['ЭБУ',['ECU']],['Клеммы АКБ',['BATN','BATP']],
   ['Предохранители',ids.filter(k=>parts[k].amp)],['Реле',ids.filter(k=>!parts[k].amp)]
  ].map(([label,list])=>({label,list:typeof list==='string'?[1,2,3,4].map(i=>list+i):list}))
@@ -57,7 +84,9 @@ window.shop=(()=>{
    body='<path d="M56 32h17" stroke="#adbac7" stroke-width="14"/><circle cx="34" cy="31" r="20" fill="none" stroke="#d7dee6" stroke-width="9"/><rect x="54" y="12" width="17" height="13" rx="3" fill="'+(type==='CLAMP+'?'#e34242':'#586375')+'"/>'
   }else if(type==='PUMP'){
    body='<circle cx="40" cy="31" r="25" fill="#a5afb8" stroke="#e0e0cb" stroke-width="5"/><circle cx="40" cy="31" r="14" fill="#222939"/><rect x="45" y="14" width="23" height="11" rx="3" fill="#454c56"/>'
-  }else if(type==='ECU'||type==='RELAY'){
+  }else if(type==='FAN'){
+   body='<circle cx="40" cy="31" r="29" fill="#12171e" stroke="#788593" stroke-width="3"/>'+Array.from({length:9},(_,i)=>'<path d="M40 31 Q18 18 29 9 Q37 6 36 14Z" fill="#566476" transform="rotate('+40*i+' 40 31)"/>').join('')+'<circle cx="40" cy="31" r="8" fill="#89949b"/>'
+  }else if(type==='ECU'||type.startsWith('RELAY')){
    body='<rect x="13" y="8" width="54" height="38" rx="6" fill="'+(type==='ECU'?'#989fa7':'#343945')+'"/><path d="M21 13h38M21 18h38M21 23h38" stroke="#727983" stroke-width="2"/><path stroke="#d7bb88" stroke-width="5" d="M22 46v9m12-9v9m12-9v9m12-9v9"/>'
   }else{
    body='<rect x="33" y="5" width="14" height="52" rx="4" fill="#acb7bd"/><rect x="26" y="14" width="28" height="28" rx="6" fill="#333b43"/><path fill="#161c26" d="M44 21l17-10 6 10-17 10z"/><path stroke="'+(type==='INJ'?'#33c993':'#aaa')+'" stroke-width="4" d="M31 9h18M31 51h18"/>'
@@ -72,9 +101,36 @@ window.shop=(()=>{
   if(el._html===html)return
   el._html=html;el.innerHTML=html||'<span class="trayEmpty">Перетащите деталь сюда</span>'
  }
- function bins(){list($('bins'),stock.tray())}
+ function bins(){
+  const box=!$('box').hidden&&!opened
+  const host=opened?dock:box?$('items'):home.parentNode
+  if(shelf.parentNode!==host){
+   if(opened)dock.insertBefore(shelf,$('partInfo'))
+   else if(box)host.append(shelf)
+   else home.after(shelf)
+   shelf.classList.toggle('embedded',opened||box)
+   shelf.classList.toggle('expanded',opened||box)
+  }
+  const items=stock.tray()
+  $('trayLabel').textContent='ЛОТОК · '+items.length
+  $('shelfBtn').textContent='Лоток компонентов · '+items.length
+  list($('bins'),items)
+  trayWidth()
+  for(const el of $('bins').querySelectorAll('[data-uid]')){
+   const pair=box&&[...pairing].find(([,uid])=>uid===el.dataset.uid)
+   if(pair)el.dataset.loose=pair[0]
+   else delete el.dataset.loose
+  }
+ }
+ function receive(){
+  bins();shelf.classList.add('expanded','dropOver')
+  layoutDevices()
+ }
  $('bins').onclick=e=>{
-  const item=stock.items.get(e.target.closest('[data-uid]')?.dataset.uid)
+  if(opened)return
+  const el=e.target.closest('[data-uid]'),item=stock.items.get(el?.dataset.uid)
+  if(el?.dataset.loose)return selectPart(el.dataset.loose)
+  if(item&&selectedUnit&&sensors[item.origin])return inspectUnit(item.origin)
   if(item)open(item.origin,item.uid)
  }
  // Сверху остаётся живая сцена, снизу — подписанные гнёзда и лоток.
@@ -154,17 +210,19 @@ window.shop=(()=>{
    input.onchange=()=>{item[field]=Math.min(+input.max,Math.max(+input.min,+input.value));details();paint66()}
    ctrl.append(input);info.querySelector('.pinRow').before(ctrl)
   }
-  if(item.type==='RELAY'){
+  if(item.type.startsWith('RELAY')){
    const v=item.benchVolts||0
    const line=document.createElement('div')
    line.className='relayBench'
    line.innerHTML='<label>Питание 86–85 <select id="benchSupply"></select></label><span></span>'
    info.querySelector('.pinRow').before(line)
+   if(item.type==='RELAY5')line.insertAdjacentHTML('beforeend','<small>85 ─ ▧ ─ 86　30 ─┬─╱ 87　└─╱ 87b</small>')
    const select=line.querySelector('select')
    for(const n of [0,4,5,6,7,8,9,12,14])select.add(new Option(n+' В',n))
    select.value=v
    const current=item.faults.has(1)?0:v/item.electric.ohms
-   line.querySelector('span').textContent=' · '+Math.round(current*1000)+' мА · 30–87 '+(relayState(item,v,item.benchHeld)?'замкнуто':'разомкнуто')
+   const held=relayState(item,v,item.benchHeld)
+   line.querySelector('span').textContent=' · '+Math.round(current*1000)+' мА · '+item.electric.pins.slice(3).map(pin=>'30–'+pin+' '+(relayClosed(item,held,pin)?'замкнуто':'разомкнуто')).join(' · ')
    select.onchange=()=>{
     item.benchVolts=+select.value
     item.benchHeld=relayState(item,item.benchVolts,item.benchHeld)
@@ -200,7 +258,7 @@ window.shop=(()=>{
   cancel();unplugBench();clearPins();chosen='';opened=false;dock.hidden=true
   document.body.classList.remove('repairing')
   document.querySelectorAll('.shopPoint').forEach(el=>el.remove())
-  paint66();layoutDevices()
+  bins();paint66();layoutDevices()
  }
  function refresh(){
   bins()
@@ -240,7 +298,7 @@ window.shop=(()=>{
   button('repairTake',!p,'В лоток','remove')
   button('repairPut',!!p||!item,'Установить '+(item?.uid||''),'install')
   button('repairBuy',!!p,'Новая · '+slot.price+' ₽','new')
-  $('repairInspect').hidden=!(sensors[seat]||['EVAP','EGR'].includes(seat)||seat.startsWith('INJ'))
+  $('repairInspect').hidden=!(sensors[seat]||['EVAP','EGR','FAN'].includes(seat)||seat.startsWith('INJ'))
   $('repairFault').hidden=!p||kind()!==0
   $('repairFault').textContent=p?.faults.size?'Убрать дефект':'Задать дефект'
   $('repairFault').disabled=ign
@@ -248,7 +306,7 @@ window.shop=(()=>{
   $('repairNote').textContent=note||(ign?engine===2?'Пропуски · '+(misses.join(', ')||'нет'):'Перед снятием поверните ключ в 0':
    !p?item?stock.check('install',seat,item.uid)||'Перетащите деталь в гнездо':'Выберите деталь в лотке':stock.check('remove',seat)||'Перетащите деталь в лоток')
   $('trayLabel').textContent='ЛОТОК · '+stock.tray().length
-  list($('trayList'),stock.tray());details()
+  details()
  }
  function act(action,id=seat,uid){
   const old=stock.at(id)
@@ -270,7 +328,7 @@ window.shop=(()=>{
  // меняем реестр и не пересоздаём её при периодическом обновлении ЭБУ.
  function target(e){return e.target.closest('#trayList [data-uid],.partSeat,.shopPoint')}
  function cancel(){
-  const d=drag;drag=null;ghost.hidden=true
+  const d=drag;drag=null;ghost.hidden=true;ghost.replaceChildren()
   if(d?.el.hasPointerCapture(d.pointer))d.el.releasePointerCapture(d.pointer)
   $('partTray').classList.remove('receiving')
  }
@@ -324,5 +382,5 @@ window.shop=(()=>{
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})
  window.addEventListener('resize',()=>{cancel();focus()})
  new ResizeObserver(()=>{if(opened){focus();layoutDevices()}}).observe(dock)
- return {open,close,refresh,bins,bench,contact,clearPins,liftPin,markers,leads,benchReady:()=>!!(pins[0]&&pins[1]&&pins[0]!==pins[1]),benchPair:()=>chosen+' · '+pins.join(' / ')}
+ return {open,close,refresh,bins,receive,pos,thumb,bench,contact,clearPins,liftPin,markers,leads,benchReady:()=>!!(pins[0]&&pins[1]&&pins[0]!==pins[1]),benchPair:()=>chosen+' · '+pins.join(' / ')}
 })()

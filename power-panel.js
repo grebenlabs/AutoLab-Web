@@ -4,7 +4,7 @@
  const panel=document.createElement('dialog')
  panel.id='powerLab'
  panel.innerHTML=`
- <form method="dialog"><button aria-label="Закрыть">×</button><strong>Бортовая сеть</strong> · AutoLab 0.9.0</form>
+ <form method="dialog"><button aria-label="Закрыть">×</button><strong>Бортовая сеть</strong> · AutoLab 0.9.8</form>
  <div class="netRead" id="netRead"></div>
  <section>
  <h3>АКБ и генератор</h3>
@@ -35,7 +35,9 @@
  <div class="netRow"><select id="netRelay" aria-label="Реле"></select>
  <select id="netType" aria-label="Состояние реле">
  <option value="">Исправно</option><option value="1">Обрыв обмотки</option><option value="2">Подгоревшие контакты</option>
- <option value="wear">Повышенное R контактов</option><option value="weld">Залипание</option></select>
+ <option value="wear">Повышенное R контактов</option><option value="weld">Залипание</option>
+ <option data-dual value="open87">Обрыв 87</option><option data-dual value="open87b">Обрыв 87b</option>
+ <option data-dual value="both">Обрыв обоих выходов</option><option data-dual value="wear87">Потери 87</option><option data-dual value="wear87b">Потери 87b</option></select>
  <button id="netSetRelay">Задать</button></div>
  <p id="netCoil"></p><div id="netLoads" class="netRow"></div>
  <p>Для отключения питания или управления выберите в списке участков провод 86 или 85 нужного реле.</p></section>
@@ -71,6 +73,7 @@
  }
  const relay=()=>$('netRelay').value
  const selectRelay=()=>{
+  for(const opt of panel.querySelectorAll('[data-dual]'))opt.hidden=opt.disabled=relay()!=='K1'
   const p=stock.at(relay())
   $('netSetRelay').disabled=!p
   $('netType').value=String(p?.faults.values().next().value??'')
@@ -124,7 +127,7 @@
   const {edges,V,bus,pressure,switches}=electrical(),e=edge(),k=relay()
   output('netRead','АКБ '+fmt(V[0])+' В · '+fmt(edges.BAT.i)+' А · '+(100*network.battery.soc).toFixed(3)+' % · Шина '+fmt(bus)+' В · Генератор '+fmt(edges.ALT.i)+' А')
   output('edgeRead',names[e.a]+' → '+names[e.b]+' · '+(e.on?Number(e.r.toPrecision(4))+' Ом':'разомкнуто')+' · '+fmt(e.i)+' А · ΔU '+fmt(e.u)+' В')
-  output('netCoil',(stock.at(k)?.uid||'Снято')+' · 86–85 '+fmt(edges[k+'.coil'].u)+' В · '+fmt(edges[k+'.coil'].i)+' А · 30–87 '+(switches[k]?'замкнуто':'разомкнуто'))
+  output('netCoil',(stock.at(k)?.uid||'Снято')+' · 86–85 '+fmt(edges[k+'.coil'].u)+' В · '+fmt(edges[k+'.coil'].i)+' А · 30–87 '+(switches[k]?'замкнуто':'разомкнуто')+(k==='K1'?' · 30–87b '+(switches.K1b?'замкнуто':'разомкнуто'):'') )
   output('netList',[...[...network.changes].map(([id,r])=>id+' '+(r===Infinity?'обрыв':'+'+r+' Ом')),...[...network.shunts].map(([n,r])=>names[n]+' → G2 '+r+' Ом')].join(' · '))
   output('netMessage',(network.trips.length?'Сработал '+network.trips.at(-1)+' · ':'')+speed()+' об/мин · '+pressure.toFixed(2)+' бар')
   for(const el of panel.querySelectorAll('[data-load]'))el.classList.toggle('on',commands.has(el.dataset.load))
